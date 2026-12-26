@@ -1,0 +1,13 @@
+# mboard-language 1 hu
+# Startwerte Ungarisch (README_MBOARD_CORE.md "Neue Sprache").  MBoard-Wörterbuch (README_BUILD_DICTS.md auf Branch dict-de).
+# WHY log statt rank: das MBoard-Wörterbuch hat Log-Skala (a 254, az 241, és 237); die Rang-Skala passte nur zum alten Wörterbuch (160 Wörter gleichauf bei f 254).
+# WHY anchor_share 0,065: Anteil von "a" an allen Wörtern, gemessen 2026-12-23: Untertitel 0,059, Wikipedia 0,075.
+# WHY step 1,07: Steigung von ln(Rang) über f, gemessen am MBoard-Wörterbuch 1,071 (Rang 10 bis 100.000).
+# Grenze: Summe aller Anteile 2,4 (DE 1,07), weil 1,7 Mio. Wörter im seltenen Bereich dichter liegen (Rang 10 bis 1 Mio.: 1,054).  Seltene Wörter etwas zu schwer.
+# WHY new_word_share 0,007: Messung 2026-12-24 (README_MBOARD_MODELL_HAEUFIGKEIT.md „Neue Folge“), 1 % / 0,7 % / 0,5 %: echte Sätze −3 / +9 / +9, seltene Wörter +146 / +111 / +84; größter Wert, bei dem echte Sätze nicht schlechter werden.
+scale	log
+anchors	a,az,és
+anchor_share	0.065
+step	1.07
+dictionary_url	https://github.com/martin27222/mboard-official/raw/main/dicts/main_hu_mboard.dict
+new_word_share	0.007

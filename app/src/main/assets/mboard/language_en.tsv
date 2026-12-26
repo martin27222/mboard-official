@@ -1,0 +1,10 @@
+# mboard-language 1 en
+# Startwerte Englisch (README_MBOARD_CORE.md "Neue Sprache").
+# WHY anchor_share 0,04: Größenordnung von "the" (unbelegt).  WHY step 1,07: Steigung von ln(Rang) über f, gemessen EN-US 1,07 bis 1,08.
+# WHY new_word_share 0,005: Messung 2026-12-24 (README_MBOARD_MODELL_HAEUFIGKEIT.md „Neue Folge“), 1 % / 0,7 % / 0,5 %: echte Sätze −7 / +14 / +30, seltene Wörter +78 / +65 / +52; echte Sätze zuerst, dann Summe am höchsten.
+scale	log
+anchors	the
+anchor_share	0.04
+step	1.07
+dictionary_url	https://github.com/martin27222/mboard-official/raw/main/dicts/main_en_mboard.dict
+new_word_share	0.005

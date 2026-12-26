@@ -1,0 +1,11 @@
+# mboard-language 1 de
+# Startwerte Deutsch (README_MBOARD_CORE.md "Neue Sprache").
+# WHY anchor_share 0,03: Größenordnung der häufigsten Wörter (unbelegt).  Probe 2026-12-04: Summe aller Anteile eingebautes DE 0,84, eigenes DE 1,07 (sollte 1 sein).
+# WHY step 1,07: Steigung von ln(Rang) über f, gemessen DE 1,073, eigenes DE 1,06 bis 1,07.
+# WHY new_word_share 0,01: Messung 2026-12-24 (README_MBOARD_MODELL_HAEUFIGKEIT.md „Neue Folge“), 1 % / 0,7 % / 0,5 %: echte Sätze ±0 / +7 / +10, seltene Wörter +60 / +48 / +31; größter Wert, bei dem echte Sätze nicht schlechter werden, dann Summe am höchsten.
+scale	log
+anchors	der,die,und
+anchor_share	0.03
+step	1.07
+dictionary_url	https://github.com/martin27222/mboard-official/raw/main/dicts/main_de_mboard.dict
+new_word_share	0.01
