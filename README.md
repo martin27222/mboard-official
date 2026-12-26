@@ -246,3 +246,15 @@ Leaving the typed word as it is is below 0.1% in all cases.  Calculated as in th
 | Result                        |                             |                             | **500x “fish”**  |
 
 “fish” is 500 times more likely, so it gets corrected.
+
+## Privacy
+
+- The app has **no internet permission**. Everything it learns stays on the device.
+- What it has learned can be exported and imported again, e.g. when switching phones.
+- Every feature can be switched off on its own (Settings → "Persönliche Autokorrektur").
+
+## Origin and license
+
+- MBoard is based on [HeliBoard](https://github.com/Helium314/HeliBoard), a further development of OpenBoard and AOSP LatinIME.
+- License: **GPL-3.0** ([LICENSE](LICENSE)), AOSP parts Apache-2.0 ([LICENSE-Apache-2.0](LICENSE-Apache-2.0)).
+- MBoard is a separate app and can be used alongside HeliBoard (own package ID).
