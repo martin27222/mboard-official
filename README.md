@@ -135,6 +135,26 @@ Das Getippte stehen zu lassen, liegt in allen Fällen unter 0,1 %.  Gerechnet wi
 
 **MBoard is an Android keyboard. It adapts closely to your own typing habits. It sends nothing to the internet.**
 
+## Install
+
+| | Link |
+|---|---|
+| **Obtainium** (recommended, updates arrive automatically) | [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/martin27222/mboard-official) |
+| **APK directly** (latest version) | [Download MBoard.apk](https://github.com/martin27222/mboard-official/releases/latest/download/MBoard.apk) |
+| **Verify authenticity** with [AppVerifier](https://github.com/soupslurpr/AppVerifier) | Copy the text below and share it to AppVerifier |
+
+```
+io.github.martin27222.mboard
+8C:CD:8C:B8:E0:4D:85:3D:15:69:46:66:E2:97:B0:93:26:8D:05:25:AA:7C:20:FF:DE:9A:7C:B6:52:7C:17:E3
+```
+
+**Load large, optimized dictionaries** (tapping a link downloads the file; then add it in MBoard under Settings → "Dictionaries"):
+[German](https://github.com/martin27222/mboard-official/raw/main/dicts/main_de_mboard.dict) ·
+[English](https://github.com/martin27222/mboard-official/raw/main/dicts/main_en_mboard.dict) ·
+[Spanish (Latin America)](https://github.com/martin27222/mboard-official/raw/main/dicts/main_es_mboard.dict) ·
+[Hungarian](https://github.com/martin27222/mboard-official/raw/main/dicts/main_hu_mboard.dict) ·
+other languages: [HeliBoard dictionaries](https://codeberg.org/Helium314/aosp-dictionaries)
+
 ## 1. MBoard learns how you hit the keys
 
 - **Where do you hit the key on average?** MBoard remembers where your finger hits each key on average and how widely the hits spread (mean and standard deviation).  Portrait and landscape separately.
