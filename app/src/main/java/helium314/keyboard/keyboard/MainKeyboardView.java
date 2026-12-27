@@ -57,6 +57,7 @@ import helium314.keyboard.latin.settings.Settings;
 import helium314.keyboard.latin.suggestions.SuggestedWords;
 import helium314.keyboard.latin.utils.KtxKt;
 import helium314.keyboard.latin.utils.LanguageOnSpacebarUtils;
+import io.github.martin27222.mboard.MBoardBuildMarker; // MBOARD 21
 import helium314.keyboard.latin.utils.Log;
 import helium314.keyboard.latin.utils.TypefaceUtils;
 
@@ -123,6 +124,7 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
 
     private final TimerHandler mTimerHandler;
     private final int mLanguageOnSpacebarHorizontalMargin;
+    private final String mBuildMarker; // MBOARD 21
 
     private MainKeyboardAccessibilityDelegate mAccessibilityDelegate;
 
@@ -221,6 +223,7 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
 
         mLanguageOnSpacebarHorizontalMargin = (int) getResources().getDimension(
                 R.dimen.config_language_on_spacebar_horizontal_margin);
+        mBuildMarker = getResources().getString(R.string.mboard_build_marker); // MBOARD 21
     }
 
     @Override
@@ -714,6 +717,9 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
             if (mLanguageOnSpacebarFormatType != LanguageOnSpacebarUtils.FORMAT_TYPE_NONE) {
                 drawLanguageOnSpacebar(key, canvas, paint);
             }
+            // MBOARD 21: Kennzeichen der Test-App („beta“), im Release leer
+            MBoardBuildMarker.INSTANCE.draw(canvas, mBuildMarker, key.getHeight(),
+                    mLanguageOnSpacebarTextColor, mLanguageOnSpacebarTextSize, mLanguageOnSpacebarHorizontalMargin);
             // Whether space key needs to show the "..." popup hint for special purposes
             if (key.isLongPressEnabled() && mHasMultipleEnabledIMEsOrSubtypes && Settings.getValues().mSpaceForLangChange) {
                 drawKeyPopupHint(key, canvas, paint, params);

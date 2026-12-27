@@ -157,10 +157,10 @@ class DecisionLogTest {
         //     Langzeit-Anteile aus 2 Wörtern + Vorab-Gewicht).  Bis 2026-12-15 (Fenster + Mindestanteil): en 59 %, Profil de 88 %.
         assertTrue(text.contains("Sprache: en 93 %, de 7 % | Getipptes: en | Wort davor: „wir“"), text)
         assertTrue(text.contains("  1. die  Score 1000000  norm. 0,100  (main)  Sprache de"), text)
-        assertTrue(text.contains("eigen 1,00, Wörterbuch en 3,73 %, neue Folge 6,04e-05, Paar 1,00"), text)
-        // ν je Sprache, gelernt: je 1 neues Wort in de und en, Startwert (de 1 %, en 0,5 %) zählt wie 1.000 Wörter
-        //     → de (1 + 10) ÷ (1 + 1.000), en (1 + 5) ÷ (1 + 1.000)
-        assertTrue(text.contains("N 2, neue Wörter de 1,10 %, en 0,599 %"), text)
+        assertTrue(text.contains("eigen 1,00, Wörterbuch en 4,80 %, neue Folge 5,85e-05, Paar 1,00"), text)
+        // ν je Sprache, gelernt: je 1 neues Wort in de und en, Startwert (de 0,7 %, en 0,5 %) zählt wie 1.000 Wörter
+        //     → de (1 + 7) ÷ (1 + 1.000), en (1 + 5) ÷ (1 + 1.000)
+        assertTrue(text.contains("N 2, neue Wörter de 0,799 %, en 0,599 %"), text)
         assertTrue(text.contains("  die [Original Platz 1]  Vertippen 8,67e-06 (t statt d 0,170 %, h statt i 0,170 %)"), text)
     }
 

@@ -93,6 +93,8 @@ fun ProbabilityScreen(onClickBack: () -> Unit) {
                     d.caseChanged, 0.01..0.99, stringResource(R.string.mboard_prob_case_changed_summary), onChanged = refresh)
                 NumberPreference(stringResource(R.string.mboard_prob_accent_forgotten), MBoardPrefs.PROB_ACCENT_FORGOTTEN,
                     d.accentForgotten, 0.0001..0.5, stringResource(R.string.mboard_prob_accent_forgotten_summary), onChanged = refresh)
+                NumberPreference(stringResource(R.string.mboard_prob_accent_forgotten_hard), MBoardPrefs.PROB_ACCENT_FORGOTTEN_HARD,
+                    d.accentForgottenHard, 0.0001..0.5, stringResource(R.string.mboard_prob_accent_forgotten_hard_summary), onChanged = refresh)
                 NumberPreference(stringResource(R.string.mboard_prob_space_missing), MBoardPrefs.PROB_SPACE_MISSING,
                     d.spaceMissing, 0.00001..0.5, stringResource(R.string.mboard_prob_space_missing_summary), onChanged = refresh)
                 NumberPreference(stringResource(R.string.mboard_prob_key_variant_min), MBoardPrefs.PROB_KEY_VARIANT_MIN,

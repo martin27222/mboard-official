@@ -15,10 +15,13 @@ android {
         targetSdk = 37
         versionCode = 4301
         versionName = "4.3-beta2"
-        // MBOARD: CI-Laufnummer in Version, damit Obtainium/Android jedes Release als Update erkennen
+        // MBOARD: CI-Laufnummer in Version, damit Obtainium/Android jedes Release als Update erkennen.
+        //     Dazu der MBoard-Commit (7 Zeichen).  WHY: Beta und mboard-official zählen getrennt; gleicher Commit = gleicher Code.
         System.getenv("MBOARD_BUILD_NUMBER")?.toInt()?.let { build ->
+            val commit = System.getenv("MBOARD_SOURCE_COMMIT")?.takeIf { Regex("[0-9a-f]{7}").matches(it) }
+                ?: error("MBOARD_SOURCE_COMMIT fehlt oder ist keine 7-stellige Commit-Kennung (CI setzt es neben MBOARD_BUILD_NUMBER)")
             versionCode = versionCode!! * 1000 + build
-            versionName = "$versionName-mboard.$build"
+            versionName = "$versionName-mboard.$build-$commit"
         }
         ndk {
             abiFilters.clear()
@@ -49,6 +52,12 @@ android {
             isShrinkResources = false
             isDebuggable = false
             isJniDebuggable = false
+        }
+        // MBOARD: Test-App „MBoard beta“ neben der veröffentlichten: alles wie release, nur eigene Paket-ID.
+        //     WHY: prüft genau das, was veröffentlicht wird (nicht debuggable, keine Debug-Logs); eigene ID → beide Apps parallel installierbar.
+        create("beta") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".beta"
         }
         create("nouserlib") { // same as release, but does not allow the user to provide a library
             isMinifyEnabled = true

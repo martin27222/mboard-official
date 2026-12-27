@@ -164,7 +164,9 @@ Sinnvoll nach Wechsel von Handy, Hülle oder Tastaturgröße.</string>
     <string name="mboard_prob_case_changed">Umschalttaste vergessen</string>
     <string name="mboard_prob_case_changed_summary">Startwert: Wahrscheinlichkeit, ein großes Wort klein zu tippen. 0,08 bei X 2: „Leben“ ersetzt „leben“ erst, wenn es 25-mal so häufig ist. Nicht am Satzanfang. Wird gelernt: klein getippte große Wörter ÷ alle großen Wörter</string>
     <string name="mboard_prob_accent_forgotten">Umlaut vergessen</string>
-    <string name="mboard_prob_accent_forgotten_summary">Startwert: Wahrscheinlichkeit, „u“ statt „ü“, „s“ statt „ß“, „e“ statt „é“ zu tippen. Wird gelernt, gemeinsam und je Buchstabe</string>
+    <string name="mboard_prob_accent_forgotten_summary">Startwert: Wahrscheinlichkeit, „u“ statt „ü“, „s“ statt „ß“, „n“ statt „ñ“ zu tippen. Wird gelernt, gemeinsam, je Sprache, Akzentart und Buchstabe</string>
+    <string name="mboard_prob_accent_forgotten_hard">Akzent vergessen (á, ő)</string>
+    <string name="mboard_prob_accent_forgotten_hard_summary">Startwert für Akut und Doppelakut: Wahrscheinlichkeit, „a“ statt „á“, „o“ statt „ő“ zu tippen. Wird gelernt wie „Umlaut vergessen“, kann bis auf dessen Startwert sinken</string>
     <string name="mboard_prob_follow_up">Folgefehler F</string>
     <string name="mboard_prob_follow_up_summary">Startwert: der 2. und jeder weitere Tippfehler im selben Wort ist so viel mal wahrscheinlicher. Wird aus korrigierten Wörtern gelernt (Wörter mit 2 und mehr Fehlern), fällt nie unter den Startwert</string>
     <string name="mboard_prob_prior_errors">Eigene Fehlerquote: Vorab-Fehler</string>
@@ -173,13 +175,13 @@ Sinnvoll nach Wechsel von Handy, Hülle oder Tastaturgröße.</string>
     <string name="mboard_prob_learned_rate_floor_summary">Anteil der Startquote, unter den eine gelernte Fehlerquote nicht fällt (1 = nie darunter, 0 = ohne Grenze). Gezählt werden nur korrigierte Fehler, daher ist eine sinkende Quote kein Beleg</string>
     <string name="mboard_dict_scale_category">Wörterbuch %1$s</string>
     <string name="mboard_dict_scale_kind">Umrechnung der Häufigkeit</string>
-    <string name="mboard_dict_scale_kind_summary">Log: Häufigkeitswert wächst mit dem Logarithmus (DE, EN, ES). Rang: wächst gleichmäßig mit dem Rang (HU)</string>
+    <string name="mboard_dict_scale_kind_summary">Log: Häufigkeitswert wächst mit dem Logarithmus (MBoard- und HeliBoard-Wörterbücher). Rang: wächst gleichmäßig mit dem Rang (älteres HU-Wörterbuch)</string>
     <string name="mboard_dict_scale_log">Log</string>
     <string name="mboard_dict_scale_rank">Rang</string>
     <string name="mboard_dict_anchor_share">Anteil Ankerwort</string>
-    <string name="mboard_dict_anchor_share_summary">Anteil des häufigsten Ankerworts (%1$s) am Text. 0,03 = 3 %%</string>
+    <string name="mboard_dict_anchor_share_summary">Anteil des häufigsten Ankerworts (%1$s) am Text. 0,03 = 3 %%. Startwert aus dem MBoard-Wörterbuch nachgerechnet</string>
     <string name="mboard_dict_step">Faktor je Stufe</string>
-    <string name="mboard_dict_step_summary">So viel häufiger ist ein Wort je Stufe des Häufigkeitswerts. Gemessen 1,07</string>
+    <string name="mboard_dict_step_summary">So viel häufiger ist ein Wort je Stufe des Häufigkeitswerts. Startwert aus dem MBoard-Wörterbuch nachgerechnet</string>
     <string name="mboard_dict_anchor_rank">Rang des Ankerworts</string>
     <string name="mboard_dict_anchor_rank_summary">Rang der häufigsten Wörter (%1$s); HU gemessen 80</string>
     <string name="mboard_dict_ranks_per_step">Ränge je Stufe</string>
@@ -219,4 +221,6 @@ Sinnvoll nach Wechsel von Handy, Hülle oder Tastaturgröße.</string>
     <string name="mboard_finger_verbose">Versatz-Ansicht ausführlich</string>
     <string name="mboard_finger_verbose_summary">Zeigt in „Gelernter Finger-Versatz“ je Taste davor alle Stufen: Tipps n, Mittel μ und Streuung σ der eigenen Tipps, Anteil w, danach Versatz und Streuung; zuletzt „final“ = was beim Tippen wirkt. Werte in Tasten, x|y.</string>
     <string name="mboard_dictionaries_hint">MBoard liefert keine Wörterbücher mit. Größere MBoard-Wörterbücher, Antippen lädt die Datei: %s. Danach hier hinzufügen. Andere Sprachen: Link unten.&lt;br&gt;&lt;br&gt;</string>
+    <!-- Kennzeichen auf der Leertaste: leer im Release, „beta“ in app/src/beta (Anschlussstelle 21) -->
+    <string name="mboard_build_marker" translatable="false"></string>
 </resources>

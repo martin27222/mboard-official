@@ -1,10 +1,10 @@
 # mboard-language 1 es
 # Startwerte Spanisch (README_MBOARD_CORE.md "Neue Sprache").  MBoard-Wörterbuch Lateinamerika (README_BUILD_DICTS.md auf Branch dict-de).
-# WHY anchor_share 0,04: Größenordnung von "de"/"que" (unbelegt).  WHY step 1,07: Steigung von ln(Rang) über f, gemessen ES 1,07 bis 1,08.
-# WHY new_word_share 0,005: Messung 2026-12-24 (README_MBOARD_MODELL_HAEUFIGKEIT.md „Neue Folge“), 1 % / 0,7 % / 0,5 %: echte Sätze ±0 / +4 / +7, seltene Wörter ±0 / ±0 / −1 (ohne Kompositum-Tabelle).
+# WHY new_word_share 0,003: Messung 2026-12-27 nach neuer Skala (README_MBOARD_MODELL_HAEUFIGKEIT.md „Skala nachgerechnet“): 0,5 % → 0,3 %: fest −2, echte Sätze +5; 1 %: schlechter.  Vorher gegen die alte, zu schwere Skala eingestellt.
+# WHY anchor_share 0,0593 und step 1,0801: aus dem MBoard-Wörterbuch nachgerechnet 2026-12-27 (README_BUILD_DICTS.md § Skala, Branch dict-de): step = (größte Zählung + 1)^(1/239) laut Bauformel, größte Zählung so, dass alle Anteile zusammen 1 ergeben (Gesamtzahl tokens_training).  Vorher geschätzt 1,07 / 0,04: Summe 1,26 statt 1, seltene Wörter zu schwer.  Ab dem nächsten Bau exakt aus dem Bau-Bericht (skala).
 scale	log
 anchors	de,que
-anchor_share	0.04
-step	1.07
+anchor_share	0.0593
+step	1.0801
 dictionary_url	https://github.com/martin27222/mboard-official/raw/main/dicts/main_es_mboard.dict
-new_word_share	0.005
+new_word_share	0.003

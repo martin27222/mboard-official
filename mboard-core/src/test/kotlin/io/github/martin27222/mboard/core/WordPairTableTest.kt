@@ -59,8 +59,8 @@ class WordPairTableTest {
 
     // --- Wirkung auf den Wörterbuch-Anteil
 
-    /** Anteil allein = 3 % × 1,07^(f − 216) (Anker "der"). */
-    private fun alone(f: Int): Double = 0.03 * 1.07.pow(f - 216)
+    /** Anteil allein laut mitgelieferter DE-Skala (Anker "der" f 216).  WHY nicht als Zahl: die Skala wird aus dem Wörterbuch nachgerechnet. */
+    private fun alone(f: Int): Double = SHIPPED_SCALES.getValue("de").share(f, 216)
 
     private val dicts: LanguageSource = frequencies(
         "de" to mapOf("der" to 216, "Buch" to 160, "Haus" to 175, "Auto" to 150, "ist" to 200),
@@ -89,7 +89,7 @@ class WordPairTableTest {
     }
 
     @Test fun tableShareBelowTheWordAloneFallsBackToDictionaryPair() {
-        // "das Haus": Tabelle 0,03 % < allein 0,19 % → Wörterbuch-Paar f 200
+        // "das Haus": Tabelle 0,03 % < allein 0,14 % → Wörterbuch-Paar f 200
         val f: Frequency = frequency("Haus", "das")
         assertEquals(alone(200), f.dictionary, 1e-12)
         assertTrue(f.dictionaryAfterPrev)

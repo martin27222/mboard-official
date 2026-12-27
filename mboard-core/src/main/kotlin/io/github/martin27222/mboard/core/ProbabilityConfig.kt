@@ -206,10 +206,21 @@ data class ProbabilityConfig(
      */
     val accentForgotten: Double = 0.05,
     /**
+     * Startwert derselben Quote für Akut und Doppelakut ("a" statt "á", "o" statt "ő", [Accents.HARD_MARKS]).
+     * WHY 10 % (Vorgabe Nutzer 2026-12-27): umständlicher zu tippen, werden öfter weggelassen; 15 % brachte in der HU-Messung (frisch) −16 fest, −13 echte Sätze.  **Annahme**.
+     */
+    val accentForgottenHard: Double = 0.10,
+    /**
      * Vorab-Gewicht dieser Quote in gemeinten Zusatzbuchstaben.  WHY 20 statt 1 ÷ Startquote der Nachbartaste (588): Menschen unterscheiden
      *     sich hier stark, die eigene Zählung soll nach wenigen Dutzend Buchstaben gelten (10 von 100 vergessen -> 9,9 % statt 1,6 %).
      */
     val accentPriorLetters: Double = 20.0,
+    /**
+     * Vorab-Gewicht der Stufe "Sprache über alle Akzentarten" (Faktor der Sprache, [ErrorModel]) in gemeinten Zusatzbuchstaben.
+     * WHY 100 (Vorgabe Nutzer 2026-12-27: andere Akzentarten mit viel weniger Gewicht): ö 50 von 100 vergessen hebt á ohne Daten von 10 %
+     *     auf 55 % statt 85 %, ö 10 von 50 auf 20 % statt 31 %.  **Annahme**, ohne Messung.
+     */
+    val accentPriorLanguage: Double = 100.0,
     /**
      * Umschalttaste vergessen ("leben" für "Leben"), Startwert der gelernten Quote ([ErrorModel]); fest für andere Abweichungen in Groß/klein.
      * WHY 0,08: Mittelwert zwischen 0,2 ("leben" blieb, "weiterschauen" nicht) und 0,02 (beide bleiben), Vorgabe Nutzer 2026-12-04.
@@ -305,7 +316,7 @@ data class ProbabilityConfig(
         require(consciousFactor >= 0.0) { "consciousFactor must be >= 0, was $consciousFactor" }
         require(followUpFactor >= 1.0) { "followUpFactor must be >= 1, was $followUpFactor" }
         require(frequencyExponent > 0.0) { "frequencyExponent must be > 0, was $frequencyExponent" }
-        listOf(substituteNear, substituteFar, omitted, extra, swapped, spaceMissing, caseChanged, strayShift, accentForgotten).forEach { rate ->
+        listOf(substituteNear, substituteFar, omitted, extra, swapped, spaceMissing, caseChanged, strayShift, accentForgotten, accentForgottenHard).forEach { rate ->
             require(rate > 0.0 && rate < 1.0) { "typo rates must be in (0,1), was $rate" }
         }
         require(extraRepeatedShare > 0.0 && extraNeighbourShare > 0.0 && extraRepeatedShare + extraNeighbourShare < 1.0) {
@@ -316,6 +327,7 @@ data class ProbabilityConfig(
         require(newWordPriorWords > 0.0) { "newWordPriorWords must be > 0, was $newWordPriorWords" }
         require(wordRatePriorWords > 0.0) { "wordRatePriorWords must be > 0, was $wordRatePriorWords" }
         require(accentPriorLetters > 0.0) { "accentPriorLetters must be > 0, was $accentPriorLetters" }
+        require(accentPriorLanguage > 0.0) { "accentPriorLanguage must be > 0, was $accentPriorLanguage" }
         require(pairPriorErrors > 0.0) { "pairPriorErrors must be > 0, was $pairPriorErrors" }
         require(learnedRateFloor in 0.0..1.0) { "learnedRateFloor must be in [0,1], was $learnedRateFloor" }
         require(splitMaxTypos >= 0) { "splitMaxTypos must be >= 0, was $splitMaxTypos" }
@@ -335,6 +347,9 @@ data class ProbabilityConfig(
 
     /** Startwert von ν in [language]. */
     fun newWordShareOf(language: String): Double = newWordShares[language] ?: newWordShare
+
+    /** Startquote "Zusatzzeichen vergessen" von [letter] (klein) nach seiner Akzentart ([Accents.HARD_MARKS]). */
+    fun accentStartOf(letter: Char): Double = if (Accents.markOf(letter) in Accents.HARD_MARKS) accentForgottenHard else accentForgotten
 
     fun scaleOf(language: String): DictScale = DictScale.defaultOf(language, dictionaryScales)
 

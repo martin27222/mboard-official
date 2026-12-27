@@ -4,7 +4,7 @@ parts	3	2	0.251854
 parts	3	3	0.0597107
 front_total	506679	1239248
 back_total	506679	1186357	54411.5
-upper_total	278068
+upper_total	278066
 front	aach	2	2
 front	aachen	6	6
 front	aachenaufent	1.5	1.5
@@ -664,7 +664,7 @@ front	abplatte	1	0
 front	abplattungs	4	4
 front	abplatz	3	0
 front	abplatzen	3	0
-front	abpr	7.083	2.35
+front	abpr	7.083	2.34
 front	abprall	1.333	0
 front	abprallen	2.333	0
 front	abpres	1.917	0
@@ -1163,7 +1163,7 @@ front	abwähl	6	0
 front	abwälz	3	0
 front	abwälzen	3	0
 front	abwärme	12	6
-front	abwärts	139.6	9.73
+front	abwärts	139.6	9.75
 front	abwärtsfahr	1.167	0
 front	abwärtsfahren	1.667	0
 front	abwärtsfal	1.083	0
@@ -1545,7 +1545,7 @@ front	achsen	15.5	9
 front	achsenpar	1	0
 front	achsensym	2.5	0
 front	achslast	1	1
-front	acht	134	8.16
+front	acht	134	8.15
 front	achtb	2	0
 front	achte	1	0
 front	achteck	1	1
@@ -3265,7 +3265,7 @@ front	anrüchige	1	0
 front	anrück	1.5	0
 front	anrücken	2.5	0
 front	anrühr	1	0
-front	ans	59.5	5.68
+front	ans	59.5	5.67
 front	ansage	7.333	7.33
 front	ansagen	3.5	0
 front	ansager	1.333	1.33
@@ -4289,7 +4289,7 @@ front	arkus	3	3
 front	arl	2	2
 front	arlas	2	2
 front	arlberg	2	2
-front	arm	68	35.2
+front	arm	68	35.1
 front	armagnaken	1.5	1.5
 front	armagnakenfeld	1.5	1.5
 front	armaturen	6	6
@@ -5689,7 +5689,7 @@ front	ausdörren	1.667	0
 front	ausdünn	2.5	0
 front	ausdünnen	3	0
 front	ausdünsten	2	0
-front	auseinander	343.2	9.38
+front	auseinander	343.2	9.41
 front	auseinanderb	7.167	0
 front	auseinanderbau	1.667	0
 front	auseinanderbauen	1.667	0
@@ -6840,7 +6840,7 @@ front	autokataly	1.333	0
 front	autokauf	1	1
 front	autokennzeichen	1	1
 front	autokino	2	2
-front	autokla	6.5	0.418
+front	autokla	6.5	0.426
 front	autoklavier	3	0
 front	autoklavieren	3	0
 front	autokosten	1	1
@@ -8551,7 +8551,7 @@ front	bergmisch	1	1
 front	bergreis	1	1
 front	bergrenn	1	1
 front	bergrettungs	5	5
-front	bergs	1.5	1.42
+front	bergs	1.5	1.43
 front	bergsport	3	3
 front	bergsteig	2.667	1.5
 front	bergsteigen	1.667	0
@@ -9450,7 +9450,7 @@ front	biber	18	18
 front	biberach	1	1
 front	bibern	1	1
 front	bibliografie	2	1.5
-front	bibliographie	2	1.84
+front	bibliographie	2	1.85
 front	biblioma	4	2
 front	bibliomanin	1	1
 front	bibliothek	2	0
@@ -9996,11 +9996,11 @@ front	blondge	1	0
 front	blondier	6	3
 front	blondieren	3	0
 front	blondiermittel	2	2
-front	bloß	36.7	3.68
+front	bloß	36.7	3.67
 front	bloßge	1.5	0
 front	bloßleg	1.667	0
 front	bloßlegen	1.667	0
-front	bloßlie	1.833	0.676
+front	bloßlie	1.833	0.671
 front	bloßlieg	1.167	0
 front	bloßliegen	1.5	0
 front	bloßstell	1.333	0
@@ -11565,7 +11565,7 @@ front	christophs	4	4
 front	christus	38	38
 front	christusritter	1	1
 front	christusw	2	2
-front	chrom	46.83	29.1
+front	chrom	46.83	29
 front	chroman	2	2
 front	chromat	14	7
 front	chromatin	9.5	9.5
@@ -11902,7 +11902,7 @@ front	daherstapf	1.667	0
 front	daherstapfen	1.667	0
 front	dahert	2.5	0
 front	daherzu	3.5	0
-front	dahin	465.4	9.93
+front	dahin	465.4	9.91
 front	dahinbeweg	1.667	0
 front	dahinbewegen	1.667	0
 front	dahindämmern	2	0
@@ -11942,7 +11942,7 @@ front	dahinraffen	1.667	0
 front	dahinreden	2	0
 front	dahinroll	1.667	0
 front	dahinrollen	1.667	0
-front	dahinsch	16.25	0.7
+front	dahinsch	16.25	0.696
 front	dahinscheid	1.167	0
 front	dahinscheiden	1.667	0
 front	dahinschleich	1.167	0
@@ -12254,7 +12254,7 @@ front	dauben	2	2
 front	dauer	251.8	203
 front	dauerab	1.5	1.5
 front	daueran	2	2
-front	dauerarbeits	3.5	1.24
+front	dauerarbeits	3.5	1.26
 front	dauerauftrags	1.5	1.5
 front	dauerbe	1.5	1.5
 front	dauerelas	1.5	0
@@ -14399,7 +14399,7 @@ front	durchnummerieren	1.667	0
 front	durchnässen	2	0
 front	durchorganisier	4.667	0
 front	durchorganisieren	1.667	0
-front	durchpau	2.417	0.592
+front	durchpau	2.417	0.583
 front	durchpaus	1.417	0
 front	durchpausen	1.417	0
 front	durchpeitsch	1.667	0
@@ -15170,7 +15170,7 @@ front	einfluten	2	0
 front	einflüstern	2	0
 front	einforder	5.5	0
 front	einfordern	2	0
-front	einfr	7.95	0.867
+front	einfr	7.95	0.875
 front	einfriede	1	0
 front	einfrieden	4	0
 front	einfrieren	1.667	0
@@ -16377,7 +16377,7 @@ front	elektroakus	1	0
 front	elektroaltgeräte	1	1
 front	elektroanlagen	2	2
 front	elektroauto	3.5	3.5
-front	elektrobetri	1.417	0.209
+front	elektrobetri	1.417	0.213
 front	elektroden	40.5	40.5
 front	elektrodenab	1.5	1.5
 front	elektrodenan	2	2
@@ -16593,7 +16593,7 @@ front	empirie	4.5	0
 front	empiriege	1.5	0
 front	empirik	1	1
 front	empiris	2	0
-front	empor	322.8	9.22
+front	empor	322.8	9.17
 front	emporarbeiten	2	0
 front	emporblick	1.667	0
 front	emporblicken	1.667	0
@@ -18469,7 +18469,7 @@ front	eurozentris	1	0
 front	eutek	4	0
 front	euter	3	3
 front	euthanasie	11	11
-front	eutrophie	2	1.16
+front	eutrophie	2	1.15
 front	eutrophieren	4	0
 front	eva	1.5	1.5
 front	evakuieren	3	0
@@ -19365,7 +19365,7 @@ front	feilschen	3	0
 front	feilzu	3.167	0
 front	feilzubiet	1.167	0
 front	feilzubieten	1.667	0
-front	fein	248.8	51.8
+front	fein	248.8	51.9
 front	feinab	1	1
 front	feinbild	1	1
 front	feind	16	12
@@ -19773,7 +19773,7 @@ front	festplatten	20.5	20.5
 front	festpreis	3.667	3.667
 front	festpunkt	1	1
 front	festrennen	1.167	0
-front	fests	4.5	1.32
+front	fests	4.5	1.33
 front	festsaug	1.667	0
 front	festsaugen	1.667	0
 front	festschm	2.333	0
@@ -20860,7 +20860,7 @@ front	forstminister	1	1
 front	forstpflanzen	1.5	1.5
 front	forstsamen	1	1
 front	forstwirtschafts	7.667	7.667
-front	fort	931.3	89.6
+front	fort	931.3	89.4
 front	fortbe	15.5	1
 front	fortbeg	3.833	0
 front	fortbestande	1.333	0
@@ -20961,7 +20961,7 @@ front	fortsetzungsge	1	1
 front	fortsetzungsk	1.5	1.5
 front	fortspinn	1.167	0
 front	fortspinnen	1.667	0
-front	fortsprin	1.5	0.582
+front	fortsprin	1.5	0.574
 front	fortspül	1.667	0
 front	fortspülen	1.667	0
 front	fortsteh	1.083	0
@@ -24221,7 +24221,7 @@ front	glaukoman	1.5	1.5
 front	glazial	15	15
 front	glazio	5	0
 front	glaziologin	1	1
-front	gleich	223.1	9.25
+front	gleich	223.1	9.28
 front	gleichal	6	0
 front	gleichaltrigen	1	1
 front	gleichbe	7.75	0.5
@@ -25443,7 +25443,7 @@ front	güterverteilzent	1	1
 front	güterwagen	2	2
 front	güterzug	1	1
 front	gütezeichen	1	1
-front	haar	89.33	56.6
+front	haar	89.33	56.7
 front	haarbalg	4	4
 front	haarbüschel	5	5
 front	haardt	9	9
@@ -26628,7 +26628,7 @@ front	hephaisto	1.5	1.5
 front	hephaistos	1.5	1.5
 front	heppenh	1	1
 front	heppenheim	1	1
-front	her	2941	75.6
+front	her	2941	75.5
 front	hera	12.17	3
 front	herab	713.9	13.2
 front	herabbe	14.67	0
@@ -26977,7 +26977,7 @@ front	herausschütteln	1.333	0
 front	heraussegmentier	1.667	0
 front	heraussegmentieren	1.667	0
 front	heraussp	8.75	0.5
-front	herausspren	1.5	0.592
+front	herausspren	1.5	0.583
 front	herausspringen	1.083	0
 front	heraussprudeln	2	0
 front	herausstanz	1.167	0
@@ -27099,7 +27099,7 @@ front	herbar	8	8
 front	herbarbe	1	1
 front	herbe	20.33	3.33
 front	herbeg	2.833	0.333
-front	herbei	297.7	18.8
+front	herbei	297.7	18.7
 front	herbeib	3.6	0.333
 front	herbeibr	2.583	0
 front	herbeidrän	1.5	0.75
@@ -27132,7 +27132,7 @@ front	herbeischaffen	1.667	0
 front	herbeischlepp	1.667	0
 front	herbeischleppen	1.667	0
 front	herbeisp	2.833	0.458
-front	herbeit	3.35	0.375
+front	herbeit	3.35	0.37
 front	herbeiwink	1.667	0
 front	herbeiwinken	1.667	0
 front	herbeiwünsch	1.667	0
@@ -27306,7 +27306,7 @@ front	herkunfts	29.5	23
 front	herkunftsan	2	0
 front	herkunftsanzeigen	1.167	0
 front	herkunftsnachweis	1	1
-front	herlan	1.5	0.614
+front	herlan	1.5	0.606
 front	herlaufen	1.333	0
 front	herleit	6.167	0
 front	herleiten	1.667	0
@@ -27673,7 +27673,7 @@ front	hervorb	7.433	0.5
 front	hervorblitz	1.667	0
 front	hervorblitzen	1.667	0
 front	hervorbrechen	1.167	0
-front	hervord	3.083	0.546
+front	hervord	3.083	0.544
 front	hervordrän	1.083	0.625
 front	hervorge	20.25	0
 front	hervorgebroche	1.5	0
@@ -27810,7 +27810,7 @@ front	herzuschicken	1.167	0
 front	herzut	2.5	0
 front	herzutreiben	1.167	0
 front	herzuzockeln	2	0
-front	herüber	719.1	5.6
+front	herüber	719.1	5.58
 front	herüberbe	6.833	0.75
 front	herüberbeg	3.167	0
 front	herüberblasen	1.417	0
@@ -27995,7 +27995,7 @@ front	himmelstürmen	1.117	0
 front	himmelwei	2	0
 front	himmelweit	1	0
 front	himmlische	1	0
-front	hin	2932	95
+front	hin	2932	94.8
 front	hinab	579	3.5
 front	hinabbe	15	0
 front	hinabbeg	3.833	0
@@ -28044,9 +28044,9 @@ front	hinabzuschleudern	4	0
 front	hinabzusteigen	1.167	0
 front	hinabzustürzen	1.167	0
 front	hinarbeiten	2	0
-front	hinauf	569.6	2.47
+front	hinauf	569.6	2.46
 front	hinaufarbeiten	1.333	0
-front	hinaufbe	15.83	0.633
+front	hinaufbe	15.83	0.625
 front	hinaufbeg	5.167	0
 front	hinaufbegleiten	1	0
 front	hinaufbeweg	1.667	0
@@ -28085,7 +28085,7 @@ front	hinaufzu	36.22	0
 front	hinaufzube	2.333	0
 front	hinaufzuf	1.167	0
 front	hinaufzuschießen	1.167	0
-front	hinaus	717.5	6.57
+front	hinaus	717.5	6.54
 front	hinausbe	3	0
 front	hinausbeg	3.333	0
 front	hinausbegleiten	1	0
@@ -28249,7 +28249,7 @@ front	hindustani	1	0
 front	hindämmern	2	0
 front	hineil	1.667	0
 front	hineilen	1.667	0
-front	hinein	1321	9.58
+front	hinein	1321	9.56
 front	hineinarbeiten	1.333	0
 front	hineinba	1.167	0
 front	hineinbe	13.83	0.75
@@ -28532,7 +28532,7 @@ front	hinspiel	13.67	12
 front	hinspielen	1.667	0
 front	hinspieler	1	1
 front	hinspielresul	1.5	1.5
-front	hinst	14.17	0.832
+front	hinst	14.17	0.824
 front	hinstell	7.667	0
 front	hinstellen	1.667	0
 front	hinsteuern	2	0
@@ -29626,7 +29626,7 @@ front	hundsgift	3	3
 front	hundszahn	3	3
 front	hunger	29.67	25.2
 front	hungern	1	0
-front	hungerstreik	2.333	1.82
+front	hungerstreik	2.333	1.83
 front	hungerstreiken	1.333	0
 front	hungrige	1	0
 front	hunnen	20.67	20.67
@@ -31138,7 +31138,7 @@ front	ironische	1	0
 front	ironisier	3	0
 front	ironisieren	2	0
 front	iroschot	3	0
-front	irr	36.67	18.1
+front	irr	36.67	18
 front	irrational	2	2
 front	irrationale	1	0
 front	irre	43.67	9.33
@@ -33626,7 +33626,7 @@ front	knallige	1	0
 front	knalls	1	0.5
 front	knallsa	1.5	0
 front	knallv	2.5	0
-front	knapp	21.67	3.16
+front	knapp	21.67	3.15
 front	knappen	1.333	1.33
 front	knappgehalte	1.5	0
 front	knappheits	8.5	8.5
@@ -35426,7 +35426,7 @@ front	krosse	1	0
 front	krossgebrate	1.5	0
 front	krug	12	0
 front	krumen	5	5
-front	krumm	114.5	26.2
+front	krumm	114.5	26.1
 front	krummbach	1	1
 front	krummbie	1.333	0
 front	krummbieg	1.167	0
@@ -36311,7 +36311,7 @@ front	lamms	1	1
 front	lampen	16.75	16.75
 front	lampion	2	2
 front	lampionum	2	2
-front	lan	4.5	2.92
+front	lan	4.5	2.93
 front	lancieren	4	0
 front	land	218.8	151
 front	landarmen	1	1
@@ -37500,8 +37500,8 @@ front	lid	42	42
 front	lidh	3	3
 front	lidschluss	4	4
 front	lidspalten	6	6
-front	lieb	56	4.58
-front	liebbe	8.333	0.582
+front	lieb	56	4.57
+front	liebbe	8.333	0.574
 front	liebbehalte	1.5	0
 front	liebbehalten	1.333	0
 front	liebe	20.5	5.5
@@ -37956,7 +37956,7 @@ front	lord	7.667	7.667
 front	lorentz	17	10
 front	lorenz	3	3
 front	lorm	3	3
-front	los	659.4	70.6
+front	los	659.4	70.5
 front	losbe	5	0.5
 front	losbekomme	3	0
 front	losbind	1.167	0
@@ -38032,7 +38032,7 @@ front	lossagen	1.667	0
 front	lossau	1.417	0
 front	lossaus	1.417	0
 front	lossausen	1.417	0
-front	lossch	15.83	1.68
+front	lossch	15.83	1.67
 front	losschick	1.667	0
 front	losschicken	1.667	0
 front	losschieß	1.167	0
@@ -39933,7 +39933,7 @@ front	mikroanaly	1.333	0
 front	mikrobakteri	1	0
 front	mikroben	9	9
 front	mikrobio	2	0
-front	mikrobiz	2.5	1.41
+front	mikrobiz	2.5	1.4
 front	mikrobizi	3.5	0.25
 front	mikrochip	1	1
 front	mikrodaten	1	1
@@ -41035,7 +41035,7 @@ front	molassesands	1	1
 front	molassesandst	1.5	1.5
 front	molch	4	4
 front	moldau	4	4
-front	mole	8	0.266
+front	mole	8	0.25
 front	molekular	30.83	24.8
 front	molekulardyna	2	0
 front	molekulargewichts	7	7
@@ -41903,7 +41903,7 @@ front	nachhelf	1.167	0
 front	nachhelfen	1.667	0
 front	nachhethi	2	0
 front	nachhilfe	6.5	6.5
-front	nachhin	2	0.614
+front	nachhin	2	0.606
 front	nachhink	1.667	0
 front	nachhinken	1.667	0
 front	nachhol	4.333	4
@@ -44868,7 +44868,7 @@ front	paragrafieren	4	0
 front	paragraph	2	2
 front	paragraphen	22.33	17.3
 front	paragraphenr	1	1
-front	paragraphie	2	1.27
+front	paragraphie	2	1.25
 front	paragraphieren	4	0
 front	paraguay	2	2
 front	parakonsist	3	0
@@ -45304,7 +45304,7 @@ front	peptid	4.5	3.5
 front	peptidbruch	2.5	2.5
 front	peptidyltransferase	2	2
 front	pepton	2	2
-front	per	68.17	24.7
+front	per	68.17	24.6
 front	perambulator	5.5	5.5
 front	perambulatorbe	1.5	1.5
 front	perbo	1.5	1.5
@@ -47153,7 +47153,7 @@ front	proktologin	1	1
 front	proku	5.5	5.5
 front	prolaps	2	2
 front	prolep	4	0
-front	prolet	19	3.35
+front	prolet	19	3.34
 front	proletarier	4	4
 front	proletarisieren	2	0
 front	proleten	2.5	0
@@ -47585,7 +47585,7 @@ front	psychotische	1	0
 front	pub	2	0
 front	pubertier	1	0
 front	pubertäts	5	5
-front	publik	12.5	1.16
+front	publik	12.5	1.15
 front	publikation	1	1
 front	publikations	56.83	44.8
 front	publikationsbe	1.333	1.33
@@ -47647,7 +47647,7 @@ front	pumpensch	1	1
 front	punkt	55.5	31.6
 front	punktab	1	1
 front	punkte	27.5	26.5
-front	punkten	2.5	0.0823
+front	punkten	2.5	0.0737
 front	punktgesch	1.5	0
 front	punktschrift	2	2
 front	punktspiel	3.5	3.5
@@ -47664,7 +47664,7 @@ front	puppentheater	2.5	2.5
 front	pups	1	0
 front	pupsen	1.5	0
 front	pur	1.5	0
-front	purifi	12	1.23
+front	purifi	12	1.21
 front	purifizieren	2	0
 front	purim	6	6
 front	purin	7	7
@@ -48167,7 +48167,7 @@ front	rangierbe	1.667	1.667
 front	rangieren	1.333	0
 front	rangierfahr	2	2
 front	rangiervor	1.5	1.5
-front	ranglisten	7.5	4.92
+front	ranglisten	7.5	4.93
 front	rangs	1.5	1.5
 front	rangun	1	1
 front	rangäl	1.5	0
@@ -49094,7 +49094,7 @@ front	reklame	43	43
 front	reklamier	8.5	0
 front	reklamieren	2.5	0
 front	rekognitions	4	4
-front	rekognos	13	1.27
+front	rekognos	13	1.25
 front	rekognoszieren	2	0
 front	rekolonialisier	3	0
 front	rekolonialisieren	3	0
@@ -51135,7 +51135,7 @@ front	schachtröhrenbe	1.333	1.33
 front	schachtröhrenber	1.333	1.33
 front	schachwelt	1	1
 front	schade	1	0
-front	schaden	58.5	37.7
+front	schaden	58.5	37.6
 front	schadenauf	1	1
 front	schadenaufnahme	1	1
 front	schadenersatz	10.5	8
@@ -51198,7 +51198,7 @@ front	schalentier	1.5	1.5
 front	schalkhaf	3	0
 front	schalkhaft	1.5	0
 front	schalkhafte	1	0
-front	schall	95.28	49.9
+front	schall	95.28	49.8
 front	schallab	1.7	0
 front	schallabstrahlen	1.117	0
 front	schalldämm	3.833	3.5
@@ -51321,7 +51321,7 @@ front	schattieren	4	0
 front	schattierungs	4	4
 front	schatullen	5	5
 front	schatz	18.67	15.9
-front	schatzsuch	1.167	0.418
+front	schatzsuch	1.167	0.426
 front	schatzsuchen	1.667	0
 front	schau	93.33	66.2
 front	schaubienen	1	1
@@ -51397,7 +51397,7 @@ front	scheinen	1	0
 front	scheingew	1	1
 front	scheinh	5.333	0
 front	scheinkäufer	1	1
-front	scheinselb	1.5	0.418
+front	scheinselb	1.5	0.426
 front	scheinselbst	1.5	0
 front	scheinwerfer	22	22
 front	scheinwerferein	1.5	1.5
@@ -51513,7 +51513,7 @@ front	schiefgezo	1.333	0
 front	schiefgezoge	1.333	0
 front	schieflach	1.667	0
 front	schieflachen	1.667	0
-front	schieflie	2.333	0.633
+front	schieflie	2.333	0.625
 front	schieflieg	1.167	0
 front	schiefliegen	1.5	0
 front	schiefsym	3	0
@@ -52144,7 +52144,7 @@ front	schnüffeln	1	0
 front	schnür	12	9
 front	schnüren	3	0
 front	schober	1	1
-front	schock	44	18.6
+front	schock	44	18.7
 front	schockanruf	1	1
 front	schocken	3	0
 front	schockfarbe	3	0
@@ -56973,7 +56973,7 @@ front	sulfidge	1.5	0
 front	sulfit	5	4
 front	sulfitab	2	2
 front	sulfitabf	1	1
-front	sulfo	12	4.35
+front	sulfo	12	4.34
 front	sulfon	1.5	1.5
 front	sulfox	3	3
 front	sulfuryl	4.5	4.5
@@ -57539,7 +57539,7 @@ front	tangentialp	1.5	1.5
 front	tanger	1	1
 front	tangier	2.5	0
 front	tangieren	2.5	0
-front	tank	46.5	44.8
+front	tank	46.5	44.9
 front	tanken	2.5	0
 front	tanker	6.5	6.5
 front	tankerun	3.5	3.5
@@ -58606,7 +58606,7 @@ front	tombola	2.333	2.33
 front	tombolagew	1	1
 front	tomo	7	0
 front	tomogra	2	0
-front	ton	123.1	99.8
+front	ton	123.1	99.9
 front	tonarm	3	3
 front	tonart	1	1
 front	tonarten	1	1
@@ -59049,7 +59049,7 @@ front	trauf	11	10
 front	traufen	5	0
 front	traufge	1	1
 front	trauliche	1	0
-front	traum	107	92.4
+front	traum	107	92.3
 front	trauma	4	3
 front	traumatische	1	0
 front	traumatisier	1	0
@@ -59948,7 +59948,7 @@ front	umhals	3	0
 front	umhalsen	3	0
 front	umhau	3	0
 front	umhauen	3	0
-front	umher	204.7	4.93
+front	umher	204.7	4.92
 front	umherbeweg	1.667	0
 front	umherbewegen	1.667	0
 front	umherblick	1.667	0
@@ -59963,7 +59963,7 @@ front	umhergezoge	1.333	0
 front	umherr	4.5	0.5
 front	umherreis	1.333	0
 front	umherreisen	1.333	0
-front	umhersc	11.83	0.0921
+front	umhersc	11.83	0.0833
 front	umherschau	1.167	0
 front	umherschauen	1.167	0
 front	umherschl	3.5	0
@@ -60120,7 +60120,7 @@ front	umrühren	3	0
 front	umrüst	11	4
 front	umrüste	1	0
 front	umrüsten	3	0
-front	ums	26	3.27
+front	ums	26	3.25
 front	umsatteln	4	0
 front	umsatz	123.5	80
 front	umsatzer	1.5	1.5
@@ -62441,7 +62441,7 @@ front	verdreif	5	0
 front	verdreifachen	4	0
 front	verdreizehn	4.5	0
 front	verdreizehnf	2.5	0
-front	verdreißig	4.5	0.352
+front	verdreißig	4.5	0.341
 front	verdreißigf	5.5	0
 front	verdresch	2	0
 front	verdreschen	3	0
@@ -63773,7 +63773,7 @@ front	verschöner	1	0
 front	verschönern	3	0
 front	verschönerungs	7.667	7.667
 front	verschüchtern	4	0
-front	verschütt	14.83	1.35
+front	verschütt	14.83	1.34
 front	verschütte	1	0
 front	verschütten	3	0
 front	verschüttgegange	1.333	0
@@ -64946,10 +64946,10 @@ front	vorbehalte	1	0
 front	vorbehalts	2.5	2.5
 front	vorbehaltsr	1.5	1.5
 front	vorbehandeln	2	0
-front	vorbei	373.8	5.08
+front	vorbei	373.8	5.07
 front	vorbeib	2.433	0
 front	vorbeibr	1.667	0
-front	vorbeieil	1.333	0.0823
+front	vorbeieil	1.333	0.0737
 front	vorbeieilen	1.333	0
 front	vorbeifahr	1	1
 front	vorbeiflanier	1.667	0
@@ -66256,7 +66256,7 @@ front	wedel	1	0
 front	wedeln	1	0
 front	weder	1	1
 front	weert	1	1
-front	weg	1439	47.3
+front	weg	1439	47.4
 front	wegan	2	0
 front	wegbe	5.333	1
 front	wegbekomme	3	0
@@ -67535,7 +67535,7 @@ front	widerspruchsfr	1	0
 front	widerspruchslos	1.5	0
 front	widerspruchsv	2	0
 front	widersprüchliche	1	0
-front	widerst	2.833	0.0823
+front	widerst	2.833	0.0737
 front	widerstands	65	27.5
 front	widerstandsbe	1.5	0
 front	widerstandsge	1	1
@@ -69876,7 +69876,7 @@ front	zurechne	1	0
 front	zurechnen	4	0
 front	zurechnungs	16	3.5
 front	zurechnungsg	1.5	1.5
-front	zurecht	264.5	6.62
+front	zurecht	264.5	6.59
 front	zurechtbasteln	2	0
 front	zurechtbie	1.333	0.5
 front	zurechtbieg	1.167	0
@@ -69962,7 +69962,7 @@ front	zurückbekomme	3	0
 front	zurückbekommen	1.333	0
 front	zurückberufe	1.5	0
 front	zurückberufen	1.333	0
-front	zurückbeu	1.5	0.633
+front	zurückbeu	1.5	0.625
 front	zurückbewe	1	0.5
 front	zurückbezahl	3.167	0
 front	zurückbezahlen	1.167	0
@@ -69988,7 +69988,7 @@ front	zurückeil	1.667	0
 front	zurückeilen	1.667	0
 front	zurückent	5.833	0
 front	zurückentwickeln	1.333	0
-front	zurücker	22.42	2.08
+front	zurücker	22.42	2.07
 front	zurückerbete	1.5	0
 front	zurückerbitten	1.167	0
 front	zurückerhalten	1.167	0
@@ -70986,7 +70986,7 @@ front	zweitbekannt	1	0
 front	zweitbevölkerungs	2	0
 front	zweitdi	2	2
 front	zweiterfolg	1	0
-front	zweitgebär	1.167	0.418
+front	zweitgebär	1.167	0.426
 front	zweitgebären	1.667	0
 front	zweitliga	19	15
 front	zweitligad	1.5	1.5
@@ -71190,7 +71190,7 @@ front	zünd	37.33	15
 front	zünde	1.333	0.333
 front	zündel	1	0
 front	zündeln	2	0
-front	zünden	1.5	0.192
+front	zünden	1.5	0.187
 front	zünder	2.333	2.33
 front	zündholz	3.5	3.5
 front	zündkerzen	2.5	2.5
@@ -71413,7 +71413,7 @@ front	überabzähl	2	0
 front	überaltern	1.5	0
 front	überanstreng	1.5	0
 front	überanstrengen	1.667	0
-front	überantw	3.667	0.418
+front	überantw	3.667	0.426
 front	überantworten	1.333	0
 front	überarbeiten	1.5	0
 front	überarbeitungs	5	2.5
@@ -72029,7 +72029,7 @@ back	abfliegen	1	0	0
 back	abfliegst	1	0	0
 back	abfliegt	1	0	0
 back	abfließe	1	0	0
-back	abfließen	1	0.114	0
+back	abfließen	1	0.106	0
 back	abfließest	1	0	0
 back	abflog	1	0	0
 back	abflogen	1	0	0
@@ -73494,7 +73494,7 @@ back	amputation	2	2	0
 back	amputiert	3	0	0
 back	amputierte	3	0.5	0
 back	amputiertem	4	0	0
-back	amputierten	3	0.165	0
+back	amputierten	3	0.147	0
 back	amputierter	3	0.5	0
 back	amputiertes	4	0	0
 back	amsel	1	1	0
@@ -73912,7 +73912,7 @@ back	anode	5.5	5.5	0
 back	anoden	6	6	0
 back	anomalie	5	5	0
 back	anomalien	9	9	0
-back	anonymisieren	1	0.228	0
+back	anonymisieren	1	0.211	0
 back	anonymisierens	1	1	0
 back	anorak	1	1	0
 back	anordnung	26.5	26.5	0
@@ -74143,7 +74143,7 @@ back	antrüget	2	0	0
 back	antwort	11	11	0
 back	antworten	5	5	0
 back	antwortend	1.167	0	0
-back	antwortende	1.033	0.418	0
+back	antwortende	1.033	0.426	0
 back	antwortzeit	1	1	0
 back	anwahl	1	1	0
 back	anwalt	13.5	13.5	0
@@ -74465,7 +74465,7 @@ back	arischen	22.33	0	0
 back	arischer	35.33	0	0
 back	arisches	39.83	0	0
 back	arisiere	11	0	2
-back	arisieren	10	5.35	0
+back	arisieren	10	5.34	0
 back	arisierend	9	0	0
 back	arisierende	6	0	0
 back	arisierendem	4.5	0	0
@@ -74511,7 +74511,7 @@ back	armbanduhren	2.5	2.5	0
 back	armbrust	1	1	0
 back	armbänder	2.5	2.5	0
 back	armbändern	1.5	1.5	0
-back	arme	114.5	29.3	0
+back	arme	114.5	29.4	0
 back	armee	24.5	24.5	0
 back	armeen	18	18	0
 back	armem	128.5	0	0
@@ -77458,7 +77458,7 @@ back	behagtest	1	0	0
 back	behagtet	1	0	0
 back	behalt	2	2	0
 back	behalte	2.75	0.75	0
-back	behalten	3.25	0.832	0
+back	behalten	3.25	0.824	0
 back	behaltend	5	0	0
 back	behaltende	3.833	0	0
 back	behaltendem	3.333	0	0
@@ -78062,10 +78062,10 @@ back	berechnungen	27	27	0
 back	berechnungsmethoden	2	2	0
 back	berechtigen	2	2	0
 back	berechtigt	20	0	0
-back	berechtigte	37.5	8.34	0
+back	berechtigte	37.5	8.35	0
 back	berechtigtem	53	0	0
 back	berechtigten	29.5	1	0
-back	berechtigter	40	4.73	0
+back	berechtigter	40	4.75	0
 back	berechtigtes	50	0	0
 back	berechtigung	8.5	8.5	0
 back	berechtigungen	11	11	0
@@ -78128,7 +78128,7 @@ back	bergbaues	1.5	1.5	0
 back	bergbaumuseum	1	1	0
 back	bergbaus	5.333	5.33	0
 back	berge	37	36	0
-back	bergen	29	28.2	0
+back	bergen	29	28.1	0
 back	bergend	1	0	0
 back	bergende	1	0	0
 back	bergens	3	3	0
@@ -79018,7 +79018,7 @@ back	betäubung	1	1	0
 back	betäubungsmittelgesetz	1	1	0
 back	betörung	1	1	0
 back	beuge	17	0	0
-back	beugen	26	0.133	0
+back	beugen	26	0.125	0
 back	beugend	6.5	0	0
 back	beugende	3.333	0	0
 back	beugendem	3.667	0	0
@@ -79037,7 +79037,7 @@ back	beugtet	18	0	0
 back	beugung	6	6	0
 back	beugungen	1	1	0
 back	beule	3.5	2.5	0
-back	beulen	4.333	3.56	0
+back	beulen	4.333	3.54	0
 back	beurlaubst	1	0	0
 back	beurlaubte	1	0	0
 back	beurlaubtem	1	0	0
@@ -79695,7 +79695,7 @@ back	bistümern	6.5	6.5	0
 back	bit	9	9	0
 back	bits	9	9	0
 back	bitte	19	7	0
-back	bitten	20.5	4.08	0
+back	bitten	20.5	4.07	0
 back	bittend	4.5	0	0
 back	bittende	2.333	0	0
 back	bittendem	2.333	0	0
@@ -79980,7 +79980,7 @@ back	blätterigem	1	0	0
 back	blätterigen	1	0	0
 back	blätteriger	1	0	0
 back	blätteriges	1	0	0
-back	blättern	74.5	70.9	0
+back	blättern	74.5	70.8	0
 back	blätternd	10.5	0	0
 back	blätternde	10.5	0	0
 back	blätterndem	5.333	0	0
@@ -80485,7 +80485,7 @@ back	breiigen	1	0	0
 back	breiiger	1	0	0
 back	breiiges	1	0	0
 back	breis	8	8	0
-back	breit	5.333	1.65	0
+back	breit	5.333	1.66	0
 back	breitband	1	1	0
 back	breitbandatlas	1	1	0
 back	breite	44.83	40	0
@@ -81690,7 +81690,7 @@ back	christlicher	8	0	0
 back	christliches	11	0	0
 back	christmesse	1	1	0
 back	christus	1	1	0
-back	chrom	4	0.835	0
+back	chrom	4	0.853	0
 back	chromat	4	4	0
 back	chromate	3	3	0
 back	chromaten	3	3	0
@@ -81943,7 +81943,7 @@ back	darlehens	6	6	0
 back	darlehenssumme	1.5	1.5	0
 back	darlehensverträgen	1	1	0
 back	darlehn	1	1	0
-back	darm	4.5	4.42	0
+back	darm	4.5	4.43	0
 back	darmchirurgie	1	1	0
 back	darmes	2	1	1
 back	darms	3	3	0
@@ -82004,7 +82004,7 @@ back	dates	1	1	1
 back	datete	1	0	0
 back	dateten	1	0	0
 back	datiere	5	0	0
-back	datieren	6	1.23	0
+back	datieren	6	1.21	0
 back	datierend	6	0	0
 back	datierende	3.5	0	0
 back	datierendem	3	0	0
@@ -82191,7 +82191,7 @@ back	dehydrogenase	4	4	0
 back	dehydrogenasen	4	4	0
 back	deich	1.5	1.5	0
 back	deiche	9.5	8.5	0
-back	deichen	6	5.23	0
+back	deichen	6	5.25	0
 back	deiches	4	4	0
 back	deichs	2.5	2.5	0
 back	deistischem	1	0	0
@@ -82301,7 +82301,7 @@ back	denen	1.833	0	1.833
 back	denke	6.5	0	0
 back	denken	35.5	33.1	0
 back	denkend	19.5	0	0
-back	denkende	10.33	0.418	0
+back	denkende	10.33	0.426	0
 back	denkendem	11.67	0	0
 back	denkenden	6.417	0	0
 back	denkender	9.833	0	0
@@ -82379,7 +82379,7 @@ back	derivation	1	1	0
 back	derivationen	1	1	0
 back	derivats	9	9	0
 back	dermatitis	2	2	0
-back	des	6167	20.9	6140
+back	des	6167	20.8	6140
 back	desaster	7	7	0
 back	desasters	2	2	0
 back	deserteure	1	1	0
@@ -82480,7 +82480,7 @@ back	deutlichkeit	1	1	0
 back	deutsch	29.67	3.5	0
 back	deutsche	20.83	2	0
 back	deutschem	41.67	0	0
-back	deutschen	18.83	1.84	0
+back	deutschen	18.83	1.85	0
 back	deutscher	28.67	3	0
 back	deutsches	35.17	1	0
 back	deutschland	5	5	0
@@ -82571,7 +82571,7 @@ back	dichromats	1	1	0
 back	dicht	16	9	0
 back	dichte	86	74.5	0
 back	dichtem	17	0	0
-back	dichten	41.5	27.2	0
+back	dichten	41.5	27.1	0
 back	dichtend	6	0	0
 back	dichtende	3.5	0	0
 back	dichtendem	3	0	0
@@ -83139,7 +83139,7 @@ back	domänenverwaltungen	1	1	0
 back	don	1	1	0
 back	donner	3	3	0
 back	donnere	2	0	0
-back	donnern	6	2.16	0
+back	donnern	6	2.15	0
 back	donnernd	1	0	0
 back	donnernde	1	0	0
 back	donnerns	1	1	0
@@ -83316,7 +83316,7 @@ back	dreckes	2	2	0
 back	drecks	4	4	0
 back	drehbüchern	1	1	0
 back	drehe	9.833	0	0
-back	drehen	8.083	4.15	0
+back	drehen	8.083	4.16	0
 back	drehend	18.83	0	0
 back	drehende	8.583	0	0
 back	drehendem	11.08	0	0
@@ -83377,7 +83377,7 @@ back	dreißigsten	6	0	0
 back	dreißigster	8	0	0
 back	dreißigstes	9	0	0
 back	dresche	1	0	0
-back	dreschen	3	1.18	0
+back	dreschen	3	1.17	0
 back	dreschend	1	0	0
 back	dreschens	1	1	0
 back	dreschmaschine	1	1	0
@@ -83407,7 +83407,7 @@ back	drill	3	3	0
 back	drillen	1	1	0
 back	drilling	1	1	0
 back	dringe	3	0.5	0.5
-back	dringen	6.417	0.0881	0
+back	dringen	6.417	0.0853	0
 back	dringend	1.833	0	0
 back	dringendem	1.083	0	0
 back	dringender	1	0	0
@@ -83526,7 +83526,7 @@ back	drängelst	2	0	0
 back	drängelt	1.5	0	0
 back	drängeltest	2	0	0
 back	drängeltet	1	0	0
-back	drängen	17.92	1.73	0
+back	drängen	17.92	1.72	0
 back	drängend	12	0	0
 back	drängende	6.5	0	0
 back	drängendem	6	0	0
@@ -83818,7 +83818,7 @@ back	dämonischem	1	0	0
 back	dämonischen	1	0	0
 back	dämonischer	1	0	0
 back	dämonisches	1	0	0
-back	dämonisieren	1	0.266	0
+back	dämonisieren	1	0.25	0
 back	dämonisierungen	1	1	0
 back	dämpfe	11	11	0
 back	dämpfen	17	17	0
@@ -83966,7 +83966,7 @@ back	düsteres	1	0	0
 back	ebbe	1	1	0
 back	ebbte	1	0	0
 back	ebbten	1	0	0
-back	eben	47	8.04	7.333
+back	eben	47	8.05	7.333
 back	ebender	8.283	0	8.283
 back	ebene	178.7	119	6.333
 back	ebenem	66.67	0	0
@@ -84315,7 +84315,7 @@ back	eiland	2	2	0
 back	eile	39.42	9.67	5.833
 back	eilen	43.25	16.2	8.5
 back	eilend	22.53	0	0
-back	eilende	11.25	0.0823	0
+back	eilende	11.25	0.0737	0
 back	eilendem	13.63	0	0
 back	eilenden	6.543	0	0
 back	eilender	13.3	0	0
@@ -85443,7 +85443,7 @@ back	emulationen	1	1	0
 back	emulators	1	1	0
 back	emulsion	5	5	0
 back	emulsionen	4	4	0
-back	ende	4321	63.6	4274
+back	ende	4321	63.7	4274
 back	endeffektor	1	1	0
 back	endemischem	1	0	0
 back	endemisches	1	0	0
@@ -85538,7 +85538,7 @@ back	engelhaftes	1	0	0
 back	engeln	8	8	0
 back	engels	4.5	4.5	0
 back	engem	2	0	0
-back	engen	11.5	9.18	0
+back	engen	11.5	9.17	0
 back	enger	1.5	0	0
 back	enges	2	0	0
 back	engineering	1	1	0
@@ -85988,7 +85988,7 @@ back	erbetene	1	0	0
 back	erbetenes	1	0	0
 back	erbgut	1	1	0
 back	erbin	1.5	1.5	0
-back	erbitten	1	0.0823	0
+back	erbitten	1	0.0737	0
 back	erblich	2.583	0	0
 back	erbliche	1	0	0
 back	erblichem	3	0	0
@@ -86881,7 +86881,7 @@ back	erstellungskosten	1	1	0
 back	erstellungsprozess	3	3	0
 back	erstem	21	0	0
 back	erstemission	1	1	0
-back	ersten	12.5	3.92	0
+back	ersten	12.5	3.93	0
 back	erster	19	1.5	0
 back	erstes	21	0	0
 back	erstickungstod	1	1	0
@@ -87074,7 +87074,7 @@ back	erzeugungskosten	1.5	1.5	0
 back	erzgebirgisch	2	1	0
 back	erzgebirgische	2	1	0
 back	erzgebirgischem	2	0	0
-back	erzgebirgischen	1	0.165	0
+back	erzgebirgischen	1	0.147	0
 back	erzgebirgischer	2	0	0
 back	erzgebirgisches	2	0	0
 back	erziehend	1.833	0	0
@@ -87588,9 +87588,9 @@ back	fachdienst	1	1	0
 back	fache	19.67	0	0
 back	facheinzelhandel	1	1	0
 back	fachem	30.17	0	0
-back	fachen	24.17	0.352	0
+back	fachen	24.17	0.341	0
 back	facher	17.17	0	0
-back	faches	32.17	6.66	0
+back	faches	32.17	6.65	0
 back	fachfirmen	1	1	0
 back	fachfrau	2.5	2.5	0
 back	fachfrauen	2	2	0
@@ -87916,7 +87916,7 @@ back	farbaufnahmen	1	1	0
 back	farbbombe	1	1	0
 back	farbdrucks	1	1	0
 back	farbe	54.5	54.5	0
-back	farben	97	69.6	0
+back	farben	97	69.7	0
 back	farbig	18	0	0
 back	farbige	23	0	0
 back	farbigem	27	0	0
@@ -88189,7 +88189,7 @@ back	feigen	4	4	0
 back	feigenblatt	1	1	0
 back	feil	1	1	0
 back	feile	8	4.5	0
-back	feilen	4	0.728	0
+back	feilen	4	0.711	0
 back	feilend	1	0	0
 back	feilens	2	2	0
 back	feilst	4.5	0	0
@@ -88432,7 +88432,7 @@ back	fesseltest	2	0	1
 back	fesseltet	2	0	0
 back	fesselungen	1	1	0
 back	fessle	1	0	0
-back	fest	134.3	87.7	11.83
+back	fest	134.3	87.6	11.83
 back	feste	106	70	0
 back	festem	66.5	0	0
 back	festen	103	65.5	0
@@ -89136,7 +89136,7 @@ back	fledermäuse	3.5	3.5	0
 back	fledermäusen	2	2	0
 back	flegel	1	1	0
 back	flegele	1	0	0
-back	flegeln	2	0.352	0
+back	flegeln	2	0.341	0
 back	flegelst	2	0	0
 back	flegelt	2	0	0
 back	flegelte	1	0	0
@@ -89180,7 +89180,7 @@ back	fleißigem	1	0	0
 back	fleißigen	1	0	0
 back	fleißiger	1	0	0
 back	fleißiges	1	0	0
-back	flennen	2	0.184	0
+back	flennen	2	0.167	0
 back	flennens	1	1	0
 back	flennst	1	0	0
 back	flennt	1	0	0
@@ -89235,7 +89235,7 @@ back	fliese	3	3	0
 back	fliesen	5.5	5.5	0
 back	fließ	2	1	0
 back	fließe	15.17	0	0
-back	fließen	14.5	0.614	0
+back	fließen	14.5	0.606	0
 back	fließend	18.5	0	0
 back	fließende	5.5	0	0
 back	fließendem	9.5	0	0
@@ -89466,7 +89466,7 @@ back	flächiges	7	0	0
 back	fläschchen	5	5	0
 back	fläschchens	1	1	0
 back	fläze	1	0	0
-back	fläzen	1	0.184	0
+back	fläzen	1	0.167	0
 back	fläzest	1	0	0
 back	fläzt	1	0	0
 back	fläzte	1	0	0
@@ -89959,7 +89959,7 @@ back	franquismus	1	1	0
 back	franquistischem	1	0	0
 back	franquistischer	1	0	0
 back	franse	2	0	0
-back	fransen	3	1.27	0
+back	fransen	3	1.25	0
 back	fransest	2	0	0
 back	franste	1	0	0
 back	fransten	1	0	0
@@ -90093,7 +90093,7 @@ back	fresken	6	6	0
 back	fresko	2	2	0
 back	freskos	2	2	0
 back	fresse	5.833	0	0
-back	fressen	8.667	0.367	0
+back	fressen	8.667	0.375	0
 back	fressend	10.5	0	0
 back	fressende	4.833	1	0
 back	fressendem	7.5	0	0
@@ -90178,7 +90178,7 @@ back	friedhofs	11.5	11.5	0
 back	friedhöfe	11	11	0
 back	friedhöfen	5.5	5.5	0
 back	friere	4.5	0	0
-back	frieren	7	1.65	0
+back	frieren	7	1.66	0
 back	frierend	7	0	0
 back	frierende	2.833	0	0
 back	frierendem	3.833	0	0
@@ -90672,7 +90672,7 @@ back	fängst	3	0	0
 back	fängt	2	0	0
 back	färbe	15	0	0
 back	färbemittel	1	1	0
-back	färben	20	0.165	0
+back	färben	20	0.147	0
 back	färbend	20	0	0
 back	färbende	11	0	0
 back	färbendem	10	0	0
@@ -91587,7 +91587,7 @@ back	gebärden	2	2	0
 back	gebäre	1	0	0
 back	gebären	2.5	1	0
 back	gebärend	2	0	0
-back	gebärende	1	0.418	0
+back	gebärende	1	0.426	0
 back	gebärendem	1.5	0	0
 back	gebärender	1.5	0	0
 back	gebärendes	1	0	0
@@ -92733,7 +92733,7 @@ back	gelauntem	5	0	0
 back	gelaunten	1	0	0
 back	gelaunter	2	0	0
 back	gelauntes	4	0	0
-back	gelb	20	1.38	0
+back	gelb	20	1.37	0
 back	gelbe	22	0	0
 back	gelbem	43	0	0
 back	gelben	21	0	0
@@ -93091,7 +93091,7 @@ back	gemüses	6	6	0
 back	gemüt	1	1	0
 back	gemüter	1	1	0
 back	gemütlichkeit	2	2	0
-back	gen	180.9	38.4	32.33
+back	gen	180.9	38.3	32.33
 back	genagelte	2	0	0
 back	genageltem	4	0	0
 back	genagelten	2	0	0
@@ -95834,7 +95834,7 @@ back	giertest	16	0	10.67
 back	giertet	24.83	0	0
 back	giesings	1	1	0
 back	gieße	9.5	0	0
-back	gießen	14.5	3.85	0
+back	gießen	14.5	3.84	0
 back	gießend	8.5	0	0
 back	gießende	5	0	0
 back	gießendem	4.5	0	0
@@ -96110,7 +96110,7 @@ back	glätten	1	0	0
 back	glättung	1	1	0
 back	glättungsverfahren	1	1	0
 back	gläubig	16	0	0
-back	gläubige	17	2.23	0
+back	gläubige	17	2.21	0
 back	gläubigem	26	0	0
 back	gläubigen	19	1	0
 back	gläubiger	31	10.5	0
@@ -96300,7 +96300,7 @@ back	graduiertem	1	0	0
 back	graduierten	2	1	0
 back	graduierter	2	1	0
 back	graduiertes	1	0	0
-back	graf	39	38.8	0
+back	graf	39	38.9	0
 back	grafem	1	0	1
 back	grafen	36.5	36.5	0
 back	grafentochter	1	1	0
@@ -97566,7 +97566,7 @@ back	hauchten	3	0	0
 back	hauchtest	1.5	0	0
 back	hauchtet	3	0	0
 back	haue	11.83	0.333	0
-back	hauen	10.83	1.57	0
+back	hauen	10.83	1.56	0
 back	hauend	13	0	0
 back	hauende	8.417	0	0
 back	hauendem	7.25	0	0
@@ -98064,7 +98064,7 @@ back	hemers	3	3	0
 back	hemisphäre	2	2	0
 back	hemisphären	3.5	3.5	0
 back	hemme	1	0	0
-back	hemmen	1	0.165	0
+back	hemmen	1	0.147	0
 back	hemmend	15	0	0
 back	hemmende	8	0	0
 back	hemmendem	12	0	0
@@ -98316,7 +98316,7 @@ back	hexer	1	1	0
 back	hie	1	1	1
 back	hieb	10	7	0
 back	hiebe	17.33	11	0
-back	hieben	10.58	7.09	0
+back	hieben	10.58	7.08	0
 back	hiebes	7	7	0
 back	hiebst	6.333	0	0
 back	hiebt	5.333	0	0
@@ -98494,7 +98494,7 @@ back	hobby	2	2	0
 back	hobbys	1	1	0
 back	hobel	8	8	0
 back	hobele	2	0	0
-back	hobeln	12	8.65	0
+back	hobeln	12	8.66	0
 back	hobelnd	1	0	0
 back	hobelnde	1	0	0
 back	hobelns	1	1	0
@@ -98726,7 +98726,7 @@ back	hopfen	1	1	0
 back	hopfengarten	1	1	0
 back	hops	3	3	2
 back	horche	4	0	0
-back	horchen	3	0.266	0
+back	horchen	3	0.25	0
 back	horchend	4	0	0
 back	horchende	2.5	0	0
 back	horchendem	2	0	0
@@ -98833,7 +98833,7 @@ back	human	1	0	0
 back	humane	1	0	0
 back	humanes	1	0	0
 back	humanisiere	1	0	0
-back	humanisieren	1	0.352	0
+back	humanisieren	1	0.341	0
 back	humanisierend	1	0	0
 back	humanisierende	1	0	0
 back	humanisierst	1	0	0
@@ -99528,7 +99528,7 @@ back	ideologischen	2	0	0
 back	ideologischer	2	0	0
 back	ideologisches	2	0	0
 back	ideologisiere	1	0	0
-back	ideologisieren	1	0.165	0
+back	ideologisieren	1	0.147	0
 back	ideologisierens	1	1	0
 back	ideologisierst	1	0	0
 back	ideologisierte	1	0	0
@@ -100626,7 +100626,7 @@ back	isolierungen	3	3	0
 back	isomer	2	1.5	0
 back	isomere	1	1	0
 back	isomerem	1	0	0
-back	isomeren	2.5	2.34	0
+back	isomeren	2.5	2.35	0
 back	isomerer	1	0	0
 back	isomeres	1	0	0
 back	isomerie	1	1	0
@@ -101115,7 +101115,7 @@ back	kaliber	4	4	0
 back	kalibern	3	3	0
 back	kalibers	3	3	0
 back	kalibriere	1	0	0
-back	kalibrieren	1	0.352	0
+back	kalibrieren	1	0.341	0
 back	kalibrierens	1	1	0
 back	kalibrierkurve	1	1	0
 back	kalibrierkurven	1	1	0
@@ -101753,7 +101753,7 @@ back	kauendes	1.667	0	0
 back	kauens	3	3	0
 back	kauer	1	1	0
 back	kauere	4	0	0
-back	kauern	8	1.27	0
+back	kauern	8	1.25	0
 back	kauernd	3	0	0
 back	kauernde	3	0	0
 back	kauerndem	1.5	0	0
@@ -102295,7 +102295,7 @@ back	kitte	2	1	0
 back	kittel	4	4	0
 back	kitteln	2	2	0
 back	kittels	2	2	0
-back	kitten	2.5	1.23	0
+back	kitten	2.5	1.21	0
 back	kittend	2	0	0
 back	kittende	1.5	0	0
 back	kittendem	1	0	0
@@ -102406,7 +102406,7 @@ back	klappbarem	2	0	0
 back	klappbarer	1.5	0	0
 back	klappbares	1.5	0	0
 back	klappe	21.5	17	0
-back	klappen	10	8.15	0
+back	klappen	10	8.16	0
 back	klappend	10	0	0
 back	klappende	5	0	0
 back	klappendem	5.5	0	0
@@ -102515,7 +102515,7 @@ back	klaviaturen	1	1	0
 back	klavier	2	2	0
 back	klavierbegleitung	1	1	0
 back	klaviere	2	1	0
-back	klavieren	1.5	1.42	0
+back	klavieren	1.5	1.43	0
 back	klebe	4.5	0	0
 back	klebeband	6.5	6.5	0
 back	klebebänder	1	1	0
@@ -102806,7 +102806,7 @@ back	klostern	2	2	0
 back	klosters	24.5	24.5	0
 back	klotz	5	5	0
 back	klotze	1	0	0
-back	klotzen	1	0.184	0
+back	klotzen	1	0.167	0
 back	klotzens	1	1	0
 back	klotzes	2	2	0
 back	klotzest	1	0	0
@@ -103109,7 +103109,7 @@ back	knödeln	4	4	0
 back	knödels	4	4	0
 back	knöpfchen	2	2	0
 back	knöpfe	20.5	19.5	0
-back	knöpfen	22.5	20.3	0
+back	knöpfen	22.5	20.4	0
 back	knöpfend	4.5	0	0
 back	knöpfende	2.333	0	0
 back	knöpfendem	2.333	0	0
@@ -103575,7 +103575,7 @@ back	komplikation	1	1	0
 back	komplikationen	5	5	0
 back	komplimente	1	1	0
 back	komplimentiere	2	0	0
-back	komplimentieren	4	0.184	0
+back	komplimentieren	4	0.167	0
 back	komplimentierens	1	1	0
 back	komplimentierst	2	0	0
 back	komplimentiert	1	0	0
@@ -103628,7 +103628,7 @@ back	kompressor	5	5	0
 back	kompressoren	1	1	0
 back	kompressors	2	2	0
 back	komprimiere	1	0	0
-back	komprimieren	1	0.352	0
+back	komprimieren	1	0.341	0
 back	komprimierens	1	1	0
 back	komprimierst	1	0	0
 back	komprimiert	1	0	0
@@ -104249,7 +104249,7 @@ back	koppelbaren	1.5	0	0
 back	koppelbarer	1.5	0	0
 back	koppelbares	1.5	0	0
 back	koppele	7	0	0
-back	koppeln	9	2.58	0
+back	koppeln	9	2.56	0
 back	koppelnd	10	0	0
 back	koppelnde	11	0	0
 back	koppelndem	5.5	0	0
@@ -104914,7 +104914,7 @@ back	krisenstabes	1	1	0
 back	kristall	14.92	14.9	0
 back	kristalle	15.33	15.3	0
 back	kristallen	18.33	18.3	0
-back	kristallin	12	0.835	0
+back	kristallin	12	0.853	0
 back	kristalline	10	0	0
 back	kristallinem	6.5	0	0
 back	kristallinen	5	0	0
@@ -105811,7 +105811,7 @@ back	labyrinth	15	15	0
 back	labyrinthen	3	3	0
 back	labyrinths	3	3	0
 back	lache	8	2.5	0
-back	lachen	10.5	4.16	0
+back	lachen	10.5	4.15	0
 back	lachend	8	0	0
 back	lachende	4.5	0	0
 back	lachendem	4.5	0	0
@@ -106052,7 +106052,7 @@ back	landwirtschaften	1	1	0
 back	lang	15.17	1.83	0
 back	lange	35.83	7.5	0
 back	langem	24	0	0
-back	langen	33.17	5.45	0
+back	langen	33.17	5.44	0
 back	langend	3.667	0	0
 back	langende	2.333	0	0
 back	langendem	2.333	0	0
@@ -106221,7 +106221,7 @@ back	laufbahnen	13	13	0
 back	laufbahnverordnung	1	1	0
 back	laufbänder	1	1	0
 back	laufe	31.5	1.5	0
-back	laufen	25.33	3.16	0
+back	laufen	25.33	3.15	0
 back	laufend	41.5	0	0
 back	laufende	15.67	0	0
 back	laufendem	25.5	0	0
@@ -106627,7 +106627,7 @@ back	leierten	5	0	0
 back	leiertest	2	0	0
 back	leiertet	2	0	0
 back	leihe	7.5	5	0
-back	leihen	5.5	3.27	0
+back	leihen	5.5	3.25	0
 back	leihend	3.5	0	0
 back	leihende	1.333	0	0
 back	leihendem	1.833	0	0
@@ -106927,7 +106927,7 @@ back	letzten	1	0	0
 back	letzter	3.5	1.5	0
 back	letztes	3	0	0
 back	leuchte	21	14	0
-back	leuchten	27.5	22.4	0
+back	leuchten	27.5	22.3	0
 back	leuchtend	6.5	0	0
 back	leuchtende	4	0	0
 back	leuchtendem	4.833	0	0
@@ -107607,7 +107607,7 @@ back	loserem	99	0	0
 back	loseren	48	0	0
 back	loserer	99	0	0
 back	loseres	98	0	0
-back	loses	291.5	4.35	0
+back	loses	291.5	4.34	0
 back	losest	102	0	0
 back	loseste	41.83	0	0
 back	losestem	98.5	0	0
@@ -108121,7 +108121,7 @@ back	lügens	1	1	0
 back	lügst	1.5	0	0
 back	lümmel	1	1	0
 back	lümmele	1	0	0
-back	lümmeln	2	0.4	0
+back	lümmeln	2	0.392	0
 back	lümmelns	1	1	0
 back	lümmelst	1	0	0
 back	lümmelt	2	0	0
@@ -110195,7 +110195,7 @@ back	monteurin	2.5	2.5	0
 back	monteurinnen	1	1	0
 back	monteurs	1	1	0
 back	montiere	5.5	0	0
-back	montieren	8.5	0.352	0
+back	montieren	8.5	0.341	0
 back	montierend	7	0	0
 back	montierende	3.5	0	0
 back	montierendem	3.5	0	0
@@ -110511,7 +110511,7 @@ back	muster	91.5	91.5	0
 back	musterdorf	1	1	0
 back	mustere	3	0	0
 back	musterland	1	1	0
-back	mustern	76	72.7	0
+back	mustern	76	72.6	0
 back	musternd	2	0	0
 back	musternde	2	0	0
 back	musterndem	1	0	0
@@ -110541,7 +110541,7 @@ back	mutet	1	0	0
 back	mutete	1	0	0
 back	muteten	1	0	0
 back	mutiere	2	0	0
-back	mutieren	2	0.165	0
+back	mutieren	2	0.147	0
 back	mutierend	1	0	0
 back	mutierst	3	0	0
 back	mutiert	2.5	0	0
@@ -110602,7 +110602,7 @@ back	mystisches	1	0	0
 back	mystizismus	1	1	0
 back	mythen	13	13	0
 back	mythisiere	1	0	0
-back	mythisieren	1	0.352	0
+back	mythisieren	1	0.341	0
 back	mythisierend	1	0	0
 back	mythisierende	1	0	0
 back	mythisierens	1	1	0
@@ -111068,7 +111068,7 @@ back	nahend	1	0	0
 back	naher	67.5	0	0
 back	nahes	83	0	0
 back	nahm	16.5	0	0
-back	nahmen	43.33	24.1	9.5
+back	nahmen	43.33	24	9.5
 back	nahmst	30	0	0
 back	nahmt	34	0	0
 back	nahrung	14.5	14.5	0
@@ -112526,7 +112526,7 @@ back	organischen	4.5	0	0
 back	organischer	7.5	0	0
 back	organisches	8.5	0	0
 back	organisiere	3	0	0
-back	organisieren	4	0.352	0
+back	organisieren	4	0.341	0
 back	organisierend	8	0	0
 back	organisierende	3.5	0	0
 back	organisierendem	4	0	0
@@ -112609,7 +112609,7 @@ back	ortbares	1	0	0
 back	orte	108	105	0
 back	orten	117.2	112	0
 back	ortend	3.167	0	0
-back	ortende	1.533	0.418	0
+back	ortende	1.533	0.426	0
 back	ortendem	2.333	0	0
 back	ortenden	1.083	0	0
 back	ortender	2.333	0	0
@@ -112899,7 +112899,7 @@ back	panischen	2.833	0	0
 back	panischer	4	0	0
 back	panisches	4.5	0	0
 back	panne	14.17	11.7	1
-back	pannen	8.5	7.32	0.5
+back	pannen	8.5	7.33	0.5
 back	pannonisch	1	0	0
 back	pannonische	1	0	0
 back	pannonischem	1	0	0
@@ -113290,7 +113290,7 @@ back	patt	1	1	0
 back	patzen	1.5	1.5	0
 back	patzer	2	2	0
 back	pauke	3	1	0
-back	pauken	2.5	1.09	0
+back	pauken	2.5	1.08	0
 back	paukens	1.5	1.5	0
 back	pauker	3	3	0
 back	paukern	2	2	0
@@ -113843,7 +113843,7 @@ back	pfund	1	1	0
 back	pfunde	3.5	3.5	0
 back	pfundnoten	1	1	0
 back	pfusche	1.5	0	0
-back	pfuschen	5.5	2.16	0
+back	pfuschen	5.5	2.15	0
 back	pfuschend	1	0	0
 back	pfuschens	3	3	0
 back	pfuschest	1.5	0	0
@@ -114350,7 +114350,7 @@ back	platzangebots	1.25	1.25	0
 back	platzbelegung	1	1	0
 back	platzbesitzer	1	1	0
 back	platze	4	0	0
-back	platzen	5	0.228	0
+back	platzen	5	0.211	0
 back	platzend	6	0	0
 back	platzende	2.5	0	0
 back	platzendem	3	0	0
@@ -114546,7 +114546,7 @@ back	polarer	9	0	0
 back	polares	7.5	0	0
 back	polarisation	3	3	0
 back	polarisiere	1	0	0
-back	polarisieren	1	0.352	0
+back	polarisieren	1	0.341	0
 back	polarisierens	1	1	0
 back	polarisiert	2	0	0
 back	polarisierte	2	0	0
@@ -115843,7 +115843,7 @@ back	prüfbarer	1	0	0
 back	prüfberichte	1	1	0
 back	prüfbescheinigung	1	1	0
 back	prüfbescheinigungen	1	1	0
-back	prüfen	3	1.35	0
+back	prüfen	3	1.34	0
 back	prüfend	5	0	0
 back	prüfende	1.5	0	0
 back	prüfendem	2.5	0	0
@@ -115989,7 +115989,7 @@ back	puffert	1	0	0
 back	pufferte	1	0	0
 back	pufferten	1	0	0
 back	puffs	1	1	0
-back	pulen	3.5	2.77	3
+back	pulen	3.5	2.75	3
 back	pulk	2	2	0
 back	pulle	4	4	0
 back	pullen	1	1	0
@@ -116565,7 +116565,7 @@ back	radweges	2.5	2.5	0
 back	radwegs	4	4	0
 back	radwelt	1	1	0
 back	raffe	4.5	0	0
-back	raffen	5	0.352	0
+back	raffen	5	0.341	0
 back	raffend	5	0	0
 back	raffende	2.5	0	0
 back	raffendem	2.5	0	0
@@ -116582,7 +116582,7 @@ back	rafften	6.833	0	0
 back	rafftest	3.5	0	0
 back	rafftet	5.5	0	0
 back	rage	18.67	4	1
-back	ragen	20.83	9.21	0
+back	ragen	20.83	9.2	0
 back	ragend	24.83	0	0
 back	ragende	12.37	0	0
 back	ragendem	19.9	0	0
@@ -116604,7 +116604,7 @@ back	rahen	2	2	0
 back	rahm	1	1	0
 back	rahmbutter	1	1	0
 back	rahme	2	0	0
-back	rahmen	50.5	50.1	0
+back	rahmen	50.5	50.2	0
 back	rahmend	2	0	0
 back	rahmende	1	0	0
 back	rahmendem	1	0	0
@@ -116769,7 +116769,7 @@ back	rasiertet	4	0	0
 back	raspel	1	1	0
 back	rasse	9.5	9.5	0
 back	rassele	4	0	0
-back	rasseln	7.5	1.35	0
+back	rasseln	7.5	1.34	0
 back	rasselnd	2	0	0
 back	rasselnde	1	0	0
 back	rasselndem	1.167	0	0
@@ -116914,7 +116914,7 @@ back	rau	8	2.5	0
 back	raub	7	7	0
 back	raubbau	1	1	0
 back	raube	7	3	0
-back	rauben	6.417	1.68	0
+back	rauben	6.417	1.67	0
 back	raubend	7.917	0	0
 back	raubende	6.033	0	0
 back	raubendem	7.533	0	0
@@ -117085,7 +117085,7 @@ back	rebe	7.5	4	0
 back	rebell	2	2	0
 back	rebellen	9.5	9.5	0
 back	rebellion	5	5	0
-back	reben	10.5	7.42	0.5
+back	reben	10.5	7.41	0.5
 back	rebsorten	1	1	0
 back	rebstöcke	1	1	0
 back	reche	8	0	0
@@ -117519,7 +117519,7 @@ back	reglers	2	2	0
 back	reglung	2	2	0
 back	reglungen	2	2	0
 back	regne	4	0	0
-back	regnen	8.5	0.266	0
+back	regnen	8.5	0.25	0
 back	regnend	1.5	0	0
 back	regnende	1	0	0
 back	regnens	2.5	2.5	0
@@ -117574,7 +117574,7 @@ back	rehabilitierung	1	1	0
 back	rehe	1.333	0	0
 back	rehen	1.75	1	0
 back	reibe	19	1	0
-back	reiben	25.37	10	0
+back	reiben	25.37	9.98	0
 back	reibend	36	0	0
 back	reibende	22.58	0	0
 back	reibendem	25.58	0	0
@@ -117803,7 +117803,7 @@ back	reisten	10.5	0	0
 back	reistest	8.833	0	1
 back	reistet	12.5	0	0
 back	reit	14.58	4	0
-back	reite	51.92	5.08	0
+back	reite	51.92	5.07	0
 back	reiten	47.5	5.45	0
 back	reitend	21.92	0	0
 back	reitende	11.37	0	0
@@ -118484,7 +118484,7 @@ back	riemens	6	6	0
 back	ries	3.5	2.5	0
 back	riese	30.5	29.5	0
 back	riesele	4	0	0
-back	rieseln	7.5	0.352	0
+back	rieseln	7.5	0.341	0
 back	rieselnd	2	0	0
 back	rieselnde	2	0	0
 back	rieselndem	1	0	0
@@ -118834,7 +118834,7 @@ back	rosses	4.5	4.5	0
 back	rost	10.5	10.5	0
 back	rostbraten	1	1	0
 back	roste	4	2	0
-back	rosten	3.5	1.66	0
+back	rosten	3.5	1.65	0
 back	rostend	3	0	0
 back	rostende	2.5	0	0
 back	rostendem	1	0	0
@@ -120014,7 +120014,7 @@ back	schalldämpfer	2	2	0
 back	schalldämpfern	1	1	0
 back	schalldämpfung	1	1	0
 back	schalle	7	0	0
-back	schallen	9.083	0.766	0
+back	schallen	9.083	0.75	0
 back	schallend	2	0	0
 back	schallende	1	0	0
 back	schallendem	1	0	0
@@ -120097,7 +120097,7 @@ back	scharmützels	1	1	0
 back	scharnier	1	1	0
 back	scharnieren	2	2	0
 back	scharre	3	0	0
-back	scharren	4	0.352	0
+back	scharren	4	0.341	0
 back	scharrend	2	0	0
 back	scharrende	1	0	0
 back	scharrendem	1	0	0
@@ -120458,7 +120458,7 @@ back	schiebbares	2	0	0
 back	schiebe	23.33	0	0
 back	schiebedach	1	1	0
 back	schiebefenster	1	1	0
-back	schieben	12.75	1.94	0
+back	schieben	12.75	1.92	0
 back	schiebend	28	0	0
 back	schiebende	15.83	0	0
 back	schiebendem	15.83	0	0
@@ -120868,7 +120868,7 @@ back	schlendertest	16	0	0
 back	schlendertet	16	0	0
 back	schlendre	16	0	0
 back	schleppe	21	0	0
-back	schleppen	30.5	1.68	0
+back	schleppen	30.5	1.67	0
 back	schleppend	15	0	0
 back	schleppende	7.667	0	0
 back	schleppendem	7.667	0	0
@@ -120903,7 +120903,7 @@ back	schleswigschen	1	0	1
 back	schleswigsches	1	0	1
 back	schleuder	8	8	0
 back	schleudere	21.5	0	0
-back	schleudern	42	7.03	0
+back	schleudern	42	7.04	0
 back	schleuderns	1	1	0
 back	schleuderst	21.5	0	0
 back	schleudert	24	0	0
@@ -120970,7 +120970,7 @@ back	schließungsphase	1	1	0
 back	schließungstermins	1	1	0
 back	schliff	19	8.5	0
 back	schliffe	17	5	0
-back	schliffen	17.5	5.84	0
+back	schliffen	17.5	5.85	0
 back	schliffes	4	4	0
 back	schliffest	11.5	0	0
 back	schliffs	6	6	0
@@ -121029,7 +121029,7 @@ back	schlots	2	2	0
 back	schlucht	8.5	8.5	0
 back	schluchten	2	2	0
 back	schluchze	2	0	0
-back	schluchzen	3	0.352	0
+back	schluchzen	3	0.341	0
 back	schluchzend	1	0	0
 back	schluchzens	1	1	0
 back	schluchzest	2	0	0
@@ -121118,7 +121118,7 @@ back	schlägers	2	2	0
 back	schlägst	12.33	0	0
 back	schlägt	4.5	0	0
 back	schlämme	8	7	0
-back	schlämmen	6	5.16	0
+back	schlämmen	6	5.15	0
 back	schlänge	1	0	0
 back	schlängel	1	0	0
 back	schlängele	5	0	0
@@ -121236,7 +121236,7 @@ back	schmeißest	9	0	0
 back	schmeißt	4.5	0	0
 back	schmelz	4	3	0
 back	schmelze	12	8	0
-back	schmelzen	9	4.23	0
+back	schmelzen	9	4.21	0
 back	schmelzend	10	0	0
 back	schmelzende	4.5	0	0
 back	schmelzendem	5.5	0	0
@@ -121583,7 +121583,7 @@ back	schnipseltet	2	0	0
 back	schnipsle	2	0	0
 back	schnitt	82.5	77	0
 back	schnitte	82.17	74.2	0
-back	schnitten	66	59.8	0
+back	schnitten	66	59.9	0
 back	schnittes	39.5	39.5	0
 back	schnittest	17	0	0
 back	schnittet	17	0	0
@@ -121880,7 +121880,7 @@ back	schreibungen	19.5	19.5	0
 back	schreibweise	14.5	14.5	0
 back	schreibweisen	2	2	0
 back	schreie	10	5	0
-back	schreien	12.5	9.16	0
+back	schreien	12.5	9.15	0
 back	schreiend	6	0	0
 back	schreiende	5	0	0
 back	schreiendem	4	0	0
@@ -121900,7 +121900,7 @@ back	schreis	7.5	7.5	0
 back	schreist	7.5	0	0
 back	schreit	3.5	0	0
 back	schreite	8.333	0	0
-back	schreiten	8.417	0.533	0
+back	schreiten	8.417	0.529	0
 back	schreitend	5.167	0	0
 back	schreitende	1.833	0	0
 back	schreitendem	3.667	0	0
@@ -122171,7 +122171,7 @@ back	schusses	46.17	46.17	0
 back	schusswaffen	1	1	0
 back	schuster	2.5	2.5	0
 back	schustere	2	0	0
-back	schustern	2	1.27	0
+back	schustern	2	1.25	0
 back	schusternd	1	0	0
 back	schusternde	1	0	0
 back	schusterns	1	1	0
@@ -122392,7 +122392,7 @@ back	schwatzten	4	0	0
 back	schwatztest	2.5	0	0
 back	schwatztet	3	0	0
 back	schwebe	5.5	0	0
-back	schweben	6.833	0.228	0
+back	schweben	6.833	0.211	0
 back	schwebend	4.5	0	0
 back	schwebende	2.333	0	0
 back	schwebendem	2.833	0	0
@@ -122418,7 +122418,7 @@ back	schwedischer	4.5	0	0
 back	schwedisches	4.5	0	0
 back	schwefel	1	1	0
 back	schwefele	1	0	0
-back	schwefeln	1	0.165	0
+back	schwefeln	1	0.147	0
 back	schwefels	1	1	0
 back	schwefelst	1	0	0
 back	schwefelsäure	2	2	0
@@ -122503,7 +122503,7 @@ back	schwellung	4.5	4.5	0
 back	schwellungen	1.5	1.5	0
 back	schwellwert	1	1	0
 back	schwemme	10.5	6	0
-back	schwemmen	4	0.176	0
+back	schwemmen	4	0.171	0
 back	schwemmend	4.5	0	0
 back	schwemmende	2.833	0	0
 back	schwemmendem	2.333	0	0
@@ -123069,7 +123069,7 @@ back	schüttelte	7.333	0	0
 back	schüttelten	6.833	0	0
 back	schütteltest	3.5	0	0
 back	schütteltet	3.5	0	0
-back	schütten	7.5	1.18	0
+back	schütten	7.5	1.17	0
 back	schüttend	6.5	0	0
 back	schüttende	5.5	0	0
 back	schüttendem	4	0	0
@@ -123246,7 +123246,7 @@ back	sehbehinderung	1	1	0
 back	sehe	15.25	1.5	0
 back	sehen	14.83	7	0
 back	sehend	26.5	0	0
-back	sehende	14	0.367	0
+back	sehende	14	0.375	0
 back	sehendem	15.67	0	0
 back	sehenden	8.75	0	0
 back	sehender	13	0	0
@@ -123259,7 +123259,7 @@ back	seherischem	1	0	0
 back	sehern	2.5	2.5	0
 back	sehers	2.5	2.5	0
 back	sehne	6.5	4.5	0
-back	sehnen	9	5.85	0
+back	sehnen	9	5.84	0
 back	sehnend	2	0	0
 back	sehnende	1	0	0
 back	sehnendem	1	0	0
@@ -123400,7 +123400,7 @@ back	selbstverwaltungsgesetz	1	1	0
 back	selbstwirksamkeit	1	1	0
 back	selbständige	1	1	0
 back	selbständigem	1	0	0
-back	selbständigen	1	0.418	0
+back	selbständigen	1	0.426	0
 back	selbständiges	1	0	0
 back	selbständigkeit	1	1	0
 back	selektiere	2	0	0
@@ -123910,7 +123910,7 @@ back	siebzigsten	4.5	0	0
 back	siebzigster	4.5	0	0
 back	siebzigstes	4.5	0	0
 back	sieche	2	0	0
-back	siechen	2	0.449	0
+back	siechen	2	0.445	0
 back	siechenhaus	1	1	0
 back	siechens	1	1	0
 back	siechst	2	0	0
@@ -124084,7 +124084,7 @@ back	singspiel	2	2	0
 back	singst	1.5	0	0
 back	singt	1	0	0
 back	sinke	8	0	0
-back	sinken	10.5	0.494	0
+back	sinken	10.5	0.462	0
 back	sinkend	5	0	0
 back	sinkende	2.833	0	0
 back	sinkendem	3.167	0	0
@@ -125489,7 +125489,7 @@ back	spreng	1	0	0
 back	sprenge	3	0	0
 back	sprengeln	1	1	0
 back	sprengels	1	1	0
-back	sprengen	4	2.09	0
+back	sprengen	4	2.08	0
 back	sprengend	5	0	0
 back	sprengende	3.5	1	0
 back	sprengendem	2.5	0	0
@@ -125525,7 +125525,7 @@ back	sprießend	1	0	0
 back	sprießest	2	0	0
 back	sprießt	1	0	0
 back	springe	15	0	0
-back	springen	17.17	8.04	0
+back	springen	17.17	8.03	0
 back	springend	12.67	0	0
 back	springende	5.333	0	0
 back	springendem	7.417	0	0
@@ -126228,7 +126228,7 @@ back	steak	2	2	0
 back	steaks	5	5	0
 back	steam	19.67	19.67	0
 back	steche	5	0	0
-back	stechen	7.333	4.73	0
+back	stechen	7.333	4.71	0
 back	stechend	9	0	0
 back	stechende	4.667	0	0
 back	stechendem	5.5	0	0
@@ -126309,7 +126309,7 @@ back	steifer	5	0	0
 back	steifes	7	0	0
 back	steifheit	1	1	0
 back	steig	9.833	9.33	0
-back	steige	19.67	4.58	0
+back	steige	19.67	4.59	0
 back	steigen	11.83	2.58	0
 back	steigend	15	0	0
 back	steigende	8.5	0	0
@@ -126762,7 +126762,7 @@ back	stieles	1	1	0
 back	stiels	9	9	0
 back	stier	5	3	0
 back	stiere	12	2.5	2
-back	stieren	6.5	3.27	0
+back	stieren	6.5	3.25	0
 back	stierend	10.5	0	0
 back	stierende	6.333	0	0
 back	stierendem	6.833	0	0
@@ -127029,7 +127029,7 @@ back	stotterte	1	0	0
 back	stotterten	1	0	0
 back	stoß	21.5	20.5	0
 back	stoße	22	0.5	0
-back	stoßen	24.83	2.1	0
+back	stoßen	24.83	2.09	0
 back	stoßend	22.67	0	0
 back	stoßende	11.83	0	0
 back	stoßendem	12.67	0	0
@@ -127253,7 +127253,7 @@ back	streik	18.5	18.5	0
 back	streike	1	0	0
 back	streiken	2	0	0
 back	streikend	2	0	0
-back	streikende	1	0.324	0
+back	streikende	1	0.329	0
 back	streikendem	1	0	0
 back	streikenden	1.333	1	0
 back	streikender	1	0	0
@@ -127267,7 +127267,7 @@ back	streikte	1	0	0
 back	streikten	1	0	0
 back	streiktet	1	0	0
 back	streit	82	82	0
-back	streite	3.333	1.42	0
+back	streite	3.333	1.41	0
 back	streiten	1.333	1.33	0
 back	streitend	2	0	0
 back	streitendem	1.167	0	0
@@ -127425,7 +127425,7 @@ back	strukturelles	10	0	0
 back	strukturen	166.5	166	0
 back	strukturforschung	1	1	0
 back	strukturiere	2	0	0
-back	strukturieren	5	1.35	0
+back	strukturieren	5	1.34	0
 back	strukturierend	4	0	0
 back	strukturierende	2	0	0
 back	strukturierendem	2	0	0
@@ -127469,7 +127469,7 @@ back	sträußchens	2	2	0
 back	sträuße	7.5	7.5	0
 back	sträußen	1.5	1.5	0
 back	ströme	59.5	37.5	0
-back	strömen	48.83	25.4	0
+back	strömen	48.83	25.3	0
 back	strömend	12.5	0	0
 back	strömende	4.333	0	0
 back	strömendem	6.167	0	0
@@ -127676,7 +127676,7 @@ back	ständet	46.33	0	0
 back	ständig	22.67	0	0
 back	ständige	28	0.333	0
 back	ständigem	45.17	0	0
-back	ständigen	27.5	0.751	0
+back	ständigen	27.5	0.76	0
 back	ständiger	34.83	0.667	0
 back	ständiges	34.17	0	0
 back	ständisch	4	0	0
@@ -127837,7 +127837,7 @@ back	stühlchen	3	3	0
 back	stühle	21	21	0.5
 back	stühlen	23.5	23.5	1
 back	stülpe	3.5	0	0
-back	stülpen	7.5	1.43	0
+back	stülpen	7.5	1.4	0
 back	stülpend	6	0	0
 back	stülpende	3	0	0
 back	stülpendem	3	0	0
@@ -127998,7 +127998,7 @@ back	suchdienste	1	1	0
 back	suche	136.7	134	0
 back	suchen	100.3	98.7	0
 back	suchend	22.33	0	0
-back	suchende	16.67	9.42	0
+back	suchende	16.67	9.43	0
 back	suchendem	16.58	0	0
 back	suchenden	15.58	9	0
 back	suchender	15.08	2	0
@@ -128516,7 +128516,7 @@ back	südöstliche	1	0	0
 back	südöstlichem	1	0	0
 back	südöstlichen	1	0	0
 back	südöstliches	1	0	0
-back	sühnen	1	0.165	0
+back	sühnen	1	0.147	0
 back	sühnens	1	1	0
 back	sühnung	1	1	0
 back	sühnungen	1	1	0
@@ -129022,7 +129022,7 @@ back	teemischungen	1	1	0
 back	teenie	1	1	0
 back	teer	2	2	0
 back	teere	2	0	0
-back	teeren	2	0.352	0
+back	teeren	2	0.341	0
 back	teers	3	3	0
 back	teerst	2	0	0
 back	teert	1	0	0
@@ -129043,7 +129043,7 @@ back	teichen	10	10	0
 back	teiches	12	12	0
 back	teichs	8.667	8.667	0
 back	teig	7.333	6.83	0
-back	teige	5.167	3.58	0
+back	teige	5.167	3.59	0
 back	teigen	4.333	2.83	0
 back	teiges	3.833	3.83	0
 back	teigs	9.167	9.167	0
@@ -129304,7 +129304,7 @@ back	testanlage	1	1	0
 back	testate	1	1	0
 back	testates	1	1	0
 back	teste	131.2	5.17	121.4
-back	testen	124.2	5.66	0
+back	testen	124.2	5.65	0
 back	testend	3	0	0
 back	testende	2	0	0
 back	testendem	1.5	0	0
@@ -129943,7 +129943,7 @@ back	tragbarem	1.583	0	0
 back	tragbaren	1.083	0	0
 back	tragbares	1.083	0	0
 back	trage	15.5	1	0
-back	tragen	19.58	7.12	0
+back	tragen	19.58	7.11	0
 back	tragend	26.33	0	0
 back	tragende	15.2	1	0
 back	tragendem	21.9	0	0
@@ -130789,7 +130789,7 @@ back	träten	21.5	0.333	0
 back	trätest	28.5	0	0
 back	trätet	30.5	0	0
 back	träufele	1	0	0
-back	träufeln	3	1.84	0
+back	träufeln	3	1.85	0
 back	träufelnd	1	0	0
 back	träufelnde	1	0	0
 back	träufelns	3	3	0
@@ -130843,7 +130843,7 @@ back	trügen	16.25	0.5	0
 back	trügst	1.5	0	0
 back	trügt	1.5	0	0
 back	trümmer	8	8	0
-back	trümmern	9	8.84	0
+back	trümmern	9	8.85	0
 back	trümpfe	1.333	1.33	0
 back	tschau	1	1	0
 back	tschechen	1	1	0
@@ -134075,7 +134075,7 @@ back	vierbeiner	1	1	0
 back	viereck	2.333	2.33	0
 back	viereckes	1	1	0
 back	vierecks	1	1	0
-back	vieren	4.5	2.42	3
+back	vieren	4.5	2.43	3
 back	vierhundert	1	0	0
 back	viert	5.333	0.5	0
 back	vierte	11.17	4	0
@@ -135203,7 +135203,7 @@ back	watte	2	2	0
 back	watten	1.5	1.5	0
 back	watts	2	2	0
 back	webe	5.5	4	0
-back	weben	6.667	3.1	0
+back	weben	6.667	3.08	0
 back	webend	1	0	0
 back	webens	2	2	0
 back	weber	2.5	2.5	0
@@ -135375,7 +135375,7 @@ back	weichtet	3	0	0
 back	weichtiere	1	1	0
 back	weide	13	12	0
 back	weideflächen	1	1	0
-back	weiden	8.5	8.15	0
+back	weiden	8.5	8.16	0
 back	weidend	1	0	0
 back	weidende	1	0	0
 back	weidens	3	3	0
@@ -135899,7 +135899,7 @@ back	wettrennen	2.5	2.5	0
 back	wettspiel	1	1	0
 back	wettsteuer	1	1	0
 back	wettstreit	7	7	0
-back	wetzen	3	0.165	0
+back	wetzen	3	0.147	0
 back	wetzens	2	2	0
 back	wetzte	1	0	0
 back	wetzten	1	0	0
@@ -136279,7 +136279,7 @@ back	wird	11	0	0
 back	wirfst	13.5	0	0
 back	wirft	11	0	0
 back	wirke	6.5	0	0
-back	wirken	7.5	2.66	0
+back	wirken	7.5	2.65	0
 back	wirkend	11	0	0
 back	wirkende	4.5	0	0
 back	wirkendem	8	0	0
@@ -136728,7 +136728,7 @@ back	wählbarem	1	0	0
 back	wählbarer	1	0	0
 back	wählbares	1	0	0
 back	wähle	6	0	0
-back	wählen	5.5	0.184	0
+back	wählen	5.5	0.167	0
 back	wählend	11.5	0	0
 back	wählende	5.5	0	0
 back	wählendem	7.333	0	0
@@ -136748,7 +136748,7 @@ back	wähltet	8	0	0
 back	wähnt	2	0	0
 back	wähnte	1.5	0	0
 back	wähnten	1.5	0	0
-back	währen	1.333	0.517	1
+back	währen	1.333	0.5	1
 back	während	1	0	0
 back	währens	1	1	1
 back	währst	1	0	0
@@ -137266,7 +137266,7 @@ back	zeichenlehrer	1	1	0
 back	zeichens	71	71	0
 back	zeichentechnik	1	1	0
 back	zeichne	8	0	0
-back	zeichnen	8.5	2.27	0
+back	zeichnen	8.5	2.25	0
 back	zeichnend	16	0	0
 back	zeichnende	12.67	0.333	0
 back	zeichnendem	9.167	0	0
@@ -137498,7 +137498,7 @@ back	zerlegungen	2	2	0
 back	zermürbung	1	1	0
 back	zerre	17	0	0
 back	zerreißungen	1	1	0
-back	zerren	29	0.184	0
+back	zerren	29	0.167	0
 back	zerrend	5.5	0	0
 back	zerrende	3.167	0	0
 back	zerrendem	3.333	0	0
@@ -137687,7 +137687,7 @@ back	zimmerbrand	1	1	0
 back	zimmere	2	0	0
 back	zimmerei	1	1	0
 back	zimmereinrichtungen	1.5	1.5	0
-back	zimmern	28	26.4	0
+back	zimmern	28	26.3	0
 back	zimmerpreis	1	1	0
 back	zimmers	20.5	20.5	0
 back	zimmerst	2	0	0
@@ -137981,7 +137981,7 @@ back	zuckten	4	0	0
 back	zucktest	2	0	0
 back	zucktet	3	0	0
 back	zudeckend	1	0	0
-back	zudenken	1	0.418	0
+back	zudenken	1	0.426	0
 back	zudrehen	2.583	0	0
 back	zudrehend	2.833	0	0
 back	zudrehende	1.917	0	0
@@ -138063,7 +138063,7 @@ back	zufüllendes	1.25	0	0
 back	zufüttern	1	0	0
 back	zug	156.2	156	0
 back	zugabe	7.5	7.5	0
-back	zugaben	3.5	3.18	0
+back	zugaben	3.5	3.17	0
 back	zugang	23	23	0
 back	zuganges	3	3	0
 back	zugangs	9.5	9.5	0
@@ -139310,7 +139310,7 @@ back	ökumenisches	1	0	0
 back	ölausfuhren	1	1	0.5
 back	ölbasis	1	1	0
 back	öle	29.5	27.5	0
-back	ölen	33	32.6	0
+back	ölen	33	32.7	0
 back	ölend	1.5	0	0
 back	ölendem	1	0	0
 back	ölender	1	0	0
@@ -139807,7 +139807,7 @@ back	übersäter	2	0	0
 back	übersätes	2	0	0
 back	übertrag	2.333	2.33	0
 back	übertrage	1.667	0	0
-back	übertragen	1.417	0.0823	0
+back	übertragen	1.417	0.0737	0
 back	übertragend	1.5	0	0
 back	übertragende	1.25	0	0
 back	übertragendem	1.2	0	0

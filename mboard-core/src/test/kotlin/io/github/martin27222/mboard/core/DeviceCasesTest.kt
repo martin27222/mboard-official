@@ -388,6 +388,29 @@ class DeviceCasesTest {
         assertEquals(Decision.KeepTyped, withoutTable.explain("brachen", "brauchen", prev = "Wir"))
     }
 
+    /**
+     * Messung 2026-12-27 (Thread „Skala nachrechnen“, echte C++-Suche, MBoard-Wörterbuch HU): Akzent vergessen, "almanak" soll "almának" werden.
+     *     WHY Fall: mit der nachgerechneten Skala hat die Endungs-Tabelle eine Zeile „a + nak“ ohne Längung, die "almanak" als Form plausibler macht.
+     *     f = echte Werte des Wörterbuchs, Vorschläge = echte Suche; frisches MBoard (keine eigenen Wörter).  Gemessen: almának 7 × Getipptes.
+     */
+    @Test fun forgottenAccentInHungarianInflectionIsCorrected() {
+        val hungarian: LanguageSource = frequencies("hu" to mapOf(
+            "a" to 254, "az" to 241, "alma" to 146, "álma" to 142, "almának" to 94, "álmának" to 99, "Almának" to 84, "Álmának" to 50,
+            "álmainak" to 101, "állanak" to 107, "álmában" to 133, "almánál" to 75, "állának" to 73, "almanach" to 107, "Alma" to 127,
+        ))
+        val core: MBoardCore = newCore(config = config, compounds = SHIPPED_COMPOUNDS.filterKeys { it == "hu" }, endings = SHIPPED_ENDINGS.filterKeys { it == "hu" },
+            letterTables = SHIPPED_LETTERS.filterKeys { it == "hu" })
+        val context = LanguageContext(LanguageShares(mapOf("hu" to 1.0)), hungarian)
+        val suggestions: List<String> = listOf("álmának", "almának", "Almának", "Álmának", "állanak", "álmában", "almánál", "állának")
+        val typed: DecisionInput = input("almanak", suggestions = suggestions, prev = "az")
+        val report: DecisionReport = Scoring.explain(typed, core.scoringData(context), config, isIntendedRetype = false)
+        assertEquals(Decision.Correct("almának"), report.decision)
+        // WHY Abstand geprüft: zeigt, wie knapp es ist, wenn die Tabelle "almanak" weiter stärkt
+        val details: ProbabilityDetails = checkNotNull(report.details)
+        val meant: Double = details.candidates.first { it.word == "almának" }.weight
+        assertTrue(meant > 2 * details.threshold, "almának $meant, Schwelle ${details.threshold}")
+    }
+
     @Test fun compoundTableOfNotLoadedLanguageIsIgnored() {
         // "Schulvorgänger" ist nur als Kompositum bekannt; ohne geladenes deutsches Wörterbuch wirkt die deutsche Tabelle nicht (Plan F6, T5)
         val core: MBoardCore = deviceCore(COMMON_GERMAN_WORDS.associateWith { 1.0 })

@@ -16,7 +16,7 @@ class AccentTest {
         .flatMapIndexed { row, (letters, start) -> letters.mapIndexed { i, c -> c to KeyPoint(start + i, row + 0.5) } }.toMap()
 
     private fun MBoardCore.factor(typed: String, candidate: String, touch: TouchInput? = null): Double =
-        ErrorModel(typos, meant, corrections, spreads = null, nowMs = 0L, config = config) { 0.0 }
+        ErrorModel(typos, meant, corrections, spreads = null, nowMs = 0L, config = config, languagesOf = { emptyMap() }) { 0.0 }
             .weigh(typed, candidate, touch, atSentenceStart = false).weight.factor
 
     private fun touch(length: Int, layout: Map<Char, KeyPoint> = keys): TouchInput = TouchInput(List(length) { null }, layout)
@@ -87,7 +87,7 @@ class AccentTest {
         // Gegenprüfung 2026-12-22: mit Fingerpunkt zählte "ó statt ö" (dieselbe Grundtaste) als kein Fehler (Faktor 1)
         listOf("kór" to "kör", "könyv" to "kőnyv", "már" to "mär").forEach { (typed, meant) ->
             val onKeys = TouchInput(typed.map { keys[Accents.baseOf(it) ?: it] }, keys)
-            val withPoints = ErrorModel(core.typos, core.meant, core.corrections, core.fingers.spreads(Posture.PORTRAIT, p.defaultSpread), nowMs = 0L, config = config) { 0.0 }
+            val withPoints = ErrorModel(core.typos, core.meant, core.corrections, core.fingers.spreads(Posture.PORTRAIT, p.defaultSpread), nowMs = 0L, config = config, languagesOf = { emptyMap() }) { 0.0 }
             assertEquals(p.substituteFar, withPoints.weigh(typed, meant, onKeys, atSentenceStart = false).weight.factor, 1e-12, meant)
         }
     }

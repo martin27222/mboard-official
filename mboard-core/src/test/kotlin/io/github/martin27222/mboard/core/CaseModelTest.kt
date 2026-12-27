@@ -18,7 +18,7 @@ class CaseModelTest {
     private val language = LanguageContext(LanguageShares(mapOf("de" to 1.0)), dicts)
 
     private fun MBoardCore.factor(typed: String, candidate: String, atSentenceStart: Boolean = false): Double =
-        ErrorModel(typos, meant, corrections, spreads = null, nowMs = 0L, config = config) { 0.0 }
+        ErrorModel(typos, meant, corrections, spreads = null, nowMs = 0L, config = config, languagesOf = { emptyMap() }) { 0.0 }
             .weigh(typed, candidate, touch = null, atSentenceStart = atSentenceStart).weight.factor
 
     private fun coreWith(own: Map<String, Double>): MBoardCore {

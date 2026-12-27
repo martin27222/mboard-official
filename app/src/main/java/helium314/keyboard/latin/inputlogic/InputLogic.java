@@ -646,7 +646,10 @@ public final class InputLogic {
         final boolean newAutoCorrectionIndicator = suggestedWords.getWillAutoCorrect();
 
         // Put a blue underline to a word in TextView which will be auto-corrected.
-        if (mIsAutoCorrectionIndicatorOn != newAutoCorrectionIndicator && mWordComposer.isComposingWord()) {
+        // MBOARD: nie bei wieder aufgenommenem Wort (Anschlussstelle 22).  WHY: das Unterstreichen schreibt das Wort neu ins Feld; meldet die App
+        // den Cursor dann unerwartet, nimmt das Original das Wort wieder auf, MBoard plant wieder eine Korrektur -> Schleife (Flackern, Taste
+        // verschluckt, Gerät 2026-12-27).  Das Original kennt den Fall nicht: es korrigiert wieder aufgenommene Wörter nie.
+        if (mIsAutoCorrectionIndicatorOn != newAutoCorrectionIndicator && mWordComposer.isComposingWord() && !mWordComposer.isResumed()) {
             mIsAutoCorrectionIndicatorOn = newAutoCorrectionIndicator;
             final CharSequence textWithUnderline = getTextWithUnderline(mWordComposer.getTypedWord());
             setComposingTextInternal(textWithUnderline, 1);

@@ -59,6 +59,7 @@ object MBoardPrefs {
     const val PROB_FOLLOW_UP: String = "mboard_prob_follow_up"
     const val PROB_CASE_CHANGED: String = "mboard_prob_case_changed"
     const val PROB_ACCENT_FORGOTTEN: String = "mboard_prob_accent_forgotten"
+    const val PROB_ACCENT_FORGOTTEN_HARD: String = "mboard_prob_accent_forgotten_hard"
     const val PROB_SPACE_MISSING: String = "mboard_prob_space_missing"
     const val PROB_COMPOUND_MAX_PARTS: String = "mboard_prob_compound_max_parts"
     const val PROB_KEY_VARIANT_MIN: String = "mboard_prob_key_variant_min"
@@ -157,6 +158,7 @@ object MBoardPrefs {
             followUpFactor = number(prefs, PROB_FOLLOW_UP, d.followUpFactor),
             caseChanged = number(prefs, PROB_CASE_CHANGED, d.caseChanged),
             accentForgotten = number(prefs, PROB_ACCENT_FORGOTTEN, d.accentForgotten),
+            accentForgottenHard = number(prefs, PROB_ACCENT_FORGOTTEN_HARD, d.accentForgottenHard),
             spaceMissing = number(prefs, PROB_SPACE_MISSING, d.spaceMissing),
             compoundMaxParts = compoundMaxParts(prefs, d.compoundMaxParts),
             keyVariantMinFactor = number(prefs, PROB_KEY_VARIANT_MIN, d.keyVariantMinFactor),

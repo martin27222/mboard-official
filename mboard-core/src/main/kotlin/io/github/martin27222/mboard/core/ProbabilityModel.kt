@@ -188,6 +188,22 @@ class FrequencyModel(
     }
 
     /**
+     * P(Sprache | [text]) ∝ P(Sprache | Satz) × Π P(Wort | Sprache) über die lernbaren Wörter, wie das Sprach-HMM beim Lernen
+     *     ([LanguageHmm.observe], [DictionaryShares.likelihood]); Wort in keinem Wörterbuch: kein Hinweis.  Leer = ohne Satzsprache.
+     * WHY dieselbe Rechnung wie beim Lernen: gelernt wird "Akzent vergessen" je Sprache mit diesen Anteilen ([MeantCounts.accentInKey]).
+     * WHY Produkt bei Mehrwort-Text: ein Sprachwechsel mitten im Vorschlag ist selten.  **Annahme**.
+     */
+    fun languagesOf(text: String): Map<String, Double> {
+        val prior: Map<String, Double> = data.language.shares.shares
+        if (prior.isEmpty()) return emptyMap()
+        val likelihoods: List<Map<String, Double>> = text.split(' ').filter { WordForms.isLearnable(it) }
+            .map { scales.likelihood(it, prior.keys, config) }.filter { it.isNotEmpty() }
+        val joint: Map<String, Double> = prior.mapValues { (language, share) -> likelihoods.fold(share) { acc, l -> acc * (l[language] ?: 0.0) } }
+        val z: Double = joint.values.sum()
+        return if (z > 0.0) joint.mapValues { it.value / z } else prior
+    }
+
+    /**
      * Für eigene Punkte, Paare und Wörterbuch eines groß beginnenden Worts zählt auch die klein beginnende Form: am Satzanfang und bei groß Getipptem.
      * WHY bei groß Getipptem: Kandidaten stehen dann groß da ([Scoring.candidateForm], Original ebenso), ihre eigenen Punkte liegen aber unter
      *     der gelernten kleinen Form; ohne sie zählte ein eigenes Wort mitten im Satz 0 Punkte.  Gleich für Getipptes und Kandidaten (ein Maßstab).
@@ -631,7 +647,7 @@ object ProbabilityModel {
         val p: ProbabilityConfig = config.probability
         val own: OwnWords = OwnWords.of(input, data, config)
         val frequencies = FrequencyModel(input, data, config, own)
-        val errors: ErrorModel = errorModel(input, data, config)
+        val errors: ErrorModel = errorModel(input, data, config, frequencies)
         val weighing = Weighing(input, frequencies, errors, config)
         val conscious: Double = Scoring.personal(input.typed, input.atSentenceStart, input.nowMs, data.conscious, config).score +
             if (isIntendedRetype) 1.0 else 0.0
@@ -673,11 +689,11 @@ object ProbabilityModel {
     }
 
     /** Glockenkurve nur mit Fingerpunkten und eingeschaltetem Baustein "Tipp-Ort" ([CoreConfig.touchEnabled]). */
-    fun errorModel(input: DecisionInput, data: ScoringData, config: CoreConfig): ErrorModel {
+    fun errorModel(input: DecisionInput, data: ScoringData, config: CoreConfig, frequencies: FrequencyModel): ErrorModel {
         val touch: TouchInput? = input.touch
         val spreads: KeySpreads? = if (config.touchEnabled && touch != null) data.fingers.spreads(touch.posture, config.probability.defaultSpread) else null
         // WHY eigene Punkte als "gemeint" fürs Korrektur-Paar: zählen, wie oft das Wort geschrieben wurde, verblassen wie die Paare
-        return ErrorModel(data.typos, data.meant, data.corrections, spreads, input.nowMs, config) { word ->
+        return ErrorModel(data.typos, data.meant, data.corrections, spreads, input.nowMs, config, frequencies::languagesOf) { word ->
             Scoring.personal(word, true, input.nowMs, data.words, config).score
         }
     }

@@ -48,6 +48,9 @@ jobs:
           trap 'rm -f "$MBOARD_KEYSTORE_FILE"' EXIT
           echo "$KEYSTORE_BASE64" | base64 --decode > "$MBOARD_KEYSTORE_FILE"
           export MBOARD_BUILD_NUMBER=$((GITHUB_RUN_NUMBER + MBOARD_BUILD_OFFSET))
+          # WHY Datei: der Export schreibt den Commit des privaten Quell-Repos hinein; gleicher Commit wie in der Test-App = gleicher Code
+          MBOARD_SOURCE_COMMIT=$(cat mboard_source_commit)
+          export MBOARD_SOURCE_COMMIT
           chmod +x gradlew
           ./gradlew :mboard-core:test assembleRelease
 

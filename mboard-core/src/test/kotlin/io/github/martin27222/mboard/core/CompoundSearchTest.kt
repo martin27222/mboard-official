@@ -11,8 +11,9 @@ class CompoundSearchTest {
 
     private val table: CompoundTable = SHIPPED_COMPOUNDS.getValue("de")
 
+    /** f aus `main_de_mboard`.  WHY „bei“ 225: bis 2026-12-27 stand hier 212 (nicht aus diesem Wörterbuch); mit der nachgerechneten Skala reichte das knapp nicht mehr für „bei Ordnerauswahl“. */
     private val dicts: LanguageSource = frequencies("de" to mapOf(
-        "der" to 252, "bei" to 212, "Ordner" to 136, "Auswahl" to 167, "Signatur" to 128, "genug" to 189, "Tool" to 139, "Haus" to 190,
+        "der" to 252, "bei" to 225, "Ordner" to 136, "Auswahl" to 167, "Signatur" to 128, "genug" to 189, "Tool" to 139, "Haus" to 190,
         "Tür" to 175, "Feature" to 130, "Test" to 170, "Schulhaus" to 90,
     ))
 

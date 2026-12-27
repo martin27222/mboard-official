@@ -37,7 +37,7 @@ object JoinedWords {
         val words: List<String> = wordsFor(previous.input, input.typed, joined, data, config)
         if (words.isEmpty()) return null
         val frequencies = FrequencyModel(joined, data, config)
-        val weighing = Weighing(joined, frequencies, ProbabilityModel.errorModel(joined, data, config), config)
+        val weighing = Weighing(joined, frequencies, ProbabilityModel.errorModel(joined, data, config, frequencies), config)
         val second: Reading = Reading.of(input, details)
         val apart: Double = previous.reading.weight * second.weight
         val candidates: List<ProbabilityCandidate> = words

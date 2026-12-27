@@ -59,14 +59,14 @@ class LanguageDefaultsTest {
         cases.forEach { lines -> assertFailsWith<IllegalArgumentException>(lines.joinToString(" | ")) { parse(*lines) } }
     }
 
-    /** Die mitgelieferten Werte sind genau die bisherigen Startwerte im Code (Stand vor dem Umzug in Dateien). */
-    @Test fun shippedFilesKeepFormerDefaults() {
+    /** Die mitgelieferten Werte sind die aus den MBoard-Wörterbüchern nachgerechneten (README_BUILD_DICTS.md § Skala, 2026-12-27).  WHY: fängt versehentliches Ändern der Sprachdateien. */
+    @Test fun shippedFilesHaveMeasuredScales() {
         assertEquals(
             mapOf(
-                "de" to DictScale.Log(listOf("der", "die", "und"), anchorShare = 0.03, step = 1.07),
-                "en" to DictScale.Log(listOf("the"), anchorShare = 0.04, step = 1.07),
-                "es" to DictScale.Log(listOf("de", "que"), anchorShare = 0.04, step = 1.07),
-                "hu" to DictScale.Log(listOf("a", "az", "és"), anchorShare = 0.065, step = 1.07),
+                "de" to DictScale.Log(listOf("der", "die", "und"), anchorShare = 0.0286, step = 1.0759),
+                "en" to DictScale.Log(listOf("the"), anchorShare = 0.0515, step = 1.082),
+                "es" to DictScale.Log(listOf("de", "que"), anchorShare = 0.0593, step = 1.0801),
+                "hu" to DictScale.Log(listOf("a", "az", "és"), anchorShare = 0.0833, step = 1.0833),
             ),
             SHIPPED_SCALES,
         )

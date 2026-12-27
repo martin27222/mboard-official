@@ -331,7 +331,7 @@ class ProbabilityTest {
         core: MBoardCore = newCore(config = config),
         meantWord: Double = 0.0,
     ): Double {
-        return ErrorModel(core.typos, core.meant, core.corrections, spreads = null, nowMs = 0L, config) { meantWord }.weigh(typed, meant, touch, atSentenceStart).weight.factor
+        return ErrorModel(core.typos, core.meant, core.corrections, spreads = null, nowMs = 0L, config, { emptyMap() }) { meantWord }.weigh(typed, meant, touch, atSentenceStart).weight.factor
     }
 
     @Test fun followUpFactorMakesSecondTypoCheaper() {
@@ -517,7 +517,7 @@ class ProbabilityTest {
     @Test fun fingerNearMeantKeyRaisesSubstitution() {
         val core: MBoardCore = newCore(config = config)
         val spread = KeySpread(0.3, 0.3)
-        val errors = ErrorModel(core.typos, core.meant, core.corrections, KeySpreads(emptyMap(), spread), 0L, config) { 0.0 }
+        val errors = ErrorModel(core.typos, core.meant, core.corrections, KeySpreads(emptyMap(), spread), 0L, config, { emptyMap() }) { 0.0 }
         val o: KeyPoint = qwertz.getValue('o')
         val i: KeyPoint = qwertz.getValue('i')
         fun factor(point: KeyPoint): Double = errors.weigh("hoer", "hier", TouchInput(listOf(null, point, null, null), qwertz), false).weight.factor
@@ -535,7 +535,7 @@ class ProbabilityTest {
     @Test fun touchRatioStepIsOutsideFollowUp() {
         val core: MBoardCore = newCore(config = config)
         val spread = KeySpread(0.3, 0.3)
-        val errors = ErrorModel(core.typos, core.meant, core.corrections, KeySpreads(emptyMap(), spread), 0L, config) { 0.0 }
+        val errors = ErrorModel(core.typos, core.meant, core.corrections, KeySpreads(emptyMap(), spread), 0L, config, { emptyMap() }) { 0.0 }
         val o: KeyPoint = qwertz.getValue('o')
         val point = KeyPoint(o.x - 0.6, o.y)
         val ratio: Double = exp(ErrorModel.logDensity(point, qwertz.getValue('i'), spread) - ErrorModel.logDensity(point, o, spread))

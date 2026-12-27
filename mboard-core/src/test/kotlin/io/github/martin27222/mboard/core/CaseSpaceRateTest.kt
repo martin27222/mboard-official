@@ -10,7 +10,7 @@ class CaseSpaceRateTest {
     private val pt: Double = config.pointsTyped
 
     private fun MBoardCore.factor(typed: String, candidate: String): Double =
-        ErrorModel(typos, meant, corrections, spreads = null, nowMs = 0L, config = config) { 0.0 }
+        ErrorModel(typos, meant, corrections, spreads = null, nowMs = 0L, config = config, languagesOf = { emptyMap() }) { 0.0 }
             .weigh(typed, candidate, touch = null, atSentenceStart = false).weight.factor
 
     private fun expected(hits: Double, words: Double, start: Double): Double {

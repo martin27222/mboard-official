@@ -9,7 +9,7 @@ class FollowUpTest {
     private val p: ProbabilityConfig = config.probability
 
     private fun MBoardCore.followUp(): Double =
-        ErrorModel(typos, meant, corrections, spreads = null, nowMs = 0L, config = config) { 0.0 }.followUp
+        ErrorModel(typos, meant, corrections, spreads = null, nowMs = 0L, config = config, languagesOf = { emptyMap() }) { 0.0 }.followUp
 
     @Test fun startsAtStartValue() {
         assertEquals(p.followUpFactor, newCore(config = config).followUp(), 1e-9)

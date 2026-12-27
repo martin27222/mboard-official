@@ -50,6 +50,25 @@ object Accents {
         return Normalizer.normalize(letter.toString(), Normalizer.Form.NFD).first().takeIf { it != letter && it.isLetter() }
     }
 
+    /**
+     * Akzentart von [letter] (klein): die Zusatzzeichen der Unicode-Zerlegung (Umlaut ä ö ü, Akut á é ó, Doppelakut ő ű, Tilde ñ), ß eine
+     *     eigene; null = kein Zusatzbuchstabe.  WHY Zerlegung statt Liste (Vorgabe Nutzer 2026-12-27): gilt für jede Sprache ohne Pflege.
+     */
+    fun markOf(letter: Char): String? {
+        if (baseOf(letter) == null) return null
+        if (letter == 'ß') return "ß"
+        return Normalizer.normalize(letter.toString(), Normalizer.Form.NFD).drop(1)
+    }
+
+    /** Buchstaben derselben Akzentart wie [letter] aus [LETTERS], dazu [letter] selbst. */
+    fun sameMark(letter: Char): Set<Char> = (LETTERS.filter { markOf(it) == markOf(letter) } + letter).toSet()
+
+    /**
+     * Akzentarten mit der Startquote [ProbabilityConfig.accentForgottenHard], alle übrigen [ProbabilityConfig.accentForgotten].
+     * WHY Akut und Doppelakut (Vorgabe Nutzer 2026-12-27): umständlicher zu tippen als ä ö ü, werden öfter weggelassen.
+     */
+    val HARD_MARKS: Set<String> = setOf("\u0301", "\u030B")
+
     /** [typed] ist der Grundbuchstabe von [meant]: das lange Drücken fehlte ("u" statt "ü"). */
     fun isForgotten(typed: Char, meant: Char): Boolean = baseOf(meant) == typed
 
