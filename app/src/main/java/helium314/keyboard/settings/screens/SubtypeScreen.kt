@@ -165,6 +165,7 @@ fun SubtypeScreen(
                                 .padding(start = 10.dp)
                             )
                         }
+                        MBoardDictionaries.AddDictionaryRow() // MBOARD: weitere Sprache direkt hier laden (Anschlussstelle 13)
                     }
                 }
                 WithSmallTitle(stringResource(R.string.popup_order_and_hint_source)) {

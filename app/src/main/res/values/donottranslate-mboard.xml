@@ -221,7 +221,7 @@ Sinnvoll nach Wechsel von Handy, Hülle oder Tastaturgröße.</string>
     <string name="mboard_finger_verbose">Versatz-Ansicht ausführlich</string>
     <string name="mboard_finger_verbose_summary">Zeigt in „Gelernter Finger-Versatz“ je Taste davor alle Stufen: Tipps n, Mittel μ und Streuung σ der eigenen Tipps, Anteil w, danach Versatz und Streuung; zuletzt „final“ = was beim Tippen wirkt. Werte in Tasten, x|y.</string>
     <string name="mboard_dictionaries_hint">MBoard liefert keine Wörterbücher mit. Größere MBoard-Wörterbücher, Antippen lädt die Datei: %s. Danach hier hinzufügen. Andere Sprachen: Link unten.&lt;br&gt;&lt;br&gt;</string>
-    <string name="mboard_secondary_locale_hint">Braucht das Wörterbuch einer zweiten Sprache. MBoard liefert keine mit, Antippen lädt die Datei: %s. Danach unter „Dictionaries“ mit „Add dictionary from file“ hinzufügen.</string>
+    <string name="mboard_secondary_locale_hint">Braucht das Wörterbuch einer zweiten Sprache. MBoard liefert keine mit, Antippen lädt die Datei: %s. Danach unten mit „Add dictionary from file“ hinzufügen.</string>
     <!-- Kennzeichen auf der Leertaste: leer im Release, „beta“ in app/src/beta (Anschlussstelle 21) -->
     <string name="mboard_build_marker" translatable="false"></string>
 </resources>

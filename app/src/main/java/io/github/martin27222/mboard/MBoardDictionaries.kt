@@ -2,17 +2,24 @@
 // WHY: MBoard liefert keine Wörterbücher mit (APK -15 MB, Vorgabe Nutzer); die Links stehen in den Sprachdateien (`dictionary_url`).
 package io.github.martin27222.mboard
 
+import android.content.Context
+import android.content.Intent
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import helium314.keyboard.latin.R
+import helium314.keyboard.latin.utils.IntentUtils
 import helium314.keyboard.latin.utils.htmlToAnnotated
 import helium314.keyboard.latin.utils.withHtmlLink
 import helium314.keyboard.settings.ActionRow
 import helium314.keyboard.settings.WithSmallTitle
+import helium314.keyboard.settings.dictionaryFilePicker
 import io.github.martin27222.mboard.core.LanguageDefaults
 import java.util.Locale
 
@@ -43,6 +50,22 @@ object MBoardDictionaries {
                     modifier = Modifier.weight(1f).padding(start = 10.dp),
                 )
             }
+            AddDictionaryRow()
+        }
+    }
+
+    /**
+     * Zeile „Add dictionary from file +“: öffnet die Dateiauswahl wie die gleiche Zeile unter „Dictionaries“ (Sprache liest das Original aus der Datei).
+     * WHY hier: ohne mitgelieferte Wörterbücher braucht Multilingual typing fast immer erst eins; der Umweg über „Dictionaries“ fand sich nicht.
+     */
+    @Composable
+    fun AddDictionaryRow() {
+        val ctx: Context = LocalContext.current
+        val picker = dictionaryFilePicker(null)
+        val title: String = stringResource(R.string.add_new_dictionary_title)
+        ActionRow(onClick = { picker.launch(IntentUtils.getResolvableTypeIntent(ctx, "*/*").setAction(Intent.ACTION_OPEN_DOCUMENT)) }) {
+            Text(title, modifier = Modifier.weight(1f).padding(start = 10.dp))
+            Icon(painterResource(R.drawable.ic_plus), title)
         }
     }
 
