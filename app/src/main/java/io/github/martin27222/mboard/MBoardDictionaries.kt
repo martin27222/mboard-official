@@ -6,14 +6,18 @@ import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import helium314.keyboard.latin.R
+import helium314.keyboard.latin.common.Links
 import helium314.keyboard.latin.utils.IntentUtils
 import helium314.keyboard.latin.utils.htmlToAnnotated
 import helium314.keyboard.latin.utils.withHtmlLink
@@ -36,32 +40,35 @@ object MBoardDictionaries {
     }
 
     /**
-     * Ersatz für die Zeile „Multilingual typing“, solange kein weiteres Wörterbuch derselben Schrift installiert ist: Titel + Lade-Hinweis.
-     * WHY: ohne mitgelieferte Wörterbücher fehlte die Zeile nach frischer Installation ganz, ohne Hinweis warum.
+     * Zeile „Multilingual typing“ (grau und ohne Wirkung, solange kein weiteres Wörterbuch derselben Schrift da ist), darunter Lade-Hinweis
+     * und „Add dictionary from file +“.  WHY: ohne mitgelieferte Wörterbücher fehlte die Zeile nach frischer Installation ganz, ohne Hinweis warum.
      */
     @Composable
-    fun SecondaryLocaleHint() {
-        val links: String = linksHtml()
-        if (links.isEmpty()) return
+    fun SecondaryLocaleRow(selected: String, enabled: Boolean, onClick: () -> Unit, onDictionaryDialogClosed: () -> Unit) {
         WithSmallTitle(stringResource(R.string.secondary_locale)) {
-            ActionRow {
+            ActionRow(onClick = onClick.takeIf { enabled }) {
+                val color: Color = if (enabled) LocalContentColor.current else MaterialTheme.colorScheme.onSurfaceVariant
+                Text(selected, color = color, modifier = Modifier.weight(1f).padding(start = 10.dp))
+            }
+            val links: String = linksHtml()
+            if (links.isNotEmpty()) {
+                val other: String = stringResource(R.string.mboard_dictionaries_other).withHtmlLink(Links.DICTIONARY_URL)
                 Text(
-                    stringResource(R.string.mboard_secondary_locale_hint, links).htmlToAnnotated(),
-                    modifier = Modifier.weight(1f).padding(start = 10.dp),
+                    stringResource(R.string.mboard_secondary_locale_hint, links, other).htmlToAnnotated(),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 10.dp),
                 )
             }
-            AddDictionaryRow()
+            AddDictionaryRow(onDictionaryDialogClosed)
         }
     }
 
-    /**
-     * Zeile „Add dictionary from file +“: öffnet die Dateiauswahl wie die gleiche Zeile unter „Dictionaries“ (Sprache liest das Original aus der Datei).
-     * WHY hier: ohne mitgelieferte Wörterbücher braucht Multilingual typing fast immer erst eins; der Umweg über „Dictionaries“ fand sich nicht.
-     */
+    /** Zeile „Add dictionary from file +“: öffnet die Dateiauswahl wie dieselbe Zeile unter „Dictionaries“ (Sprache liest das Original aus der Datei). */
     @Composable
-    fun AddDictionaryRow() {
+    private fun AddDictionaryRow(onDialogClosed: () -> Unit) {
         val ctx: Context = LocalContext.current
-        val picker = dictionaryFilePicker(null)
+        val picker = dictionaryFilePicker(null, onDialogClosed)
         val title: String = stringResource(R.string.add_new_dictionary_title)
         ActionRow(onClick = { picker.launch(IntentUtils.getResolvableTypeIntent(ctx, "*/*").setAction(Intent.ACTION_OPEN_DOCUMENT)) }) {
             Text(title, modifier = Modifier.weight(1f).padding(start = 10.dp))

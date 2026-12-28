@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf // MBOARD
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -125,7 +126,11 @@ fun SubtypeScreen(
             setCurrentSubtype(currentSubtype.with(ExtraValue.NO_SHIFT_KEY))
     }
 
-    val availableLocalesForScript = getAvailableSecondaryLocales(ctx, currentSubtype.locale).sortedBy { it.toLanguageTag() }
+    // MBOARD: nach dem Hinzufuegen eines Woerterbuchs neu lesen (Anschlussstelle 13)
+    var dictionaryChanges by remember { mutableIntStateOf(0) }
+    val availableLocalesForScript = remember(currentSubtype.locale, dictionaryChanges) {
+        getAvailableSecondaryLocales(ctx, currentSubtype.locale).sortedBy { it.toLanguageTag() }
+    }
     var showSecondaryLocaleDialog by remember { mutableStateOf(false) }
     var showKeyOrderDialog by remember { mutableStateOf(false) }
     var showHintOrderDialog by remember { mutableStateOf(false) }
@@ -152,22 +157,15 @@ fun SubtypeScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 MainLayoutRow(currentSubtype, customMainLayouts) { setCurrentSubtype(it) }
-                // MBOARD: ab 1 weiteren Woerterbuch statt 2, sonst Lade-Hinweis (Anschlussstelle 13).  WHY: MBoard liefert keine Woerterbuecher mit
-                if (availableLocalesForScript.isEmpty()) MBoardDictionaries.SecondaryLocaleHint() // MBOARD
-                else {
-                    WithSmallTitle(stringResource(R.string.secondary_locale)) {
-                        ActionRow(onClick = { showSecondaryLocaleDialog = true }) {
-                            val text = getSecondaryLocales(currentSubtype.extraValues).joinToString(", ") {
-                                it.localizedDisplayName(ctx.resources)
-                            }.ifEmpty { stringResource(R.string.action_none) }
-                            Text(text, modifier = Modifier
-                                .weight(1f)
-                                .padding(start = 10.dp)
-                            )
-                        }
-                        MBoardDictionaries.AddDictionaryRow() // MBOARD: weitere Sprache direkt hier laden (Anschlussstelle 13)
-                    }
-                }
+                // MBOARD: Zeile immer, ohne weiteres Woerterbuch grau; dazu Lade-Hinweis und Hinzufuegen (Anschlussstelle 13).  WHY: MBoard liefert keine Woerterbuecher mit
+                MBoardDictionaries.SecondaryLocaleRow(
+                    selected = getSecondaryLocales(currentSubtype.extraValues).joinToString(", ") {
+                        it.localizedDisplayName(ctx.resources)
+                    }.ifEmpty { stringResource(R.string.action_none) },
+                    enabled = availableLocalesForScript.isNotEmpty(),
+                    onClick = { showSecondaryLocaleDialog = true },
+                    onDictionaryDialogClosed = { dictionaryChanges++ },
+                )
                 WithSmallTitle(stringResource(R.string.popup_order_and_hint_source)) {
                     ActionRow(onClick = { showKeyOrderDialog = true }) {
                         Text(stringResource(R.string.popup_order),

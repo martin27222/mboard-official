@@ -65,7 +65,7 @@ fun layoutFilePicker(
 }
 
 @Composable
-fun dictionaryFilePicker(mainLocale: Locale?): ManagedActivityResultLauncher<Intent, ActivityResult> {
+fun dictionaryFilePicker(mainLocale: Locale?, onDialogClosed: () -> Unit = {}): ManagedActivityResultLauncher<Intent, ActivityResult> { // MBOARD: onDialogClosed (Anschlussstelle 13)
     val ctx = LocalContext.current
     val cachedDictionaryFile = File(ctx.cacheDir?.path + File.separator + "temp_dict")
     var done by remember { mutableStateOf(false) }
@@ -76,7 +76,7 @@ fun dictionaryFilePicker(mainLocale: Locale?): ManagedActivityResultLauncher<Int
     }
     if (done)
         NewDictionaryDialog(
-            onDismissRequest = { done = false },
+            onDismissRequest = { done = false; onDialogClosed() }, // MBOARD: onDialogClosed
             cachedDictionaryFile,
             mainLocale
         )
