@@ -15,9 +15,14 @@ object ExpandableDictionaryUtils {
 
     /** fill with dicts from file system, so we don't recreate on app start (misses changes that were made while different keyboard were active) */
     fun initUpToDateDicts(context: Context) {
+        // MBOARD 23: Original `!!` (Absturz beim Start vor dem ersten Entsperren: filesDir liegt im verschlüsselten Speicher, listFiles = null).
+        // WHY return: dann gilt kein Wörterbuch als aktuell, needsUpdate baut es bei Bedarf neu (wie beim ersten Start)
         val files = context.filesDir.listFiles {
             it.isDirectory && it.name.endsWith(".dict") && !it.name.startsWith(UserHistoryDictionary.NAME)
-        }!!
+        } ?: run {
+            Log.w("ExpandableDictionaryUtils", "files dir not readable (user locked?), all dicts count as outdated")
+            return
+        }
         val prefs = context.prefs() // SettingsValues not initialized at this point on app start
         if (!prefs.getBoolean(Settings.PREF_USE_CONTACTS, Defaults.PREF_USE_CONTACTS))
             files.forEach { if (it.name.startsWith(ContactsBinaryDictionary.NAME)) it.deleteRecursively() }

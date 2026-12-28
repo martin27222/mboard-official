@@ -87,6 +87,7 @@ import helium314.keyboard.settings.layoutFilePicker
 import helium314.keyboard.settings.layoutIntent
 import helium314.keyboard.settings.GetIconOrEmpty
 import java.util.Locale
+import io.github.martin27222.mboard.MBoardDictionaries // MBOARD
 
 @Composable
 fun SubtypeScreen(
@@ -151,7 +152,9 @@ fun SubtypeScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 MainLayoutRow(currentSubtype, customMainLayouts) { setCurrentSubtype(it) }
-                if (availableLocalesForScript.size > 1) {
+                // MBOARD: ab 1 weiteren Woerterbuch statt 2, sonst Lade-Hinweis (Anschlussstelle 13).  WHY: MBoard liefert keine Woerterbuecher mit
+                if (availableLocalesForScript.isEmpty()) MBoardDictionaries.SecondaryLocaleHint() // MBOARD
+                else {
                     WithSmallTitle(stringResource(R.string.secondary_locale)) {
                         ActionRow(onClick = { showSecondaryLocaleDialog = true }) {
                             val text = getSecondaryLocales(currentSubtype.extraValues).joinToString(", ") {
