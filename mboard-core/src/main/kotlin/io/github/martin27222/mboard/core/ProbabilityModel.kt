@@ -1,5 +1,5 @@
-// Wahrscheinlichkeitsmodell (Stufe 5, plans/F5_wahrscheinlichkeitsmodell.md): Gewicht = Vertippen × Häufigkeit^λ, Formeln README_MBOARD_MODELL.md.
-// WHY eigene Datei neben Scoring: dort stehen nur die Regeln vor der Bewertung, Kandidaten-Suche unter den eigenen Wörtern und Schreibweise.
+// WHAT: Wahrscheinlichkeitsmodell (Stufe 5, plans/F5_wahrscheinlichkeitsmodell.md): Gewicht = Vertippen × Häufigkeit^λ, Formeln README_MBOARD_MODELL.md.
+// WHY: eigene Datei neben Scoring: dort stehen nur die Regeln vor der Bewertung, Kandidaten-Suche unter den eigenen Wörtern und Schreibweise.
 // Vertippen: ErrorModel (Schritt 2).  Häufigkeit mit Wort davor: FrequencyModel (Schritt 3).  Kandidatensuche: Candidates.
 package io.github.martin27222.mboard.core
 

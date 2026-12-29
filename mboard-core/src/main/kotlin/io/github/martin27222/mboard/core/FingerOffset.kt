@@ -1,4 +1,4 @@
-// Persönlicher Finger-Versatz: wo der Finger je Taste im Mittel neben der Tastenmitte aufkommt, gelernt aus bestätigten Wörtern.
+// WHAT: Persönlicher Finger-Versatz: wo der Finger je Taste im Mittel neben der Tastenmitte aufkommt, gelernt aus bestätigten Wörtern.
 // WHY: Tastatur und eigener Tipp-Ort rechnen mit der Tastenmitte; ein fester persönlicher Versatz (z.B. immer etwas
 //     zu weit rechts) macht Fingerpunkte scheinbar ungenau.  Zurückgeschobener Punkt = näher an der gemeinten Taste.
 // Rechnung (mit dem Nutzer abgestimmt, README_MBOARD_FINGERPUNKT.md): 3 Stufen von grob nach fein, jede nur zum Anteil w genutzt.

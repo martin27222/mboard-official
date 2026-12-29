@@ -1,6 +1,6 @@
-// Erkennt am Text vor dem Cursor, ob das aktuelle Wort einen Satz beginnt.
-// WHY eigene Erkennung statt Umschalt-Automatik des Originals: die ist aus (Vorgabe Nutzer) und liefert dann nie "Satzanfang".
-// WHY Heuristik ohne Sprachmodell: nur das Zeichen vor dem Wort zählt; Abkürzungen/Ordnungszahlen grob über Form und kurze Liste.
+// WHAT: Erkennt am Text vor dem Cursor, ob das aktuelle Wort einen Satz beginnt.
+// WHY: eigene Erkennung statt Umschalt-Automatik des Originals: die ist aus (Vorgabe Nutzer) und liefert dann nie "Satzanfang".
+// WHY: Heuristik ohne Sprachmodell: nur das Zeichen vor dem Wort zählt; Abkürzungen/Ordnungszahlen grob über Form und kurze Liste.
 package io.github.martin27222.mboard.core
 
 import java.util.Locale

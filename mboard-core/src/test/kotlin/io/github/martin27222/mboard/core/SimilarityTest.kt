@@ -1,3 +1,4 @@
+// WHAT: Ähnlichkeit zweier Wörter: Groß/klein gleich, fehlender, zusätzlicher und falscher Buchstabe.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.Test

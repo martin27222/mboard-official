@@ -1,4 +1,4 @@
-// Neubau im Hintergrund (BackgroundBuild): alter Wert bis zum Ende des Baus, je Version ein Bau, andere Einstellungen sofort.
+// WHAT: Neubau im Hintergrund (BackgroundBuild): alter Wert bis zum Ende des Baus, je Version ein Bau, andere Einstellungen sofort.
 package io.github.martin27222.mboard.core
 
 import java.util.concurrent.Executor

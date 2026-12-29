@@ -1,5 +1,5 @@
-// Seite "Entscheidungs-Protokoll": letzte übernommene Wörter mit Entscheidung, Grund und Gewichten; Eintrag/alles kopieren, leeren.
-// WHY Text aus DecisionLogText: Liste und Zwischenablage zeigen exakt dasselbe.
+// WHAT: Seite "Entscheidungs-Protokoll": letzte übernommene Wörter mit Entscheidung, Grund und Gewichten; Eintrag/alles kopieren, leeren.
+// WHY: Text aus DecisionLogText: Liste und Zwischenablage zeigen exakt dasselbe.
 package io.github.martin27222.mboard.settings
 
 import android.content.ClipData

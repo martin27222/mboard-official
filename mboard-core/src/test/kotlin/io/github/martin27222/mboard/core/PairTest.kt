@@ -1,3 +1,4 @@
+// WHAT: Wortpaare: gleiche Punkte wie das Wort, Wort davor ohne Groß/klein, Verblassen wie Wörter.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.Test

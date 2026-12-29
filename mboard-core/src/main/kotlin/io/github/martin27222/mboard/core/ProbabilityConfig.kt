@@ -1,5 +1,5 @@
-// Zahlen des Wahrscheinlichkeitsmodells und Umrechnung der Wörterbuch-Häufigkeitswerte (README_MBOARD_MODELL.md "Startwerte").
-// WHY eigene Datei neben CoreConfig: eigener Satz Startwerte des Modells; CoreConfig bleibt die eine Stelle für alle Defaults.
+// WHAT: Zahlen des Wahrscheinlichkeitsmodells und Umrechnung der Wörterbuch-Häufigkeitswerte (README_MBOARD_MODELL_STARTWERTE.md).
+// WHY: eigene Datei neben CoreConfig: eigener Satz Startwerte des Modells; CoreConfig bleibt die eine Stelle für alle Defaults.
 package io.github.martin27222.mboard.core
 
 import kotlin.math.pow
@@ -87,7 +87,7 @@ sealed interface DictScale {
 }
 
 /**
- * Startwerte: README_MBOARD_MODELL.md "Startwerte" (geprüft im Nachbau, nicht im Alltag).
+ * Startwerte: README_MBOARD_MODELL_STARTWERTE.md (geprüft im Nachbau, nicht im Alltag).
  * Quoten = Wahrscheinlichkeit je gemeintem Buchstaben; Gewichte relativ zu "genau so gemeint" = 1.
  */
 data class ProbabilityConfig(

@@ -1,4 +1,4 @@
-// Tastenwahl nach Wahrscheinlichkeit: welcher Buchstabe war bei diesem Fingerpunkt am wahrscheinlichsten gemeint?
+// WHAT: Tastenwahl nach Wahrscheinlichkeit: welcher Buchstabe war bei diesem Fingerpunkt am wahrscheinlichsten gemeint?
 // WHY: das Original wählt allein nach dem Tasten-Rechteck; ein persönlicher Versatz (z.B. "b" immer zu tief) erzeugt so Tippfehler,
 //     die erst die Autokorrektur wieder reparieren muss.  Vorgabe Nutzer: Versatz und Streuung schon bei der Tastenwahl nutzen.
 // Rechnung (Satz von Bayes): P(k | Punkt) = Dichte(Punkt | k) × P(k) ÷ Σ_j Dichte(Punkt | j) × P(j).  Formeln: README_MBOARD_MODELL_VERTIPPEN.md.

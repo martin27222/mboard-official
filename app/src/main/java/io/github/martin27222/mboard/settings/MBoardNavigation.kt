@@ -1,7 +1,5 @@
-// Navigation der eigenen Einstellungs-Seiten.
-// Exports: MBoardDestination, mboardDestinations (Anschlussstelle in SettingsNavHost), MBoardMainEntry (Anschlussstelle in MainSettingsScreen).
-// Dependencies: SettingsDestination/Preference des Originals.
-// WHY navigateTo des Originals: Hauptseite braucht so keinen neuen Parameter -> je Originaldatei nur eine eingefügte Zeile.
+// WHAT: Navigation der eigenen Einstellungs-Seiten.
+// WHY: navigateTo des Originals: Hauptseite braucht so keinen neuen Parameter -> je Originaldatei nur eine eingefügte Zeile.
 package io.github.martin27222.mboard.settings
 
 import androidx.compose.runtime.Composable

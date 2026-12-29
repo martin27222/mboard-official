@@ -1,5 +1,5 @@
-// Fälle der entfernten Punkte-Regeln (F8) im Wahrscheinlichkeitsmodell, mit Wörterbuch-Häufigkeiten und realistischem N.
-// WHY eigene Datei: ohne Häufigkeiten (NO_LANGUAGES) entschiede das leere Setup statt des Modells (Gegenprüfung F8, R1).
+// WHAT: Fälle der entfernten Punkte-Regeln (F8) im Wahrscheinlichkeitsmodell, mit Wörterbuch-Häufigkeiten und realistischem N.
+// WHY: eigene Datei: ohne Häufigkeiten (NO_LANGUAGES) entschiede das leere Setup statt des Modells (Gegenprüfung F8, R1).
 package io.github.martin27222.mboard.core
 
 import org.junit.Assert.assertEquals

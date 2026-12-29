@@ -1,4 +1,4 @@
-// Satzzeichen nach dem Leerzeichen (Vorgabe Nutzer 2026-12-22).
+// WHAT: Satzzeichen nach dem Leerzeichen (Vorgabe Nutzer 2026-12-22).
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertFalse

@@ -1,4 +1,4 @@
-// Lernen nach Sicherheit in den Fällen, in denen der Anteil "so gemeint" bis 2026-12-21 fehlte und ein Tippfehler voll lernte.
+// WHAT: Lernen nach Sicherheit in den Fällen, in denen der Anteil "so gemeint" bis 2026-12-21 fehlte und ein Tippfehler voll lernte.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

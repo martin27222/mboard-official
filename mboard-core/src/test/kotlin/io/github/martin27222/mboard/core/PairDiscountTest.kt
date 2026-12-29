@@ -1,5 +1,5 @@
-// Wort davor: ein einziges gesehenes Paar darf nicht entscheiden (Protokolle Nutzer 2026-12-21, Release .143+).
-// WHY Faktoren und Punkte aus dem Protokoll statt nachgetippt: geprüft wird nur die Formel "mit Wort davor", nicht das Vertippen.
+// WHAT: Wort davor: ein einziges gesehenes Paar darf nicht entscheiden (Protokolle Nutzer 2026-12-21, Release .143+).
+// WHY: Faktoren und Punkte aus dem Protokoll statt nachgetippt: geprüft wird nur die Formel "mit Wort davor", nicht das Vertippen.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

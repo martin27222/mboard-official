@@ -1,4 +1,4 @@
-// Seite "Gelernter Finger-Versatz": je Haltung und Taste Anzahl Tipps, Versatz (Stufe 1), Streuung und je Taste davor (ausführlich: jede Stufe); löschen.
+// WHAT: Seite "Gelernter Finger-Versatz": je Haltung und Taste Anzahl Tipps, Versatz (Stufe 1), Streuung und je Taste davor (ausführlich: jede Stufe); löschen.
 // WHY: Debug-Ansicht, ob und was gelernt wurde (Vorgabe Nutzer); Text aus DecisionLogText (eine Quelle, testbar).
 package io.github.martin27222.mboard.settings
 

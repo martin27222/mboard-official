@@ -1,7 +1,7 @@
-// Buchstaben-Modell: Wahrscheinlichkeit einer Buchstabenfolge als neues Wort, gelernt aus den eigenen Wörtern auf dem Wörterbuch der Sprache
+// WHAT: Buchstaben-Modell: Wahrscheinlichkeit einer Buchstabenfolge als neues Wort, gelernt aus den eigenen Wörtern auf dem Wörterbuch der Sprache
 //     als Vorwissen (je Buchstabe nach den 2 davor).
 // WHY: ein unbekanntes Getipptes wog überall gleich viel; "Sxhulvorgänger" (sx, xh fast nie) wog so viel wie ein plausibles neues Wort
-//     und schlug das Kompositum "Schulvorgänger" (Gerät 2026-12-13).  Formel und Startwerte: README_MBOARD_MODELL_HAEUFIGKEIT.md "Neue Folge".
+//     und schlug das Kompositum "Schulvorgänger" (Gerät 2026-12-13).  Formel und Startwerte: README_MBOARD_MODELL_NEUE_WOERTER.md "Neue Folge".
 package io.github.martin27222.mboard.core
 
 import java.util.concurrent.Executor

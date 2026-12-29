@@ -1,5 +1,5 @@
-// Buchstaben mit Zusatzzeichen (ä, ß, é, ő …) und ihr Grundbuchstabe: die Taste, auf der sie liegen und lange gedrückt werden.
-// WHY eigene Quote "Zusatzzeichen vergessen" ([ErrorModel]): der Finger trifft die richtige Taste, nur das lange Drücken fehlt.  Das ist ein
+// WHAT: Buchstaben mit Zusatzzeichen (ä, ß, é, ő …) und ihr Grundbuchstabe: die Taste, auf der sie liegen und lange gedrückt werden.
+// WHY: eigene Quote "Zusatzzeichen vergessen" ([ErrorModel]): der Finger trifft die richtige Taste, nur das lange Drücken fehlt.  Das ist ein
 //     anderer Fehler als "Nachbartaste getroffen" und viel häufiger (Gerät 2026-12-21: ü 5,2 %, Nachbartaste 0,17 %).
 package io.github.martin27222.mboard.core
 

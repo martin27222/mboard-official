@@ -1,3 +1,4 @@
+// WHAT: Gelerntes zurücknehmen: Wörter im Zeitfenster entfernen, älteren Wert genau wiederherstellen.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.Test

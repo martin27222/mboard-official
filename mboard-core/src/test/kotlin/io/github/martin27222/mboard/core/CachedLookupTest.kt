@@ -1,4 +1,4 @@
-// Zwischenspeicher der Wörterbuch-Abfragen (CachedLookup).
+// WHAT: Zwischenspeicher der Wörterbuch-Abfragen (CachedLookup).
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

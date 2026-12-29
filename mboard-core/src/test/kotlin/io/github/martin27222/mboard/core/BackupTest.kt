@@ -1,4 +1,4 @@
-// Tests für Backup.kt: Umfang, private Einstellungen, Datei-Tausch und Ordner-Rückweg, je mit Abbruch nach jedem Dateischritt.
+// WHAT: Tests für Backup.kt: Umfang, private Einstellungen, Datei-Tausch und Ordner-Rückweg, je mit Abbruch nach jedem Dateischritt.
 package io.github.martin27222.mboard.core
 
 import org.junit.Rule

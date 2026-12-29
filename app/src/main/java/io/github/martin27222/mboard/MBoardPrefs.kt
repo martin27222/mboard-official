@@ -1,6 +1,5 @@
-// Einstellungs-Schlüssel der Bewertungsschicht und Umwandlung in CoreConfig.
-// Exports: MBoardPrefs.  Dependencies: CoreConfig (mboard-core), SharedPreferences des Originals.
-// WHY eigene Datei statt Settings/Defaults des Originals: keine Änderung an Originaldateien; Defaults stehen nur in CoreConfig.
+// WHAT: Einstellungs-Schlüssel der Bewertungsschicht und Umwandlung in CoreConfig.
+// WHY: eigene Datei statt Settings/Defaults des Originals: keine Änderung an Originaldateien; Defaults stehen nur in CoreConfig.
 package io.github.martin27222.mboard
 
 import android.content.SharedPreferences

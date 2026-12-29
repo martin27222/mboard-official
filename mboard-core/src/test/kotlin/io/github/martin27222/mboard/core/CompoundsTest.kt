@@ -1,4 +1,4 @@
-// Zerlegung in Kompositum-Teile (Compounds), Kompositum-Tabelle (CompoundTable) sowie Buchstaben-Modell (LetterModel).
+// WHAT: Zerlegung in Kompositum-Teile (Compounds), Kompositum-Tabelle (CompoundTable) sowie Buchstaben-Modell (LetterModel).
 package io.github.martin27222.mboard.core
 
 import java.io.File

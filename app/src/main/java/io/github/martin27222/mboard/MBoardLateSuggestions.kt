@@ -1,4 +1,4 @@
-// Hält die neueste Vorschlags-Rechnung, auf die die Tastatur nicht (mehr) wartet: zeigt ihr Ergebnis, sobald es fertig ist, oder übergibt sie
+// WHAT: Hält die neueste Vorschlags-Rechnung, auf die die Tastatur nicht (mehr) wartet: zeigt ihr Ergebnis, sobald es fertig ist, oder übergibt sie
 //     beim Übernehmen des Worts an die nachträgliche Korrektur.
 // WHY: das Original wartet je Tastendruck bis 200 ms (Constants.GET_SUGGESTED_WORDS_TIMEOUT) und wirft ein späteres Ergebnis weg; in der Zeit
 //     reagiert die Tastatur nicht (Gerät 2026-12-25: 549 ms für eine Taste in „fernsehenefenrbedienung“).  Beim Tippen wartet sie deshalb nicht mehr.

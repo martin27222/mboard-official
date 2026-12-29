@@ -1,6 +1,6 @@
-// Sprache des Satzes: Anteil je Sprache für das nächste Wort ([LanguageHmm]) und Sprachen eines Worts.
-// WHY Anteile statt "die aktuelle Sprache": Deutsch und Englisch werden gemischt getippt; eine harte Umschaltung korrigiert das erste Wort der anderen Sprache weg.
-// WHY nur Wahrscheinlichkeiten je Sprache merken, keine Wörter: der Zustand liegt im Arbeitsspeicher und soll keinen Text enthalten.
+// WHAT: Sprache des Satzes: Anteil je Sprache für das nächste Wort ([LanguageHmm]) und Sprachen eines Worts.
+// WHY: Anteile statt "die aktuelle Sprache": Deutsch und Englisch werden gemischt getippt; eine harte Umschaltung korrigiert das erste Wort der anderen Sprache weg.
+// WHY: nur Wahrscheinlichkeiten je Sprache merken, keine Wörter: der Zustand liegt im Arbeitsspeicher und soll keinen Text enthalten.
 package io.github.martin27222.mboard.core
 
 /** Anteil je Sprache (z.B. "de" -> 0,8), Summe 1.  Leer = Baustein aus oder keine Sprache geladen: Sprache wirkt nicht. */

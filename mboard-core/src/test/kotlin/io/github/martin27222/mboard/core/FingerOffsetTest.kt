@@ -1,3 +1,4 @@
+// WHAT: Finger-Versatz: Gewicht des gelernten Versatzes je Zahl der Tipps und Streuung.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.Test

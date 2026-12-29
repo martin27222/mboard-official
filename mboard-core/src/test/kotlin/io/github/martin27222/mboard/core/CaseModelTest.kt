@@ -1,4 +1,4 @@
-// Groß/klein (Brainstorm 2026-12-22, D): Umschalttaste vergessen als eigener Fehler, Schreibweise nach eigenen Belegen, Satzanfang (Protokolle Nutzer 2026-12-21).
+// WHAT: Groß/klein (Brainstorm 2026-12-22, D): Umschalttaste vergessen als eigener Fehler, Schreibweise nach eigenen Belegen, Satzanfang (Protokolle Nutzer 2026-12-21).
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

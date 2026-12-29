@@ -1,5 +1,5 @@
-// Buchstaben-Tabelle des Wörterbuchs als Vorwissen des Buchstaben-Modells (LetterTable, LetterModel mit base, LetterModels).
-// WHY eigene Datei: Format, Zählung und Mischung je Sprache sind ein eigenes Modul; CompoundsTest prüft das Modell der eigenen Wörter.
+// WHAT: Buchstaben-Tabelle des Wörterbuchs als Vorwissen des Buchstaben-Modells (LetterTable, LetterModel mit base, LetterModels).
+// WHY: eigene Datei: Format, Zählung und Mischung je Sprache sind ein eigenes Modul; CompoundsTest prüft das Modell der eigenen Wörter.
 package io.github.martin27222.mboard.core
 
 import org.junit.Test

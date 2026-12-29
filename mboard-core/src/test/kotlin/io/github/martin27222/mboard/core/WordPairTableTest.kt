@@ -1,4 +1,4 @@
-// Wortpaar-Tabelle: Einlesen, Nachschlagen und Wirkung auf den Wörterbuch-Anteil nach dem Wort davor ([FrequencyModel]).
+// WHAT: Wortpaar-Tabelle: Einlesen, Nachschlagen und Wirkung auf den Wörterbuch-Anteil nach dem Wort davor ([FrequencyModel]).
 package io.github.martin27222.mboard.core
 
 import java.io.File

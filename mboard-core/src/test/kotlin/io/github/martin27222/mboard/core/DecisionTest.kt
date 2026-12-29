@@ -1,3 +1,4 @@
+// WHAT: Entscheidung der Autokorrektur im Ablauf: Schutz nach Zurücknehmen, Verlängerung je Nutzung, Satzanfang.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.Test

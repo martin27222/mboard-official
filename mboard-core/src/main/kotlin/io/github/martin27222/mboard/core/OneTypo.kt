@@ -1,5 +1,5 @@
-// Alle Formen einer Wortliste, die mit genau einem Tippfehler als das Getippte getippt werden.
-// WHY eigene Datei: gleiche Suche für Teile von Zusammensetzungen ([CompoundSearch]) und für häufige Wörter ([CommonWords]).
+// WHAT: Alle Formen einer Wortliste, die mit genau einem Tippfehler als das Getippte getippt werden.
+// WHY: eigene Datei: gleiche Suche für Teile von Zusammensetzungen ([CompoundSearch]) und für häufige Wörter ([CommonWords]).
 package io.github.martin27222.mboard.core
 
 /** Sortierte Wortliste (klein). */

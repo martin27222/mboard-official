@@ -1,4 +1,4 @@
-// Schranken der Schätzungen (ProbabilityConfig.negligibleShare): Gewichte bleiben wie ohne Schranke, bis auf höchstens ε.
+// WHAT: Schranken der Schätzungen (ProbabilityConfig.negligibleShare): Gewichte bleiben wie ohne Schranke, bis auf höchstens ε.
 package io.github.martin27222.mboard.core
 
 import kotlin.math.abs

@@ -1,4 +1,4 @@
-// P_Modell(Länge): wie viel Wahrscheinlichkeit das Buchstaben-Modell ([LetterModel]) allen Folgen einer Länge gibt, per Vorwärtsrechnung.
+// WHAT: P_Modell(Länge): wie viel Wahrscheinlichkeit das Buchstaben-Modell ([LetterModel]) allen Folgen einer Länge gibt, per Vorwärtsrechnung.
 // WHY: nötig, um die Länge eines neuen Worts getrennt zu schätzen (P(Folge | Länge) = P_Modell(Folge) ÷ P_Modell(Länge)); eigene Datei, weil
 //     die Rechnung über alle Zustände (2 Zeichen davor) ein eigenes Verfahren ist, das Modell selbst rechnet nur einzelne Folgen.
 package io.github.martin27222.mboard.core

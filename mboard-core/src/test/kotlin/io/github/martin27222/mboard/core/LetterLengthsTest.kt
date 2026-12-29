@@ -1,5 +1,5 @@
-// Länge neuer Wörter im Buchstaben-Modell: Vorwärtsrechnung P_Modell(Länge) (LetterLengths) und Längen-Faktor (LetterModel.probability).
-// WHY eigene Datei: die Vorwärtsrechnung ist ein eigenes Verfahren; nur ein Vergleich mit dem Aufzählen aller Folgen belegt sie.
+// WHAT: Länge neuer Wörter im Buchstaben-Modell: Vorwärtsrechnung P_Modell(Länge) (LetterLengths) und Längen-Faktor (LetterModel.probability).
+// WHY: eigene Datei: die Vorwärtsrechnung ist ein eigenes Verfahren; nur ein Vergleich mit dem Aufzählen aller Folgen belegt sie.
 package io.github.martin27222.mboard.core
 
 import org.junit.Test

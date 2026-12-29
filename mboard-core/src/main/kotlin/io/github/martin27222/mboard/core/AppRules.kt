@@ -1,6 +1,5 @@
-// Ausnahmen je App: nicht lernen, nicht korrigieren oder beides.
-// Exports: AppMode, AppRuleSink, AppRules.  Dependencies: keine.
-// WHY Paketname als Schlüssel: die Tastatur kennt nur die App, nicht die Website darin.
+// WHAT: Ausnahmen je App: nicht lernen, nicht korrigieren oder beides.
+// WHY: Paketname als Schlüssel: die Tastatur kennt nur die App, nicht die Website darin.
 package io.github.martin27222.mboard.core
 
 import java.util.concurrent.ConcurrentHashMap

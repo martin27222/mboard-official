@@ -1,4 +1,4 @@
-// Groß/klein und "Leerzeichen fehlt" aus Korrekturen gelernt (Plan F7, P6; README_MBOARD_MODELL_VERTIPPEN.md).
+// WHAT: Groß/klein und "Leerzeichen fehlt" aus Korrekturen gelernt (Plan F7, P6; README_MBOARD_MODELL_VERTIPPEN.md).
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

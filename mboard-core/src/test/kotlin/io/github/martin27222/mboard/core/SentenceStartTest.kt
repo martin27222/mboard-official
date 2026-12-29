@@ -1,3 +1,4 @@
+// WHAT: Satzanfang erkennen: nach Satzzeichen, Feldanfang, neuer Zeile; zwei oder mehr Punkte sind kein Satzende.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.Test

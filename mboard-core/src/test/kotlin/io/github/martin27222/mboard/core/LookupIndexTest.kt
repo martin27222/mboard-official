@@ -1,4 +1,4 @@
-// Schnelles Nachschlagen (Paare nach Wort davor, Familie nach Wortanfang, Buchstaben-Zähler) muss dasselbe liefern wie das Durchsuchen von allem.
+// WHAT: Schnelles Nachschlagen (Paare nach Wort davor, Familie nach Wortanfang, Buchstaben-Zähler) muss dasselbe liefern wie das Durchsuchen von allem.
 package io.github.martin27222.mboard.core
 
 import kotlin.random.Random

@@ -1,10 +1,7 @@
-// SQLite-Ablage der Bewertungsschicht: Wörter, Wortpaare, Tippfehler, Finger-Versatz, bewusste Punkte, Zähler "gemeint", Korrektur-Paare,
+// WHAT: SQLite-Ablage der Bewertungsschicht: Wörter, Wortpaare, Tippfehler, Finger-Versatz, bewusste Punkte, Zähler "gemeint", Korrektur-Paare,
 //     Kürzel, App-Ausnahmen, Zähler, Lern-Tagebücher.
-// Exports: MBoardDatabase.  Dependencies: Persistence + Sinks (mboard-core), Android SQLite.
-// WHY ein eigener Schreib-Thread: kein Datenbankzugriff auf dem UI-Thread (Projektregel "Threads"); ein Thread hält die Reihenfolge.
-// WHY derselbe Thread für alle Instanzen: Sicherung und Wiederherstellung ([snapshot], [replace]) laufen so nie neben einem Lesen oder Schreiben.
-// WHY noBackupFilesDir: von Android-Cloud-Backups ausgeschlossen, ohne Änderung am Manifest.
-// WHY gleicher Speicherbereich wie das Original (gerätegeschützt): Tastatur funktioniert auch vor dem ersten Entsperren.
+// INVARIANT: kein Datenbankzugriff auf dem UI-Thread (README.md § Rules); ein eigener Schreib-Thread hält die Reihenfolge.
+// WHY: derselbe Thread für alle Instanzen: Sicherung und Wiederherstellung ([snapshot], [replace]) laufen so nie neben einem Lesen oder Schreiben.
 package io.github.martin27222.mboard
 
 import android.content.Context
@@ -331,6 +328,8 @@ class MBoardDatabase private constructor(context: Context, file: File) :
         private val live = ArrayList<MBoardDatabase>()
 
         /** WHY Anwendungs-Kontext: Sicherung (Einstellungen) und Tastatur müssen dieselbe Datei meinen. */
+        // WHY: noBackupFilesDir: von Android-Cloud-Backups ausgeschlossen, ohne Änderung am Manifest.
+        // WHY: gleicher Speicherbereich wie das Original (gerätegeschützt): Tastatur funktioniert auch vor dem ersten Entsperren.
         private fun file(context: Context): File = File(context.applicationContext.noBackupFilesDir, NAME)
 
         /** Tausch-Logik für die Datei; vorbereitete Datei für [replace] = [DatabaseSwap.staged]. */

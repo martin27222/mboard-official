@@ -1,3 +1,4 @@
+// WHAT: Sprache im Satz: kleine Form zählt für die Sprache, englisches Wort im deutschen Satz, keine Korrektur ins Englische.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.Test

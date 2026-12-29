@@ -1,5 +1,5 @@
-// Eigener Wortschatz in den Kompositum-Teilen: ein oft getipptes Wort ist auch als Teil wahrscheinlicher („Zieh|feature“), normiert je Stelle.
-// WHY eigene Datei: die Tabelle zählt Wörterbuch-Komposita ([CompoundTable]); Faktoren und ihr Merken je Wortschatz-Stand sind ein eigenes Thema.
+// WHAT: Eigener Wortschatz in den Kompositum-Teilen: ein oft getipptes Wort ist auch als Teil wahrscheinlicher („Zieh|feature“), normiert je Stelle.
+// WHY: eigene Datei: die Tabelle zählt Wörterbuch-Komposita ([CompoundTable]); Faktoren und ihr Merken je Wortschatz-Stand sind ein eigenes Thema.
 package io.github.martin27222.mboard.core
 
 import java.util.concurrent.Executor

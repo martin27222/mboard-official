@@ -1,4 +1,4 @@
-// Überspringt Vorschlags-Rechnungen beim Tippen, die vor ihrem Start schon von einer neueren überholt sind.
+// WHAT: Überspringt Vorschlags-Rechnungen beim Tippen, die vor ihrem Start schon von einer neueren überholt sind.
 // WHY: der Hintergrund-Thread rechnet jede Anfrage nacheinander; dauert eine länger als der Abstand zweier Tasten, stauen sich veraltete
 //     Wortanfänge, das Ergebnis fürs ganze Wort kam erst nach der Leertaste (Korrektur und Protokoll-Eintrag fehlten, Gerät 2026-12-24).
 package io.github.martin27222.mboard

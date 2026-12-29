@@ -1,6 +1,6 @@
-// Neue Beugungsform eines bekannten Worts ("Merinoschafs" neben "Merinoschafes"): Wahrscheinlichkeit aus Geschwister-Formen und Endungs-Tabelle.
-// WHY eigener Weg neben "neue Folge" ([LetterModel]): Buchstaben allein machen jedes lange unbekannte Wort winzig; seltene, aber regelmäßige
-//     Formen wurden zur Nachbarform "korrigiert" (Messung 2026-12-22: 156 von 205 falschen Änderungen).  Formel: README_MBOARD_MODELL_HAEUFIGKEIT.md "Neue Beugung".
+// WHAT: Neue Beugungsform eines bekannten Worts ("Merinoschafs" neben "Merinoschafes"): Wahrscheinlichkeit aus Geschwister-Formen und Endungs-Tabelle.
+// WHY: eigener Weg neben "neue Folge" ([LetterModel]): Buchstaben allein machen jedes lange unbekannte Wort winzig; seltene, aber regelmäßige
+//     Formen wurden zur Nachbarform "korrigiert" (Messung 2026-12-22: 156 von 205 falschen Änderungen).  Formel: README_MBOARD_MODELL_NEUE_WOERTER.md "Neue Beugung".
 package io.github.martin27222.mboard.core
 
 import java.util.Locale
@@ -159,7 +159,7 @@ class InflectionModel(
      * Faktor ≤ 1 auf [maxShare] für [word]: [estimateCap] des größten "gibt es" seiner Geschwister-Paare ([EndingTable.maxExists]); 0 = keine
      *     Schätzung möglich.  WHY gilt: das Mittel über die Geschwister liegt unter der größten, [estimateCap] steigt mit "gibt es".
      * Verworfen: u ≤ 1 ÷ (1 + Verhältnis) (enger), weil es voraussetzt, dass jede Geschwister-Form mindestens das kleinste f der Tabelle hat;
-     *     ein anderes Wörterbuch derselben Sprache (README.md § Fallen) hat kleinere.  Test: InflectionTest.everyEstimateStaysBelowMaxShare.
+     *     ein anderes Wörterbuch derselben Sprache (README.md § Pitfalls) hat kleinere.  Test: InflectionTest.everyEstimateStaysBelowMaxShare.
      */
     fun existsBound(word: String, language: String): Double = tables[language]?.maxExists(word)?.let { estimateCap(it) } ?: 0.0
 

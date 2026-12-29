@@ -1,7 +1,6 @@
-// Ähnlichkeit zweier Wörter als Anzahl Tippfehler-Schritte (ersetzen, einfügen, auslassen, Nachbarn vertauschen).
-// Exports: Similarity.  Dependencies: keine.
-// WHY ohne Groß-/Kleinschreibung: "kowalczyk" soll "Kowalczyk" mit Abstand 0 finden.
-// WHY Abbruch bei max: läuft je Tastendruck über viele Wörter; weit entfernte Wörter kosten so kaum Zeit.
+// WHAT: Ähnlichkeit zweier Wörter als Anzahl Tippfehler-Schritte (ersetzen, einfügen, auslassen, Nachbarn vertauschen).
+// WHY: ohne Groß-/Kleinschreibung: "kowalczyk" soll "Kowalczyk" mit Abstand 0 finden.
+// WHY: Abbruch bei max: läuft je Tastendruck über viele Wörter; weit entfernte Wörter kosten so kaum Zeit.
 package io.github.martin27222.mboard.core
 
 import java.util.Locale

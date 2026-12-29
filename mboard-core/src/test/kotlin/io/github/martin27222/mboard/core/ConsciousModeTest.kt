@@ -1,4 +1,4 @@
-// Bewusste Ereignisse: fester Faktor B oder Beobachtung nach Bayes (Plan F7, P3; README_MBOARD_MODELL_HAEUFIGKEIT.md).
+// WHAT: Bewusste Ereignisse: fester Faktor B oder Beobachtung nach Bayes (Plan F7, P3; README_MBOARD_MODELL_HAEUFIGKEIT.md).
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

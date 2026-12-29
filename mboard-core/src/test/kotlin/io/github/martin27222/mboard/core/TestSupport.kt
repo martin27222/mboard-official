@@ -1,4 +1,5 @@
-// Test-Hilfen: Persistenz im Speicher, feste Uhr.
+// WHAT: Test-Hilfen: Persistenz im Speicher, feste Uhr.
+// WHY: Kern-Tests laufen ohne Android und ohne Datei, die Uhr steuert der Test.
 package io.github.martin27222.mboard.core
 
 import java.io.File

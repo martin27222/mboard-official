@@ -1,7 +1,7 @@
-// Fehler-Modell des Wahrscheinlichkeitsmodells (Stufe 5 Schritt 2): Wahrscheinlichkeit, ein gemeintes Wort als das Getippte zu tippen.
-// WHY eigene Datei: Quoten aus eigenen Zählern (Fehler ÷ gemeint), Glockenkurve um die Tasten und Korrektur-Paare sind ein Thema;
+// WHAT: Fehler-Modell des Wahrscheinlichkeitsmodells (Stufe 5 Schritt 2): Wahrscheinlichkeit, ein gemeintes Wort als das Getippte zu tippen.
+// WHY: eigene Datei: Quoten aus eigenen Zählern (Fehler ÷ gemeint), Glockenkurve um die Tasten und Korrektur-Paare sind ein Thema;
 //     ProbabilityModel kombiniert nur noch Vertippen × Häufigkeit.  Formeln: README_MBOARD_MODELL_VERTIPPEN.md.
-// WHY Zähler "gemeint" und Korrektur-Paare auf WordStore (wie PairStore): Punkte, Verblassen, Lern-Tagebuch ohne zweite Implementierung.
+// WHY: Zähler "gemeint" und Korrektur-Paare auf WordStore (wie PairStore): Punkte, Verblassen, Lern-Tagebuch ohne zweite Implementierung.
 package io.github.martin27222.mboard.core
 
 import java.util.Locale

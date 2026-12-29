@@ -1,4 +1,4 @@
-// Einlesen der Sprachdateien `language_<sprache>.tsv` ([LanguageDefaults]): gültige Dateien, jede Fehlerart, mitgelieferte Dateien.
+// WHAT: Einlesen der Sprachdateien `language_<sprache>.tsv` ([LanguageDefaults]): gültige Dateien, jede Fehlerart, mitgelieferte Dateien.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

@@ -1,5 +1,5 @@
-// Fehlentscheidungen vom Gerät (Protokolle Nutzer 2026-12-04, Release ohne PR 39/40 und Release .109) als Regressionstests des Wahrscheinlichkeitsmodells.
-// WHY eigene Datei: Werte (N ≈ 6.600 eigene Punkte, Anteile im Wörterbuch) stammen aus den Protokollen, nicht aus dem Nachbau wie in ProbabilityTest.
+// WHAT: Fehlentscheidungen vom Gerät (Protokolle Nutzer 2026-12-04, Release ohne PR 39/40 und Release .109) als Regressionstests des Wahrscheinlichkeitsmodells.
+// WHY: eigene Datei: Werte (N ≈ 6.600 eigene Punkte, Anteile im Wörterbuch) stammen aus den Protokollen, nicht aus dem Nachbau wie in ProbabilityTest.
 // Häufigkeitswerte f so gewählt, dass Anteil = 3 % × 1,07^(f − 216) den Protokoll-Anteil trifft (Anker "der" f 216).
 package io.github.martin27222.mboard.core
 

@@ -1,4 +1,4 @@
-// Zwischenspeicher für Wörterbuch-Abfragen über mehrere Tastendrücke (zuletzt benutzte zuerst behalten).
+// WHAT: Zwischenspeicher für Wörterbuch-Abfragen über mehrere Tastendrücke (zuletzt benutzte zuerst behalten).
 // WHY: Komposita und Tasten-Varianten fragen je Tastendruck Hunderte Teile ab, meist dieselben wie beim Tastendruck davor (Rechenzeit).
 package io.github.martin27222.mboard.core
 

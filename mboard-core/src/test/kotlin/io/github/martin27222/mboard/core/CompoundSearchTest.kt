@@ -1,4 +1,4 @@
-// Suche nach neuen Zusammensetzungen mit einem Tippfehler und nach "Leertaste statt Buchstabe" (Protokolle Nutzer 2026-12-21).
+// WHAT: Suche nach neuen Zusammensetzungen mit einem Tippfehler und nach "Leertaste statt Buchstabe" (Protokolle Nutzer 2026-12-21).
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

@@ -1,4 +1,4 @@
-// Ansicht "nur vermutliche Tippfehler" der gelernten Wörter.
+// WHAT: Ansicht "nur vermutliche Tippfehler" der gelernten Wörter.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

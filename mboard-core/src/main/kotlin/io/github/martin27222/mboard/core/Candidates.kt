@@ -1,6 +1,7 @@
-// Kandidatensuche des Wahrscheinlichkeitsmodells: liefert nur Kandidaten, wiegt nichts (Wiegen: ProbabilityModel).
-// WHY eigenes Modul: die Suche begrenzt nur den Suchraum, sie darf nie entscheiden (README.md § Grundsatz Autokorrektur); getrennt bleibt
+// WHAT: Kandidatensuche des Wahrscheinlichkeitsmodells: liefert nur Kandidaten, wiegt nichts (Wiegen: ProbabilityModel).
+// WHY: eigenes Modul: die Suche begrenzt nur den Suchraum, sie darf nie entscheiden (README.md § Rules, Grundsatz Autokorrektur); getrennt bleibt
 //     sichtbar, welche Bedingungen nur suchen (Gegenprüfung PR 40, Befund 6).
+// INVARIANT: die Suche begrenzt nur den Suchraum, sie entscheidet nie (README.md § Rules).
 package io.github.martin27222.mboard.core
 
 object Candidates {

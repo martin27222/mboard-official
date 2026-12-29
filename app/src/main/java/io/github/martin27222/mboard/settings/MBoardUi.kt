@@ -1,6 +1,5 @@
-// Gemeinsame Bausteine der eigenen Einstellungs-Seiten: geladener Kern, Zahlenformat, Zahlen-Einstellung, Schalter mit Erklärung, aufklappbare Feinheiten.
-// Exports: rememberLoadedCore, formatNumber, NumberPreference, NumberSetting, InfoSwitchPreference, FineTuning.  Dependencies: MBoardBridge, MBoardPrefs, Dialoge des Originals.
-// WHY Zahl als Text-Eingabe statt Schieberegler: exakte Werte wie 1,5 (Regler liefert 1,4999 …).
+// WHAT: Gemeinsame Bausteine der eigenen Einstellungs-Seiten: geladener Kern, Zahlenformat, Zahlen-Einstellung, Schalter mit Erklärung, aufklappbare Feinheiten.
+// WHY: Zahl als Text-Eingabe statt Schieberegler: exakte Werte wie 1,5 (Regler liefert 1,4999 …).
 package io.github.martin27222.mboard.settings
 
 import androidx.compose.foundation.layout.Box

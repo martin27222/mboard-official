@@ -1,4 +1,4 @@
-// Befunde der Gegenprüfung F7 (P0, P2, P3, P4, P6) als Fälle; README_MBOARD_MODELL_VERTIPPEN.md, README_MBOARD_MODELL_HAEUFIGKEIT.md "Neue Folge".
+// WHAT: Befunde der Gegenprüfung F7 (P0, P2, P3, P4, P6) als Fälle; README_MBOARD_MODELL_VERTIPPEN.md, README_MBOARD_MODELL_NEUE_WOERTER.md "Neue Folge".
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

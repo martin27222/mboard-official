@@ -1,3 +1,4 @@
+// WHAT: Lernen über die Schnittstelle Learner: Punkte je Tippen, Verblassen dazwischen, Groß/klein im Satz.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.Test

@@ -1,4 +1,4 @@
-// Vergessenes Zusatzzeichen je Schreibweise (Vorgabe Nutzer 2026-12-23): klein, groß mit Umschalttaste, groß am Satzanfang lernen eigene Quoten.
+// WHAT: Vergessenes Zusatzzeichen je Schreibweise (Vorgabe Nutzer 2026-12-23): klein, groß mit Umschalttaste, groß am Satzanfang lernen eigene Quoten.
 package io.github.martin27222.mboard.core
 
 import java.util.Locale

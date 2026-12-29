@@ -1,5 +1,5 @@
-// Durchsicht gelernter Wörter: vermutliche Tippfehler, die vor dem Lernen nach Sicherheit (2026-12-21) volle Punkte bekamen.
-// WHY nur anzeigen, nie selbst löschen: Namen und eigene Begriffe stehen auch in keinem Wörterbuch; das entscheidet der Nutzer.
+// WHAT: Durchsicht gelernter Wörter: vermutliche Tippfehler, die vor dem Lernen nach Sicherheit (2026-12-21) volle Punkte bekamen.
+// WHY: nur anzeigen, nie selbst löschen: Namen und eigene Begriffe stehen auch in keinem Wörterbuch; das entscheidet der Nutzer.
 package io.github.martin27222.mboard.core
 
 object WordReview {

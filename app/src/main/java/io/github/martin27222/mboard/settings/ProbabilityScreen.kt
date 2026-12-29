@@ -1,6 +1,6 @@
-// Seite "Wahrscheinlichkeitsmodell": Startwerte (README_MBOARD_MODELL.md "Startwerte") und Umrechnung je Wörterbuch-Sprache.
-// WHY eigene Seite: viele Startwerte des Modells; die Hauptseite bleibt übersichtlich.
-// WHY Sprachen = aktive Tastatur-Sprachen + Sprachen mit Startwert: je genutztem Wörterbuch einstellbar (Vorgabe Nutzer), HU mit Rang-Skala vorbelegt.
+// WHAT: Seite "Wahrscheinlichkeitsmodell": Startwerte (README_MBOARD_MODELL_STARTWERTE.md) und Umrechnung je Wörterbuch-Sprache.
+// WHY: eigene Seite: viele Startwerte des Modells; die Hauptseite bleibt übersichtlich.
+// WHY: Sprachen = aktive Tastatur-Sprachen + Sprachen mit Startwert: je genutztem Wörterbuch einstellbar (Vorgabe Nutzer), HU mit Rang-Skala vorbelegt.
 package io.github.martin27222.mboard.settings
 
 import androidx.compose.foundation.layout.Column

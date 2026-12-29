@@ -1,5 +1,5 @@
-// Ungarische Fälle mit den ausgelieferten Tabellen (Komposita, Endungen, Buchstaben) als Regressionstests (Fallliste, README.md § Projektregeln).
-// WHY eigene Datei: Satzsprache Ungarisch und HU-Wörterbuch-Werte; DeviceCasesTest rechnet mit deutschem Gerät.
+// WHAT: Ungarische Fälle mit den ausgelieferten Tabellen (Komposita, Endungen, Buchstaben) als Regressionstests (Fallliste, README.md § Rules).
+// WHY: eigene Datei: Satzsprache Ungarisch und HU-Wörterbuch-Werte; DeviceCasesTest rechnet mit deutschem Gerät.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

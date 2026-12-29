@@ -1,5 +1,5 @@
-// Gelernte Quote aus Zählern mit der Startquote als Vorab-Wissen (README_MBOARD_MODELL_VERTIPPEN.md, README_MBOARD_MODELL_HAEUFIGKEIT.md "Neue Folge").
-// WHY eigene Stelle: dieselbe Formel gilt für jede gelernte Quote (Buchstaben-Fehler, Anteil neuer Wörter, ...); eine Rechnung statt Kopien.
+// WHAT: Gelernte Quote aus Zählern mit der Startquote als Vorab-Wissen (README_MBOARD_MODELL_VERTIPPEN.md, README_MBOARD_MODELL_NEUE_WOERTER.md "Neue Folge").
+// WHY: eigene Stelle: dieselbe Formel gilt für jede gelernte Quote (Buchstaben-Fehler, Anteil neuer Wörter, ...); eine Rechnung statt Kopien.
 package io.github.martin27222.mboard.core
 
 /** Fest = Startwert; gelernt = aus den eigenen Zählern ([LearnedRate.of]).  Gespeichert als Name (Einstellungen). */

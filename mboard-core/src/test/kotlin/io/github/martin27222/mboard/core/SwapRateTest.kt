@@ -1,4 +1,4 @@
-// Verdreher ("ne" gemeint, "en" getippt): Quote = Verdreher ÷ gemeinte Buchstabenpaare (Gerät 2026-12-21, "eien" für "eine").
+// WHAT: Verdreher ("ne" gemeint, "en" getippt): Quote = Verdreher ÷ gemeinte Buchstabenpaare (Gerät 2026-12-21, "eien" für "eine").
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

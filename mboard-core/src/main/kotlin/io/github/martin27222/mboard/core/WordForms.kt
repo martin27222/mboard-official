@@ -1,6 +1,5 @@
-// Schreibweisen-Helfer: Groß-/Kleinschreibung am Wortanfang, lernbare Wörter.
-// Exports: WordForms.  Dependencies: keine.
-// WHY Locale.ROOT: Ergebnis darf nicht von der Systemsprache abhängen (türkisches i).
+// WHAT: Schreibweisen-Helfer: Groß-/Kleinschreibung am Wortanfang, lernbare Wörter.
+// WHY: Locale.ROOT: Ergebnis darf nicht von der Systemsprache abhängen (türkisches i).
 package io.github.martin27222.mboard.core
 
 import java.util.Locale

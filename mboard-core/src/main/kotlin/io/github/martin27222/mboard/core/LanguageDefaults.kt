@@ -1,5 +1,5 @@
-// Startwerte einer Sprache aus der Datei `language_<sprache>.tsv` (Assets): Umrechnung f -> Anteil ([DictScale]) und Link zum MBoard-Wörterbuch.
-// WHY Datei statt Code: neue Sprache = neue Datei, ohne Programmänderung (README_MBOARD_CORE.md "Neue Sprache").
+// WHAT: Startwerte einer Sprache aus der Datei `language_<sprache>.tsv` (Assets): Umrechnung f -> Anteil ([DictScale]) und Link zum MBoard-Wörterbuch.
+// WHY: Datei statt Code: neue Sprache = neue Datei, ohne Programmänderung (README_MBOARD_CORE.md "Neue Sprache").
 package io.github.martin27222.mboard.core
 
 /**

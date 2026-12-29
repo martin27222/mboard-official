@@ -1,4 +1,4 @@
-// Wörterbuch-Abfragen mit allen Groß/klein-Regeln an einer Stelle; auf Wunsch je genaue Schreibweise gemerkt.
+// WHAT: Wörterbuch-Abfragen mit allen Groß/klein-Regeln an einer Stelle; auf Wunsch je genaue Schreibweise gemerkt.
 // WHY: vorher fragte das Modell dieselbe Form in 6 bis 8 Fassungen mit je eigener Regel ab (Prüfung 2026-12-24, F1/F2), teils doppelt.
 package io.github.martin27222.mboard.core
 

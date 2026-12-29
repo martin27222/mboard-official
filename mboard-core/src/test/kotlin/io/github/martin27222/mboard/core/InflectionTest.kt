@@ -1,4 +1,4 @@
-// Neue Beugungsformen: Wort fehlt im Wörterbuch, seine Geschwister-Formen stehen drin (Messung 2026-12-22: 205 von 1.000 richtig getippten
+// WHAT: Neue Beugungsformen: Wort fehlt im Wörterbuch, seine Geschwister-Formen stehen drin (Messung 2026-12-22: 205 von 1.000 richtig getippten
 // unbekannten Wörtern wurden geändert, 156 davon nur an der Endung).
 package io.github.martin27222.mboard.core
 

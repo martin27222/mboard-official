@@ -1,6 +1,6 @@
-// Entscheidungs-Protokoll: die letzten übernommenen Wörter mit Entscheidung, Grund, Gewichten und Werten des Originals.
+// WHAT: Entscheidungs-Protokoll: die letzten übernommenen Wörter mit Entscheidung, Grund, Gewichten und Werten des Originals.
 // WHY: Fehlentscheidungen ("peinzipiell" nicht korrigiert) am Gerät nachvollziehen, ohne Debug-Build.
-// WHY nur Arbeitsspeicher: enthält Getipptes -> nie auf Platte, weg beim Neustart der Tastatur oder beim Abschalten.
+// WHY: nur Arbeitsspeicher: enthält Getipptes -> nie auf Platte, weg beim Neustart der Tastatur oder beim Abschalten.
 package io.github.martin27222.mboard.core
 
 /** Ein Vorschlag des Originals, wie es ihn für seine Autokorrektur bewertet. */
@@ -205,7 +205,7 @@ class DecisionLog {
     companion object {
         const val SIMILAR_LIMIT: Int = 5
 
-        /** Nicht in Inkognito-/Passwort-Feldern und nicht in Apps mit Ausnahme "nicht lernen". */
+        /** INVARIANT: nicht in Inkognito-/Passwort-Feldern und nicht in Apps mit Ausnahme "nicht lernen". */
         fun mayRecord(context: LearnContext, config: CoreConfig): Boolean =
             config.decisionLogEnabled && !context.privateField && !context.appMode.blocksLearning
     }

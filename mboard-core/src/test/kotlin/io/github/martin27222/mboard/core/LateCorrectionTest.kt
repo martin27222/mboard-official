@@ -1,3 +1,4 @@
+// WHAT: Späte Korrektur: wann ein nach dem Trennzeichen fertiges Ergebnis noch auf das übernommene Wort passt.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.Test

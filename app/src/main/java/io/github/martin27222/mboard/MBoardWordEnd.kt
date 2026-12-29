@@ -1,5 +1,5 @@
-// Text am Wortende: Satzzeichen ans Wort rücken, Löschtaste nach einer Autokorrektur in zwei Schritten.
-// WHY eigene Datei: beides betrifft nur den Text zwischen Wort und Cursor, nicht die Entscheidung über das Wort (MBoardBridge).
+// WHAT: Text am Wortende: Satzzeichen ans Wort rücken, Löschtaste nach einer Autokorrektur in zwei Schritten.
+// WHY: eigene Datei: beides betrifft nur den Text zwischen Wort und Cursor, nicht die Entscheidung über das Wort (MBoardBridge).
 package io.github.martin27222.mboard
 
 import helium314.keyboard.latin.LastComposedWord

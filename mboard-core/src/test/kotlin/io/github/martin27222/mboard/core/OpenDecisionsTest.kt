@@ -1,3 +1,4 @@
+// WHAT: Offene Entscheidungen: Zuordnung zum übernommenen Wort nach Startzeit, Grenze für die Zahl.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.Test

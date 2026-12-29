@@ -1,5 +1,5 @@
-// Führt "Leertaste statt Buchstabe" aus: die letzten zwei Wörter im Text werden durch eines ersetzt ("irge dwie" -> "irgendwie").
-// WHY eigene Datei: das Original kennt als Korrektur nur das Wort im Aufbau; hier wird es vor dem Übernehmen um das Wort davor erweitert.
+// WHAT: Führt "Leertaste statt Buchstabe" aus: die letzten zwei Wörter im Text werden durch eines ersetzt ("irge dwie" -> "irgendwie").
+// WHY: eigene Datei: das Original kennt als Korrektur nur das Wort im Aufbau; hier wird es vor dem Übernehmen um das Wort davor erweitert.
 //     Entschieden hat das schon der Kern (Decision.Joined).
 package io.github.martin27222.mboard
 

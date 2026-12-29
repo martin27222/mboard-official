@@ -1,7 +1,7 @@
-// Fehler-Tabelle: welche Tippfehler-Schritte (Buchstabe statt Buchstabe, fehlt, zu viel, vertauscht) wie oft bestätigt wurden.
+// WHAT: Fehler-Tabelle: welche Tippfehler-Schritte (Buchstabe statt Buchstabe, fehlt, zu viel, vertauscht) wie oft bestätigt wurden.
 // WHY: häufige eigene Vertipper ("m statt n") sollen weniger kosten als seltene; das Modell liest daraus die Fehlerquoten ([ErrorModel]).
-// WHY auf WordStore aufgesetzt (wie PairStore): Punkte, Verblassen und Lern-Tagebuch gelten ohne zweite Implementierung.
-// WHY nur Buchstaben, keine Wörter: aus der Tabelle ist kein getippter Text ablesbar (README_MBOARD_CORE.md "Datenschutz").
+// WHY: auf WordStore aufgesetzt (wie PairStore): Punkte, Verblassen und Lern-Tagebuch gelten ohne zweite Implementierung.
+// WHY: nur Buchstaben, keine Wörter: aus der Tabelle ist kein getippter Text ablesbar (README_MBOARD_CORE.md "Datenschutz").
 package io.github.martin27222.mboard.core
 
 import java.util.Locale

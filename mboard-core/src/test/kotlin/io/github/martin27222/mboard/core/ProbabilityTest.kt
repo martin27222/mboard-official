@@ -1,4 +1,4 @@
-// Wahrscheinlichkeitsmodell (Stufe 5, Schritte 1 bis 4): Fertig-Fälle aus plans/F5_wahrscheinlichkeitsmodell.md mit Startwerten.
+// WHAT: Wahrscheinlichkeitsmodell (Stufe 5, Schritte 1 bis 4): Fertig-Fälle aus plans/F5_wahrscheinlichkeitsmodell.md mit Startwerten.
 // Häufigkeitswerte f = echte Werte der eingebauten Wörterbücher main_de, main_en-US, main_hu (ausgelesen 2026-12-04).
 // Eigene Punkte: N = 20.000 wie im Nachbau (README_MBOARD_MODELL_PRUEFUNG.md), ohne Sprachprofil.
 package io.github.martin27222.mboard.core
@@ -125,6 +125,21 @@ class ProbabilityTest {
         core.onUnlearned("die", 0L)
         // noch nicht übernommen, bewusster Punkt wirkt schon bei der Entscheidung
         assertEquals(Decision.KeepTyped, core.decide("dei", "die"))
+    }
+
+    @Test fun correctionContinuedBackToTypedCountsAsConsciousAtOnce() {
+        // Gerät 2026-12-29: "dicts" -> "dict", Leerzeichen gelöscht, "s" von Hand angehängt -> wieder aufgenommen und wieder korrigiert (Schleife)
+        val core: MBoardCore = core(*german, own = mapOf("dict" to 11.0))
+        assertEquals(Decision.Correct("dict"), core.decide("dicts", "dict"))
+        core.commit("dicts", "dict")
+        core.onUnlearned("dict", 0L)
+        core.onContinued("dict")
+        val resumed: DecisionInput = input("dicts", suggestions = listOf("dict"), touch = touch("dicts")).copy(resumed = true)
+        assertEquals(Decision.KeepTyped, core.decide(resumed, dicts))
+        core.onCommitted("dicts", "dicts", CommitKind.DECIDED, false, null, { false }, dicts, context())
+        assertEquals(1L, core.stats.get(Stats.REVERTED))
+        // beim nächsten Mal bleibt es gleich stehen
+        assertEquals(Decision.KeepTyped, core.decide("dicts", "dict"))
     }
 
     @Test fun ownWordKeepsItsPointsWhenTypedCapitalizedMidSentence() {

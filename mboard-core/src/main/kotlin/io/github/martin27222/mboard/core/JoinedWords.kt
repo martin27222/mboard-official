@@ -1,5 +1,5 @@
-// Leertaste statt eines Buchstabens getroffen: "irge dwie" -> "irgendwie".  Rechnet, ob die letzten zwei Wörter eines sein sollten.
-// WHY eigene Datei: die übrige Entscheidung betrachtet nur das Wort im Aufbau; hier gehört das schon übernommene Wort davor dazu.
+// WHAT: Leertaste statt eines Buchstabens getroffen: "irge dwie" -> "irgendwie".  Rechnet, ob die letzten zwei Wörter eines sein sollten.
+// WHY: eigene Datei: die übrige Entscheidung betrachtet nur das Wort im Aufbau; hier gehört das schon übernommene Wort davor dazu.
 package io.github.martin27222.mboard.core
 
 /** Wahrscheinlichste Lesart eines getippten Worts: was es heißt und wie viel es wiegt (Vertippen × H). */
@@ -21,7 +21,7 @@ class PreviousWord(val input: DecisionInput, val reading: Reading, val committed
 object JoinedWords {
     /**
      * Bericht mit [Decision.Joined], wenn ein Wort "[previous] + Buchstabe + Getipptes" mindestens X-mal so viel wiegt wie die zwei Wörter
-     * getrennt; sonst null.  Dieselbe Rechnung wie für jede andere Taste (README_MBOARD_MODELL_WORT_DAVOR.md "Leertaste statt Buchstabe"):
+     * getrennt; sonst null.  Dieselbe Rechnung wie für jede andere Taste (README_MBOARD_MODELL_KANDIDATEN.md "Leertaste statt Buchstabe"):
      *     zwei Wörter: Gewicht(Wort 1) × Gewicht(Wort 2 | Wort 1);  ein Wort: P(alle Tipps | Wort) × H(Wort | Wort vor Wort 1).
      * [report]: Entscheidung über das Wort im Aufbau allein.
      */

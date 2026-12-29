@@ -1,5 +1,5 @@
-// Prüft, ob eine erst nach dem Übernehmen fertige Korrektur das Wort im Text noch ersetzen darf (nachträgliche Korrektur).
-// WHY eigene reine Funktion: die App ändert dabei Text hinter dem Cursor; ob das sicher ist, entscheidet nur der Text, nicht der Zeitpunkt.
+// WHAT: Prüft, ob eine erst nach dem Übernehmen fertige Korrektur das Wort im Text noch ersetzen darf (nachträgliche Korrektur).
+// WHY: eigene reine Funktion: die App ändert dabei Text hinter dem Cursor; ob das sicher ist, entscheidet nur der Text, nicht der Zeitpunkt.
 package io.github.martin27222.mboard.core
 
 object LateCorrection {

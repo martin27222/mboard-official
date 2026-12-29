@@ -1,3 +1,4 @@
+// WHAT: Kürzel-Tabelle: genauer Treffer wird ersetzt, Kürzel mit Ziffern, mehrzeiliges Ziel.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.Test

@@ -1,7 +1,6 @@
-// Persönliche Wort-Datenbank im Speicher: Wort (exakte Schreibweise) -> Score, Zeitpunkt, Sprachprofil.
-// Exports: WordEntry, WordSink, WordStore.  Dependencies: Decay, Journal.
-// WHY im Speicher + Sink: Bewertung läuft bei jedem Tastendruck; die Datenbank wird nur asynchron nachgeführt.
-// WHY ConcurrentHashMap: Lernen (UI-Thread) und Bewerten (Vorschlags-Thread) greifen gleichzeitig zu.
+// WHAT: Persönliche Wort-Datenbank im Speicher: Wort (exakte Schreibweise) -> Score, Zeitpunkt, Sprachprofil.
+// WHY: im Speicher + Sink: Bewertung läuft bei jedem Tastendruck; die Datenbank wird nur asynchron nachgeführt.
+// WHY: ConcurrentHashMap: Lernen (UI-Thread) und Bewerten (Vorschlags-Thread) greifen gleichzeitig zu.
 package io.github.martin27222.mboard.core
 
 import java.util.concurrent.ConcurrentHashMap

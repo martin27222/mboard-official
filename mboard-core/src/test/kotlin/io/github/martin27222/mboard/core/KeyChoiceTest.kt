@@ -1,3 +1,4 @@
+// WHAT: Tastenwahl nach Wahrscheinlichkeit: getroffene Taste ohne Daten, gelernter Versatz verschiebt die Grenze, breite Tasten ohne Vorteil.
 package io.github.martin27222.mboard.core
 
 import kotlin.math.exp

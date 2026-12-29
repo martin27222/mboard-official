@@ -1,8 +1,7 @@
-// Lernen: übersetzt Ereignisse der Tastatur in Punkte für die Wort-Datenbank.
-// Exports: CommitKind, LearnContext, Learner, StatSink, Stats.  Dependencies: WordStore, PairStore, ShortcutTable, WordForms, CoreConfig, AppMode.
-// WHY Wortpaare hier mitgeführt: ein Paar bekommt und verliert seine Punkte immer zusammen mit dem Wort (eine Stelle, gleiche Regeln).
-// WHY Tippfehler-Schritte, Zähler "gemeint" und Korrektur-Paare hier mitgeführt: sie gehören zum Wort und werden mit ihm zurückgenommen.
-// WHY Merkliste der letzten Lernschritte: "Wort getippt, danach selbst geändert" zählt 0 -> der Punkt wird zurückgenommen,
+// WHAT: Lernen: übersetzt Ereignisse der Tastatur in Punkte für die Wort-Datenbank.
+// WHY: Wortpaare hier mitgeführt: ein Paar bekommt und verliert seine Punkte immer zusammen mit dem Wort (eine Stelle, gleiche Regeln).
+// WHY: Tippfehler-Schritte, Zähler "gemeint" und Korrektur-Paare hier mitgeführt: sie gehören zum Wort und werden mit ihm zurückgenommen.
+// WHY: Merkliste der letzten Lernschritte: "Wort getippt, danach selbst geändert" zählt 0 -> der Punkt wird zurückgenommen,
 //     sobald das Original meldet, dass das Wort gelöscht oder zurückgenommen wurde.
 package io.github.martin27222.mboard.core
 
@@ -22,10 +21,10 @@ enum class CommitKind {
 /** Zustand des Felds beim Ereignis, einmal erhoben. */
 data class LearnContext(
     val appMode: AppMode,
-    /** Feld verbietet Lernen: Inkognito, Passwort, Feld ohne Vorschläge, träge Verbindung zur App. */
+    /** INVARIANT: Feld verbietet Lernen: Inkognito, Passwort, Feld ohne Vorschläge, träge Verbindung zur App. */
     val fieldBlocksLearning: Boolean,
     val nowMs: Long,
-    /** Inkognito, Passwort oder App verbietet Lernen: nichts protokollieren ([DecisionLog]). */
+    /** INVARIANT: Inkognito, Passwort oder App verbietet Lernen: nichts protokollieren ([DecisionLog]). */
     val privateField: Boolean,
 )
 
@@ -130,6 +129,7 @@ class Learner(
      * Übernommenes Wort [typed] -> [committed] als [seq]-tes Wort; [deleted], sobald [committed] wieder aus dem Text entfernt wurde.
      * [autocorrected]: Autokorrektur; false = Getipptes übernommen (Korrektur von Hand möglich, E11).
      * [prev], [parts]: Wort davor fürs Paar und Sprach-Aufteilung, falls [typed] zurückgeholt wird (dann nicht mehr bekannt).
+     * [continued]: gelöscht, aber im nächsten Wort weitergetippt ([onContinued]); kein "drittes Wort", wohl aber Neu-Tippen des Getippten.
      */
     private data class Correction(
         val typed: String,
@@ -139,6 +139,7 @@ class Learner(
         val parts: Map<String, Double>,
         val autocorrected: Boolean,
         val deleted: Boolean = false,
+        val continued: Boolean = false,
     )
 
     private val recent: ArrayDeque<Recent> = ArrayDeque()
@@ -186,7 +187,7 @@ class Learner(
         val intendedRetype: Boolean = committed == typed && isIntendedRetype(typed)
         commitCount++
         // "Drittes Wort": Wort gelöscht, jetzt folgt weder das Getippte noch das Übernommene.  WHY vor dem Verfall lesen: gilt nur für dieses Wort
-        val replacedCorrection: Correction? = corrections.lastOrNull { it.deleted && it.typed != committed && it.committed != committed }
+        val replacedCorrection: Correction? = corrections.lastOrNull { it.deleted && !it.continued && it.typed != committed && it.committed != committed }
         // WHY gelöschte Korrekturen verfallen: die Absicht gilt nur für das erste Wort nach dem Löschen
         corrections.removeAll { it.deleted || commitCount - it.seq > CORRECTION_WINDOW }
         val prev: String? = PairStore.usablePrev(prevWord, atSentenceStart, config)
@@ -236,7 +237,7 @@ class Learner(
         // WHY vor dem Lernen geprüft: ein Wort gilt erst als bestätigt, wenn es schon vorher bekannt war
         val verified: Boolean = kind != CommitKind.PICKED && !intendedRetype && !thirdWord &&
             (wasCorrected || isInDictionary(committed) || isInDictionary(stored) || nowScore >= config.candidateMinScore)
-        // WHY "neu" = weder im Wörterbuch noch mit eigenen Punkten, nicht korrigiert: Beobachtung für ν (README_MBOARD_MODELL_HAEUFIGKEIT.md "Neue Folge").
+        // WHY "neu" = weder im Wörterbuch noch mit eigenen Punkten, nicht korrigiert: Beobachtung für ν (README_MBOARD_MODELL_NEUE_WOERTER.md "Neue Folge").
         //     Später ersetzt oder gelöscht -> mit dem Wort zurückgenommen (unlearn).
         val isNew: Boolean = !wasCorrected && !isInDictionary(committed) && !isInDictionary(stored) && nowScore <= 0.0
         // WHY Quelle = das Berichtigte (Getipptes bzw. von Hand ersetztes Wort); erster Buchstabe nicht am Satzanfang (dort bestimmt die Satzanfang-Regel)
@@ -396,10 +397,12 @@ class Learner(
     /**
      * Nach [onUnlearned]: [committed] wurde nicht verworfen, sondern geht im nächsten Wort weiter ("Schule" -> "Schulen", "irge" + "dwie").
      * WHY: sonst gälte das nächste Wort als "drittes Wort" nach einer falschen Korrektur und lernte Tippfehler, die keine waren.
+     * WHY markiert statt entfernt: führt das Weitertippen genau zum Getippten zurück ("dicts" -> "dict", "s" angehängt), ist das Neu-Tippen
+     *     ([isIntendedRetype]); sonst korrigierte das wieder aufgenommene Wort jedes Mal neu (Gerät 2026-12-29).
      */
     @Synchronized
     fun onContinued(committed: String) {
-        corrections.removeAll { it.deleted && it.committed == committed }
+        corrections.replaceAll { if (it.deleted && it.committed == committed) it.copy(continued = true) else it }
     }
 
     /** Liefert true, wenn [word] ein kürzlich übernommenes Wort oder eine kürzliche Korrektur war. */

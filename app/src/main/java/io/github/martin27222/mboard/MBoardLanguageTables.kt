@@ -1,8 +1,8 @@
-// Lädt die Tabellen je Sprache aus den Assets: `assets/mboard/compounds_<sprache>.tsv` (Komposita), `common_words_<sprache>.tsv` (häufige
+// WHAT: Lädt die Tabellen je Sprache aus den Assets: `assets/mboard/compounds_<sprache>.tsv` (Komposita), `common_words_<sprache>.tsv` (häufige
 // Wörter) und `endings_<sprache>.tsv` (Beugungs-Endungen), aus den Wörterbüchern des Branches dict-de gebaut; `word_pairs_<sprache>.tsv`
 // (Wortpaare, README_WORTPAARE.md); `letters_<sprache>.tsv` (Buchstaben-Dreiergruppen des Wörterbuchs, tools/nachbau/letters_table.py);
 // `language_<sprache>.tsv` (Startwerte der Sprache, README_MBOARD_CORE.md "Neue Sprache").
-// WHY Asset statt Datei neben dem Wörterbuch: DE 2,7 MB (im APK gepackt ≈ 0,6 MB); die Tabelle beschreibt die Sprache, nicht ein Wörterbuch.
+// WHY: Asset statt Datei neben dem Wörterbuch: DE 2,7 MB (im APK gepackt ≈ 0,6 MB); die Tabelle beschreibt die Sprache, nicht ein Wörterbuch.
 package io.github.martin27222.mboard
 
 import android.content.Context

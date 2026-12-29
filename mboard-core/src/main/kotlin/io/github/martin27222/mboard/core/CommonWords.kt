@@ -1,5 +1,5 @@
-// Häufige Wörter einer Sprache: Suchraum für "Leerzeichen fehlt und dazu ein Tippfehler" ([SplitSearch]); wiegt nichts.
-// WHY eigene Liste neben dem Wörterbuch: das Wörterbuch des Originals beantwortet nur "wie häufig ist genau dieses Wort?".  Jede Schreibweise mit
+// WHAT: Häufige Wörter einer Sprache: Suchraum für "Leerzeichen fehlt und dazu ein Tippfehler" ([SplitSearch]); wiegt nichts.
+// WHY: eigene Liste neben dem Wörterbuch: das Wörterbuch des Originals beantwortet nur "wie häufig ist genau dieses Wort?".  Jede Schreibweise mit
 //     einem Fehler einzeln zu fragen wären je Tastendruck Tausende Abfragen; diese Liste liegt im Speicher und bricht nach dem Wortanfang ab.
 package io.github.martin27222.mboard.core
 

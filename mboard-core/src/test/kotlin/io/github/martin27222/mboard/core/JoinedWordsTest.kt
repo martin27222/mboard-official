@@ -1,4 +1,4 @@
-// Leertaste statt Buchstabe getroffen ([JoinedWords]): wann zwei Wörter eines werden und wann nicht.
+// WHAT: Leertaste statt Buchstabe getroffen ([JoinedWords]): wann zwei Wörter eines werden und wann nicht.
 // Häufigkeitswerte: "ich", "in", "so" u.ä. ≈ 1 %, übrige grob nach dem deutschen Wörterbuch (dict-de, Lauf 2026-12-22).
 package io.github.martin27222.mboard.core
 

@@ -1,5 +1,5 @@
-// Tests der Groß/klein-Regeln und des Merkens von [DictionaryLookup] sowie der abgeleiteten Anteile [CaseShares].
-// WHY eigene Datei: die Regeln stehen nur dort; die Modell-Tests prüfen sie nur mittelbar.
+// WHAT: Tests der Groß/klein-Regeln und des Merkens von [DictionaryLookup] sowie der abgeleiteten Anteile [CaseShares].
+// WHY: eigene Datei: die Regeln stehen nur dort; die Modell-Tests prüfen sie nur mittelbar.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.Test

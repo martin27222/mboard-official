@@ -1,4 +1,4 @@
-// Sprach-HMM (README_MBOARD_MODELL_HAEUFIGKEIT.md "Sprache"): Vorhersage, Bayes je Wort, Zähler und gelernte Werte; Beispiele aus der Erklärung an den Nutzer 2026-12-15.
+// WHAT: Sprach-HMM (README_MBOARD_MODELL_HAEUFIGKEIT.md "Sprache"): Vorhersage, Bayes je Wort, Zähler und gelernte Werte; Beispiele aus der Erklärung an den Nutzer 2026-12-15.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

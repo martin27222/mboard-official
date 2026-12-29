@@ -1,5 +1,5 @@
-// Kandidatensuche "Leerzeichen fehlt": zerlegt das Getippte in zwei Wörter, jedes mit höchstens einem Tippfehler; wiegt nichts.
-// WHY eigene Datei: linker und rechter Teil werden gleich gesucht (bekannt, eigenes Wort, häufiges Wort); [Candidates] sammelt nur ein.
+// WHAT: Kandidatensuche "Leerzeichen fehlt": zerlegt das Getippte in zwei Wörter, jedes mit höchstens einem Tippfehler; wiegt nichts.
+// WHY: eigene Datei: linker und rechter Teil werden gleich gesucht (bekannt, eigenes Wort, häufiges Wort); [Candidates] sammelt nur ein.
 package io.github.martin27222.mboard.core
 
 /** Berichtigter linker Teil [word] und die Wörter [rights], die rechts davon gemeint sein können. */

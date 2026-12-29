@@ -1,6 +1,5 @@
-// Seite "Ausnahmen je App": je App nicht lernen, nicht korrigieren oder beides.
-// Exports: AppRulesScreen.  Dependencies: AppRules/AppMode (mboard-core), PackageManager, SearchScreen/Dialoge des Originals.
-// WHY nur Apps mit Startsymbol: genau diese darf die App laut Manifest (<queries>) sehen; kein Zusatzrecht nötig.
+// WHAT: Seite "Ausnahmen je App": je App nicht lernen, nicht korrigieren oder beides.
+// WHY: nur Apps mit Startsymbol: genau diese darf die App laut Manifest (<queries>) sehen; kein Zusatzrecht nötig.
 package io.github.martin27222.mboard.settings
 
 import android.content.Context

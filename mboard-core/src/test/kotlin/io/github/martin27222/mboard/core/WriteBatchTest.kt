@@ -1,3 +1,4 @@
+// WHAT: Schreib-Stapel: einzeln außerhalb eines Blocks, ein Stapel je äußerstem Block in Reihenfolge, leerer Block schreibt nichts.
 package io.github.martin27222.mboard.core
 
 import org.junit.Assert.assertEquals

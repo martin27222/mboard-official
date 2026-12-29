@@ -1,5 +1,5 @@
-// Kompositum: Zerlegung eines Worts in Teile und Gewicht der besten Zerlegung nach der Kompositum-Tabelle (README_MBOARD_MODELL_KOMPOSITUM.md).
-// WHY ein Modul: Zerlegen und Wiegen gehören zusammen; FrequencyModel fragt nur "Gewicht als Kompositum?" (Gegenprüfung PR 40, Befund 6).
+// WHAT: Kompositum: Zerlegung eines Worts in Teile und Gewicht der besten Zerlegung nach der Kompositum-Tabelle (README_MBOARD_MODELL_KOMPOSITUM.md).
+// WHY: ein Modul: Zerlegen und Wiegen gehören zusammen; FrequencyModel fragt nur "Gewicht als Kompositum?" (Gegenprüfung PR 40, Befund 6).
 package io.github.martin27222.mboard.core
 
 import java.util.Locale

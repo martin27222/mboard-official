@@ -1,7 +1,7 @@
-// Tipp-Ort: wo der Finger je Buchstabe aufkam und wo die Tasten liegen.
+// WHAT: Tipp-Ort: wo der Finger je Buchstabe aufkam und wo die Tasten liegen.
 // WHY: "m statt n" (Nachbartaste, Finger nah an der Grenze) ist ein wahrscheinlicherer Tippfehler als "m statt q";
 //     die reine Anzahl Tippfehler unterscheidet das nicht.
-// WHY Tasten-Einheiten statt Pixel: unabhängig von Bildschirm und Tastaturgröße; 1 = Mitte der Nachbartaste.
+// WHY: Tasten-Einheiten statt Pixel: unabhängig von Bildschirm und Tastaturgröße; 1 = Mitte der Nachbartaste.
 package io.github.martin27222.mboard.core
 
 import kotlin.math.abs

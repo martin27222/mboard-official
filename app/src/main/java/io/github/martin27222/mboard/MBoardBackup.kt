@@ -1,5 +1,5 @@
-// Sicherung: eigene Datenbank in Export und Import, Umfang „nur Einstellungen“ (Anschlussstelle 20 in BackupRestorePreference).
-// WHY eigene Datei: das Original ruft nur diese Funktionen; entschieden wird in mboard-core (Backup.kt), hier nur ausgeführt.
+// WHAT: Sicherung: eigene Datenbank in Export und Import, Umfang „nur Einstellungen“ (Anschlussstelle 20 in BackupRestorePreference).
+// WHY: eigene Datei: das Original ruft nur diese Funktionen; entschieden wird in mboard-core (Backup.kt), hier nur ausgeführt.
 package io.github.martin27222.mboard
 
 import android.content.Context

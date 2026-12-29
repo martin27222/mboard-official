@@ -1,5 +1,5 @@
-// Bewusst hingenommene Fehlentscheidungen (Protokolle und Vorgabe Nutzer 2026-12-22): das Modell rechnet richtig, die Absicht war die seltenere.
-// WHY als Test: zeigt, wenn eine Änderung am Modell diese Fälle kippt.  Kippt einer zur gewollten Seite: Erwartung anpassen (mit WHY).
+// WHAT: Bewusst hingenommene Fehlentscheidungen (Protokolle und Vorgabe Nutzer 2026-12-22): das Modell rechnet richtig, die Absicht war die seltenere.
+// WHY: als Test: zeigt, wenn eine Änderung am Modell diese Fälle kippt.  Kippt einer zur gewollten Seite: Erwartung anpassen (mit WHY).
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

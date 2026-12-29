@@ -1,6 +1,5 @@
-// Hauptseite der eigenen Einstellungen in Blöcken: Allgemein, beim Tippen (Tastenwahl, Finger-Versatz), Autokorrektur, Diagnose; Zahlen je Block zugeklappt.
-// Exports: MBoardScreen.  Dependencies: MBoardPrefs, MBoardBridge, Einstellungs-Bausteine des Originals.
-// WHY jede Änderung ruft refreshConfig: der Kern liest Einstellungen nur dort (eine Quelle), Wirkung sofort.
+// WHAT: Hauptseite der eigenen Einstellungen in Blöcken: Allgemein, beim Tippen (Tastenwahl, Finger-Versatz), Autokorrektur, Diagnose; Zahlen je Block zugeklappt.
+// WHY: jede Änderung ruft refreshConfig: der Kern liest Einstellungen nur dort (eine Quelle), Wirkung sofort.
 package io.github.martin27222.mboard.settings
 
 import androidx.compose.foundation.layout.Column

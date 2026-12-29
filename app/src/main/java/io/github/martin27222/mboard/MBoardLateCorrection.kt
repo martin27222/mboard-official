@@ -1,4 +1,4 @@
-// Nachträgliche Korrektur: ein Wort, dessen Rechnung beim Übernehmen nicht fertig war, steht erst wie getippt im Text und wird ersetzt,
+// WHAT: Nachträgliche Korrektur: ein Wort, dessen Rechnung beim Übernehmen nicht fertig war, steht erst wie getippt im Text und wird ersetzt,
 //     sobald die Rechnung fertig ist, solange seitdem nur weitergetippt wurde.  Gelernt wird das Wort erst dann, mit dem endgültigen Text.
 // WHY: die Tastatur soll nie auf die Rechnung warten (Vorgabe Nutzer 2026-12-25);
 //     vorher blieb das Getippte nach 200 ms Warten unkorrigiert stehen (Gerät: 549 ms für eine Taste in „fernsehenefenrbedienung“).

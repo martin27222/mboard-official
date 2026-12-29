@@ -1,3 +1,4 @@
+// WHAT: Verblassen der Punkte: halber Wert nach einer Halbwertszeit, kein Verblassen bei Alter null oder negativ.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.Test

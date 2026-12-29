@@ -1,10 +1,7 @@
-// Lern-Tagebuch: je Wort und Zeitfenster die Summe der Score-Änderungen.  Grundlage für
+// WHAT: Lern-Tagebuch: je Wort und Zeitfenster die Summe der Score-Änderungen.  Grundlage für
 // "Gelerntes der letzten Stunde / von heute zurücknehmen" (Testen, Fehlbedienung).
-// Exports: JournalEntry, JournalSink, Journal.  Dependencies: Decay.
-// WHY Zeitfenster statt einzelner Ereignisse: die Reihenfolge der Wörter innerhalb eines Fensters wird nicht
+// WHY: Zeitfenster statt einzelner Ereignisse: die Reihenfolge der Wörter innerhalb eines Fensters wird nicht
 //     gespeichert (README_MBOARD_CORE.md "Datenschutz"), und häufige Wörter belegen nur eine Zeile je Fenster.
-// WHY Änderung auf den Fensteranfang zurückgerechnet: beim Zurücknehmen ergibt Abwerten ab Fensteranfang
-//     wieder genau den Wert zum Zeitpunkt des Lernens -> kein Rest durch die Fensterbreite.
 package io.github.martin27222.mboard.core
 
 /** [delta]: Summe der Änderungen von [word] im Fenster, umgerechnet auf den Fensteranfang [bucketMs]. */
@@ -29,6 +26,8 @@ class Journal(initial: Collection<JournalEntry>, private val sink: JournalSink) 
 
     /** Merkt eine Score-Änderung [delta] von [word] zum Zeitpunkt [timeMs]. */
     @Synchronized
+    // WHY: Änderung auf den Fensteranfang zurückgerechnet: beim Zurücknehmen ergibt Abwerten ab Fensteranfang
+    //     wieder genau den Wert zum Zeitpunkt des Lernens -> kein Rest durch die Fensterbreite.
     fun record(word: String, delta: Double, timeMs: Long, halfLifeDays: Double) {
         val bucketMs: Long = bucketOf(timeMs)
         val key = Key(word, bucketMs)

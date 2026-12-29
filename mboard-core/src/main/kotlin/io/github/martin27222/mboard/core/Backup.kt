@@ -1,5 +1,5 @@
-// Sicherung und Wiederherstellung: Umfang einer Sicherungsdatei, private Einstellungen, Tausch von Datei und Ordnern mit Rückweg.
-// WHY im Kern: reine Entscheidungs- und Dateilogik ohne Android; Tests brechen nach jedem Dateischritt ab (Projektregel Störfälle).
+// WHAT: Sicherung und Wiederherstellung: Umfang einer Sicherungsdatei, private Einstellungen, Tausch von Datei und Ordnern mit Rückweg.
+// WHY: im Kern: reine Entscheidungs- und Dateilogik ohne Android; Tests brechen nach jedem Dateischritt ab (Projektregel Störfälle).
 package io.github.martin27222.mboard.core
 
 import java.io.File

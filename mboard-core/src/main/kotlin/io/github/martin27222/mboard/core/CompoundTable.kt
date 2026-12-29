@@ -1,5 +1,5 @@
-// Kompositum-Tabelle einer Sprache: wie oft eine Form vorn bzw. hinten in zusammengesetzten Wörterbuch-Einträgen steht.
-// WHY eigene Datei: Format und Glättung gehören zum Bau-Werkzeug (tools/dict/compound_table.py, Branch dict-de), nicht zum Wiegen.
+// WHAT: Kompositum-Tabelle einer Sprache: wie oft eine Form vorn bzw. hinten in zusammengesetzten Wörterbuch-Einträgen steht.
+// WHY: eigene Datei: Format und Glättung gehören zum Bau-Werkzeug (tools/dict/compound_table.py, Branch dict-de), nicht zum Wiegen.
 package io.github.martin27222.mboard.core
 
 /**
@@ -71,7 +71,7 @@ class CompoundTable private constructor(
      * Bei [inflected] bedingt auf die Schlüssel des vorderen Teils ([keys], gröbster zuerst, [EndingTable.stemKeys]):
      *     P(hinten | Schlüssel) = (n(Schlüssel, Form) + K × P(hinten | gröber)) ÷ (N(Schlüssel) + K), unterste Stufe [back] ohne Schlüssel.
      * WHY: Endungen folgen der Vokalharmonie; ohne Schlüssel zählte „ről“ nach „otthon“ wie nach „kert“, „otthonről“ blieb statt „otthonról“
-     *     (README_MBOARD_MODELL_OFFEN.md „Ungarisch“ (a)).  WHY Rückfall statt fester Grenze: seltene Schlüssel („vízcsepp|ről“) haben kaum Belege.
+     *     (README_MBOARD_MODELL_OFFEN_MESSUNG.md „Ungarisch“ (a)).  WHY Rückfall statt fester Grenze: seltene Schlüssel („vízcsepp|ről“) haben kaum Belege.
      * Echte Naht: P(hinten, echt | Schlüssel) = P(hinten, echt) × (1 − P(Beugung | Schlüssel)) ÷ (1 − P(Beugung)), P(Beugung | Schlüssel) mit
      *     demselben Rückfall.  WHY: echte hintere Teile folgen keiner Harmonie („fa|ház“), P(hinten | echt) hängt nicht am Schlüssel; nur so ist die
      *     Summe über beide Spalten je Schlüssel 1 (Gegenprüfung Formeln 2026-12-23, B7).

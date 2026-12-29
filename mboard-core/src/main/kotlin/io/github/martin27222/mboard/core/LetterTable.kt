@@ -1,6 +1,6 @@
-// Buchstaben-Tabelle einer Sprache: wie oft jede Dreiergruppe in den verschiedenen Wörtern ihres Wörterbuchs steht und wie lang die seltensten
+// WHAT: Buchstaben-Tabelle einer Sprache: wie oft jede Dreiergruppe in den verschiedenen Wörtern ihres Wörterbuchs steht und wie lang die seltensten
 //     Wörter sind (Vorwissen für [LetterModel]).
-// WHY eigene Datei: Format und Einlesen gehören zum Bau-Werkzeug (tools/nachbau/letters_table.py), nicht zum Rechnen.
+// WHY: eigene Datei: Format und Einlesen gehören zum Bau-Werkzeug (tools/nachbau/letters_table.py), nicht zum Rechnen.
 package io.github.martin27222.mboard.core
 
 /**

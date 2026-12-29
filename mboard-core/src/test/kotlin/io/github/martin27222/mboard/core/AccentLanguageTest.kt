@@ -1,4 +1,4 @@
-// "Zusatzzeichen vergessen" je Sprache und Akzentart (Plan F9, Vorgabe Nutzer 2026-12-27): ö in HU ≠ ö in DE, ű lernt von ő.
+// WHAT: "Zusatzzeichen vergessen" je Sprache und Akzentart (Plan F9, Vorgabe Nutzer 2026-12-27): ö in HU ≠ ö in DE, ű lernt von ő.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

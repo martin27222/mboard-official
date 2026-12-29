@@ -1,3 +1,4 @@
+// WHAT: Persistenz: jeder Lernschritt schreibt in genau einem Stapel.
 package io.github.martin27222.mboard.core
 
 import org.junit.Assert.assertEquals

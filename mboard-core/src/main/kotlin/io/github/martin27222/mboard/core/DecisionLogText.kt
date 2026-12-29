@@ -1,5 +1,5 @@
-// Text eines Protokoll-Eintrags, gleich für Anzeige und "Kopieren".
-// WHY hier statt in Android-Ressourcen: eine Quelle für Liste und Zwischenablage, testbar ohne Android; Debug-Text, keine Übersetzung.
+// WHAT: Text eines Protokoll-Eintrags, gleich für Anzeige und "Kopieren".
+// WHY: hier statt in Android-Ressourcen: eine Quelle für Liste und Zwischenablage, testbar ohne Android; Debug-Text, keine Übersetzung.
 package io.github.martin27222.mboard.core
 
 import java.util.Locale

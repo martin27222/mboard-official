@@ -1,3 +1,4 @@
+// WHAT: Zwischenspeicher eigener Kompositum-Teile: Werte gelten, bis sich das Wörterbuch ändert.
 package io.github.martin27222.mboard.core
 
 import org.junit.Assert.assertEquals

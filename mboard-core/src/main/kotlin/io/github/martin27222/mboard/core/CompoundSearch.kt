@@ -1,5 +1,5 @@
-// Suche nach zusammengesetzten Wörtern mit höchstens einem Tippfehler je Teil ("abuchhaltungstool" -> "buchhaltungstool"); liefert nur Kandidaten.
-// WHY eigene Suche: neue Zusammensetzungen stehen in keinem Wörterbuch, das Original schlägt sie nie vor; ohne Kandidat kann das Modell nicht wählen.
+// WHAT: Suche nach zusammengesetzten Wörtern mit höchstens einem Tippfehler je Teil ("abuchhaltungstool" -> "buchhaltungstool"); liefert nur Kandidaten.
+// WHY: eigene Suche: neue Zusammensetzungen stehen in keinem Wörterbuch, das Original schlägt sie nie vor; ohne Kandidat kann das Modell nicht wählen.
 package io.github.martin27222.mboard.core
 
 /**

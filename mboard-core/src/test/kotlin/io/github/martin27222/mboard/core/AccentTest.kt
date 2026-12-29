@@ -1,4 +1,4 @@
-// Vergessenes Zusatzzeichen (Brainstorm 2026-12-22, B): "u" statt "ü", "s" statt "ß" als eigener Fehler mit eigener, schnell lernender Quote.
+// WHAT: Vergessenes Zusatzzeichen (Brainstorm 2026-12-22, B): "u" statt "ü", "s" statt "ß" als eigener Fehler mit eigener, schnell lernender Quote.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

@@ -1,7 +1,6 @@
-// Baustein A: Kürzel -> Zieltext.  Exakter Treffer wird am Wortende immer ersetzt (einzige feste Regel).
-// Exports: ShortcutSink, ShortcutHit, ShortcutTable.  Dependencies: WordForms.
-// WHY Sonderfall Satzanfang: die Tastatur schreibt dort automatisch groß ("Mfg"); das Kürzel soll trotzdem greifen.
-// WHY Kürzel mit Zeichen am Ende ("mz."): Leer-/Satzzeichen beenden das Wort, die Tastatur kennt dann nur "mz".
+// WHAT: Baustein A: Kürzel -> Zieltext.  Exakter Treffer wird am Wortende immer ersetzt (einzige feste Regel).
+// WHY: Sonderfall Satzanfang: die Tastatur schreibt dort automatisch groß ("Mfg"); das Kürzel soll trotzdem greifen.
+// WHY: Kürzel mit Zeichen am Ende ("mz."): Leer-/Satzzeichen beenden das Wort, die Tastatur kennt dann nur "mz".
 //     Deshalb wird zusätzlich "Wort + auslösendes Zeichen" nachgeschlagen; bei Treffer gehört das Zeichen zum Kürzel.
 package io.github.martin27222.mboard.core
 

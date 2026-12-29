@@ -1,4 +1,4 @@
-// Satzzeichen, das direkt nach einem Leerzeichen getippt wird, gehört ans Wort davor: "Wort ␣," -> "Wort, ".
+// WHAT: Satzzeichen, das direkt nach einem Leerzeichen getippt wird, gehört ans Wort davor: "Wort ␣," -> "Wort, ".
 // WHY: nach einer Autokorrektur steht das Leerzeichen schon da; ohne den Tausch braucht das Komma erst die Löschtaste, und die holte das Getippte zurück.
 package io.github.martin27222.mboard.core
 

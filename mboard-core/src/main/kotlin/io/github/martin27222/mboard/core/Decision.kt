@@ -1,6 +1,6 @@
-// Bewertungsschicht: Regeln vor jeder Bewertung, dann entscheidet das Wahrscheinlichkeitsmodell ([ProbabilityModel]), zuletzt Großschreibung am Satzanfang.
-// WHY Bericht (explain) statt nur Ergebnis: das Entscheidungs-Protokoll zeigt Grund und Rechnung; decide ist dieselbe Rechnung.
-// WHY reine Funktionen: einzige Stelle, die entscheidet; das Original führt nur aus (Projektregel "Entscheiden ≠ Ausführen").
+// WHAT: Bewertungsschicht: Regeln vor jeder Bewertung, dann entscheidet das Wahrscheinlichkeitsmodell ([ProbabilityModel]), zuletzt Großschreibung am Satzanfang.
+// WHY: Bericht (explain) statt nur Ergebnis: das Entscheidungs-Protokoll zeigt Grund und Rechnung; decide ist dieselbe Rechnung.
+// WHY: reine Funktionen: einzige Stelle, die entscheidet; das Original führt nur aus (Projektregel "Entscheiden ≠ Ausführen").
 package io.github.martin27222.mboard.core
 
 sealed interface Decision {

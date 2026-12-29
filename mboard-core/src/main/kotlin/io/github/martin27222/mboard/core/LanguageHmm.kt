@@ -1,6 +1,6 @@
-// Sprache je Wort als Hidden-Markov-Modell (README_MBOARD_MODELL_HAEUFIGKEIT.md "Sprache"): Vorhersage mit Bleibe-Quote b je Sprache, dann Bayes mit P(Wort | Sprache).
+// WHAT: Sprache je Wort als Hidden-Markov-Modell (README_MBOARD_MODELL_HAEUFIGKEIT.md "Sprache"): Vorhersage mit Bleibe-Quote b je Sprache, dann Bayes mit P(Wort | Sprache).
 // WHY: ersetzt Fenster, Gewicht je Wort und Mindestanteil DE/EN (Gewichtung von Hand) durch eine hergeleitete Rechnung (Entscheidung Nutzer 2026-12-15).
-// WHY Zustand = nur Wahrscheinlichkeiten je Sprache: kein Text im Arbeitsspeicher; gelernte Werte als Zähler je Sprache.
+// WHY: Zustand = nur Wahrscheinlichkeiten je Sprache: kein Text im Arbeitsspeicher; gelernte Werte als Zähler je Sprache.
 package io.github.martin27222.mboard.core
 
 /**

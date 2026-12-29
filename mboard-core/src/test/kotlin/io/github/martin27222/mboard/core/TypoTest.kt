@@ -1,3 +1,4 @@
+// WHAT: Tippfehler-Schritte: Zerlegung in falschen, fehlenden, zusätzlichen und vertauschten Buchstaben.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.Test

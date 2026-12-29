@@ -1,6 +1,5 @@
-// Alle Zahlen und Schalter der Bewertungsschicht an EINER Stelle (Defaults = Startwerte).
-// Exports: CoreConfig.  Dependencies: keine.
-// WHY Double: Rechnung in Double; die Android-Seite wandelt beim Lesen aus den Einstellungen (Float) um.
+// WHAT: Alle Zahlen und Schalter der Bewertungsschicht an EINER Stelle (Defaults = Startwerte).
+// WHY: Double: Rechnung in Double; die Android-Seite wandelt beim Lesen aus den Einstellungen (Float) um.
 package io.github.martin27222.mboard.core
 
 data class CoreConfig(
@@ -109,7 +108,7 @@ data class CoreConfig(
      * WHY 50: ein Fehler soll noch im Protokoll stehen, wenn er erst nach weiterem Tippen gemeldet wird.
      */
     val decisionLogWords: Int = 50,
-    /** Werte des Modells (README_MBOARD_MODELL.md "Startwerte"). */
+    /** Werte des Modells (README_MBOARD_MODELL_STARTWERTE.md). */
     val probability: ProbabilityConfig = ProbabilityConfig(),
 ) {
     /**

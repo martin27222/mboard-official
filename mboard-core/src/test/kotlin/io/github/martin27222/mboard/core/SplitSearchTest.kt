@@ -1,4 +1,4 @@
-// "Leerzeichen fehlt", auch mit einem Tippfehler links oder rechts (Messung 2026-12-22: 42 % richtig, das Gemeinte war oft kein Kandidat).
+// WHAT: "Leerzeichen fehlt", auch mit einem Tippfehler links oder rechts (Messung 2026-12-22: 42 % richtig, das Gemeinte war oft kein Kandidat).
 package io.github.martin27222.mboard.core
 
 import java.io.File

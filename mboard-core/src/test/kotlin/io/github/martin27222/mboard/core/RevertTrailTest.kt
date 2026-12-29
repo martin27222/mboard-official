@@ -1,3 +1,4 @@
+// WHAT: Spur zurückgeholter Korrekturen: Löschen bis zum Trennzeichen findet die Korrektur, jede nur einmal.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.Test

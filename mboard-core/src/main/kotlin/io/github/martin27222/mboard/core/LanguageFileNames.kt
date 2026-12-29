@@ -1,5 +1,5 @@
-// Dateinamen der Sprachtabellen `<art>_<sprache>.tsv` (Assets `mboard/`): eine Regel für App und Tests.
-// WHY Sprache aus dem Namen prüfen: eine falsch benannte Datei landete sonst still unter der Sprache aus ihrem Kopf.
+// WHAT: Dateinamen der Sprachtabellen `<art>_<sprache>.tsv` (Assets `mboard/`): eine Regel für App und Tests.
+// WHY: Sprache aus dem Namen prüfen: eine falsch benannte Datei landete sonst still unter der Sprache aus ihrem Kopf.
 package io.github.martin27222.mboard.core
 
 object LanguageFileNames {

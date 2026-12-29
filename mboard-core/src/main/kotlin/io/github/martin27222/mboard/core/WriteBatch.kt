@@ -1,5 +1,5 @@
-// Sammelt Schreibvorgänge, solange ein Block läuft, und gibt sie danach als einen Auftrag weiter (App: eine Transaktion je Lernschritt).
-// WHY eigene Datei ohne Android: Reihenfolge, Verschachtelung und Ausnahmen sind so als reine JVM-Tests prüfbar (WriteBatchTest).
+// WHAT: Sammelt Schreibvorgänge, solange ein Block läuft, und gibt sie danach als einen Auftrag weiter (App: eine Transaktion je Lernschritt).
+// WHY: eigene Datei ohne Android: Reihenfolge, Verschachtelung und Ausnahmen sind so als reine JVM-Tests prüfbar (WriteBatchTest).
 package io.github.martin27222.mboard.core
 
 /**

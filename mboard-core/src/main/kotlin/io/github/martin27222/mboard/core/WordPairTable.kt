@@ -1,5 +1,5 @@
-// Wortpaar-Tabelle einer Sprache: P(Wort | Wort davor) aus gezählten Texten, für die Häufigkeit nach dem Wort davor ([FrequencyModel]).
-// WHY eigene Tabelle neben den Folgewort-Daten des Wörterbuchs: das Wörterbuch ist voll (Grenze 16 MiB) und speichert P nur in 16 groben Stufen
+// WHAT: Wortpaar-Tabelle einer Sprache: P(Wort | Wort davor) aus gezählten Texten, für die Häufigkeit nach dem Wort davor ([FrequencyModel]).
+// WHY: eigene Tabelle neben den Folgewort-Daten des Wörterbuchs: das Wörterbuch ist voll (Grenze 16 MiB) und speichert P nur in 16 groben Stufen
 //     (Messung und Bau: README_WORTPAARE.md).
 package io.github.martin27222.mboard.core
 

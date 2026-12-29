@@ -1,4 +1,4 @@
-// ν (Anteil neuer Wörter): fest oder aus dem eigenen Tippen gelernt (Plan F7, P0; README_MBOARD_MODELL_HAEUFIGKEIT.md "Neue Folge").
+// WHAT: ν (Anteil neuer Wörter): fest oder aus dem eigenen Tippen gelernt (Plan F7, P0; README_MBOARD_MODELL_NEUE_WOERTER.md "Neue Folge").
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

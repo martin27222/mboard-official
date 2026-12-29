@@ -1,5 +1,5 @@
-// Kennzeichen der Test-App auf der Leertaste („beta“), damit sofort sichtbar ist, welche App tippt (Anschlussstelle 21).
-// WHY Text aus Ressource statt Abfrage der Paket-ID: Release hat einen leeren Text, nur app/src/beta füllt ihn; ein Code-Weg für beide.
+// WHAT: Kennzeichen der Test-App auf der Leertaste („beta“), damit sofort sichtbar ist, welche App tippt (Anschlussstelle 21).
+// WHY: Text aus Ressource statt Abfrage der Paket-ID: Release hat einen leeren Text, nur app/src/beta füllt ihn; ein Code-Weg für beide.
 package io.github.martin27222.mboard
 
 import android.graphics.Canvas

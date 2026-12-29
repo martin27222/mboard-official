@@ -1,7 +1,6 @@
-// Seite "Gelernte Wörter" (Baustein B): Wörter mit aktuellem Score; einzeln oder alle löschen,
+// WHAT: Seite "Gelernte Wörter" (Baustein B): Wörter mit aktuellem Score; einzeln oder alle löschen,
 // Gelerntes der letzten Stunde / von heute zurücknehmen; Ansicht "nur vermutliche Tippfehler".
-// Exports: WordsScreen.  Dependencies: WordStore/Decay/CoreConfig (mboard-core), SearchScreen/Dialog des Originals.
-// WHY Score wird beim Anzeigen berechnet: gespeichert ist (Score, Zeitpunkt); der aktuelle Wert ergibt sich aus der Halbwertszeit.
+// WHY: Score wird beim Anzeigen berechnet: gespeichert ist (Score, Zeitpunkt); der aktuelle Wert ergibt sich aus der Halbwertszeit.
 package io.github.martin27222.mboard.settings
 
 import androidx.compose.foundation.clickable

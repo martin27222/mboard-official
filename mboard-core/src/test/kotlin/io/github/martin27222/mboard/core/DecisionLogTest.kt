@@ -1,3 +1,4 @@
+// WHAT: Entscheidungs-Protokoll: Eintrag mit Grund und Gewichten je übernommenem Wort, auch für verpasste Entscheidungen.
 package io.github.martin27222.mboard.core
 
 import kotlin.test.Test

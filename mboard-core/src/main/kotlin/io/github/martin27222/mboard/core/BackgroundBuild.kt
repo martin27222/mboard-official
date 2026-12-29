@@ -1,4 +1,4 @@
-// Gemerktes Modell, das nach einer Änderung am Wortbestand im Hintergrund neu gebaut wird; bis dahin gilt das alte.
+// WHAT: Gemerktes Modell, das nach einer Änderung am Wortbestand im Hintergrund neu gebaut wird; bis dahin gilt das alte.
 // WHY: der Neubau nach jedem neuen Wort lief im nächsten Tastendruck und verzögerte ihn (PC +71 ms, Vorgabe Nutzer 2026-12-24, README_MBOARD_RECHENZEIT.md).
 package io.github.martin27222.mboard.core
 

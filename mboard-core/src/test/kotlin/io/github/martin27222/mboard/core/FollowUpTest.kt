@@ -1,4 +1,4 @@
-// Folgefehler F aus korrigierten Wörtern gelernt (Plan F7, P4; README_MBOARD_MODELL_VERTIPPEN.md).
+// WHAT: Folgefehler F aus korrigierten Wörtern gelernt (Plan F7, P4; README_MBOARD_MODELL_VERTIPPEN.md).
 package io.github.martin27222.mboard.core
 
 import kotlin.test.assertEquals

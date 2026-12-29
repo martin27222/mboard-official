@@ -1,5 +1,5 @@
-// Entscheidungen seit dem letzten übernommenen Wort; jede gehört zu dem Wort, vor dessen Übernahme sie gestartet wurde.
-// WHY nach Startzeit statt "letzte Entscheidung": bei nachträglicher Korrektur wird ein Wort erst übernommen (gelernt, protokolliert), wenn das
+// WHAT: Entscheidungen seit dem letzten übernommenen Wort; jede gehört zu dem Wort, vor dessen Übernahme sie gestartet wurde.
+// WHY: nach Startzeit statt "letzte Entscheidung": bei nachträglicher Korrektur wird ein Wort erst übernommen (gelernt, protokolliert), wenn das
 //     nächste schon entschieden wird; die letzte Entscheidung gehörte dann zum nächsten Wort (Lernen ohne Sicherheit, Protokoll "nicht fertig").
 package io.github.martin27222.mboard.core
 

@@ -1,6 +1,6 @@
-// Fassade der Bewertungsschicht: hält Zustand (Wörter, Wortpaare, Sprach-Verlauf, Kürzel, App-Ausnahmen, Zähler, Konfiguration)
+// WHAT: Fassade der Bewertungsschicht: hält Zustand (Wörter, Wortpaare, Sprach-Verlauf, Kürzel, App-Ausnahmen, Zähler, Konfiguration)
 // und bietet genau die Funktionen, die die Anschlussstellen im Original aufrufen.
-// WHY eine Fassade: Anschlussstellen rufen je EINE Funktion; Android-Seite kennt keine Regeln.
+// WHY: eine Fassade: Anschlussstellen rufen je EINE Funktion; Android-Seite kennt keine Regeln.
 package io.github.martin27222.mboard.core
 
 import java.util.concurrent.Executor

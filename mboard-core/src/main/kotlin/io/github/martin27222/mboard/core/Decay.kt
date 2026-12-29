@@ -1,6 +1,5 @@
-// Zeitliches Verblassen eines Scores (Halbwertszeit).  Reine Rechenfunktionen.
-// Exports: Decay.  Dependencies: keine.
-// WHY gespeichert wird (Score, Zeitpunkt) statt laufend abzuwerten: kein Hintergrund-Job nötig, Wert ist jederzeit berechenbar.
+// WHAT: Zeitliches Verblassen eines Scores (Halbwertszeit).  Reine Rechenfunktionen.
+// WHY: gespeichert wird (Score, Zeitpunkt) statt laufend abzuwerten: kein Hintergrund-Job nötig, Wert ist jederzeit berechenbar.
 package io.github.martin27222.mboard.core
 
 import kotlin.math.max

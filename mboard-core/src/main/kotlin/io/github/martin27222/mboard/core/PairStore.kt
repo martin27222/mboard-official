@@ -1,7 +1,7 @@
-// Wortpaare: (Wort davor, Wort) -> Score, mit denselben Regeln wie einzelne Wörter (Punkte, Verblassen, Zurücknehmen).
-// WHY auf WordStore aufgesetzt: ein Paar ist ein Eintrag mit dem Schlüssel "davor wort" -> Punkte, Verblassen und Lern-Tagebuch
+// WHAT: Wortpaare: (Wort davor, Wort) -> Score, mit denselben Regeln wie einzelne Wörter (Punkte, Verblassen, Zurücknehmen).
+// WHY: auf WordStore aufgesetzt: ein Paar ist ein Eintrag mit dem Schlüssel "davor wort" -> Punkte, Verblassen und Lern-Tagebuch
 //     gelten ohne zweite Implementierung.  Das Leerzeichen kann in keinem gelernten Wort vorkommen ([WordForms.isLearnable]).
-// WHY Wort davor klein: "Guten Morgen" am Satzanfang und "guten Morgen" mitten im Satz sind dasselbe Paar.
+// WHY: Wort davor klein: "Guten Morgen" am Satzanfang und "guten Morgen" mitten im Satz sind dasselbe Paar.
 package io.github.martin27222.mboard.core
 
 import java.util.Locale

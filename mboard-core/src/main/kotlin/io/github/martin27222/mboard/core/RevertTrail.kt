@@ -1,9 +1,8 @@
-// Merkliste der letzten übernommenen Wörter mit ihrer Stelle im Text; rücknehmbare (Autokorrektur, Kürzel) tragen ein Objekt.
-// Exports: RevertTrail.  Dependencies: keine.
+// WHAT: Merkliste der letzten übernommenen Wörter mit ihrer Stelle im Text; rücknehmbare (Autokorrektur, Kürzel) tragen ein Objekt.
 // WHY: das Original kennt nur das zuletzt übernommene Wort.  Wird ein Fehler erst zwei, drei Wörter später bemerkt
 //     und bis an das korrigierte Wort zurückgelöscht, soll das Getippte genauso zurückkommen wie direkt danach.
-// WHY Stelle UND Text prüfen: dasselbe Wort kann mehrfach im Text stehen; nur die gemerkte Stelle ist die Korrektur.
-// WHY generisch: der Kern kennt die Klassen des Originals nicht; die Brücke hängt ihr Objekt als [T] an.
+// WHY: Stelle UND Text prüfen: dasselbe Wort kann mehrfach im Text stehen; nur die gemerkte Stelle ist die Korrektur.
+// WHY: generisch: der Kern kennt die Klassen des Originals nicht; die Brücke hängt ihr Objekt als [T] an.
 package io.github.martin27222.mboard.core
 
 class RevertTrail<T : Any> {

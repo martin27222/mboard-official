@@ -1,6 +1,5 @@
-// Seite "Kürzel bearbeiten" (Baustein A): Liste, Hinzufügen, Ändern, Löschen.
-// Exports: ShortcutsScreen.  Dependencies: ShortcutTable (mboard-core), SearchScreen/Dialog des Originals.
-// WHY version-Zähler: die Tabelle im Kern ist kein Compose-Zustand; nach jeder Änderung wird die Liste neu gelesen.
+// WHAT: Seite "Kürzel bearbeiten" (Baustein A): Liste, Hinzufügen, Ändern, Löschen.
+// WHY: version-Zähler: die Tabelle im Kern ist kein Compose-Zustand; nach jeder Änderung wird die Liste neu gelesen.
 package io.github.martin27222.mboard.settings
 
 import androidx.compose.foundation.clickable

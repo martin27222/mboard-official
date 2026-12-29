@@ -1,7 +1,7 @@
-// Brücke zwischen Original (HeliBoard) und Bewertungsschicht (mboard-core).
+// WHAT: Brücke zwischen Original (HeliBoard) und Bewertungsschicht (mboard-core).
 // Je Anschlussstelle im Original genau eine Funktion (Liste: README_MBOARD_ANSCHLUSSSTELLEN.md).
-// WHY keine Regeln hier: die Brücke erhebt nur Werte und führt Entscheidungen aus; entschieden wird in mboard-core (testbar).
-// WHY alle Funktionen ohne geladenen Kern = Verhalten des Originals: die Datenbank lädt im Hintergrund, Tippen darf nie warten.
+// WHY: keine Regeln hier: die Brücke erhebt nur Werte und führt Entscheidungen aus; entschieden wird in mboard-core (testbar).
+// WHY: alle Funktionen ohne geladenen Kern = Verhalten des Originals: die Datenbank lädt im Hintergrund, Tippen darf nie warten.
 package io.github.martin27222.mboard
 
 import android.content.Context
@@ -362,7 +362,7 @@ object MBoardBridge {
         // WHY vor allen Rücksprüngen: die Rechnung gilt nur für das Wort, das jetzt übernommen ist
         val late: MBoardLateSuggestions.Open? = MBoardLateSuggestions.pendingFor(wordComposer)
         val loaded: MBoardCore = state.value ?: return
-        if (wordComposer.isBatchMode) return // Wischen ist kein Ziel (README_MBOARD_CORE.md "Regeln")
+        if (wordComposer.isBatchMode) return // Wischen ist kein Ziel (README_MBOARD_CORE.md "Rules")
         val kind: CommitKind = when (commitType) {
             LastComposedWord.COMMIT_TYPE_USER_TYPED_WORD -> CommitKind.TYPED
             LastComposedWord.COMMIT_TYPE_MANUAL_PICK -> CommitKind.PICKED
