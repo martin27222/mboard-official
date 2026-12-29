@@ -142,6 +142,49 @@ class ProbabilityTest {
         assertEquals(Decision.KeepTyped, core.decide("dicts", "dict"))
     }
 
+    @Test fun correctionContinuedBackToTypedStaysEvenAgainstFrequentOwnWord() {
+        // feste Regel (Vorgabe Nutzer 2026-12-29): der bewusste Punkt allein verlöre gegen 3.000 eigene Punkte
+        val core: MBoardCore = core(*german, own = mapOf("oder" to 79.0, "sondern" to 3000.0))
+        assertEquals(Decision.Correct("sondern"), core.decide("sondernn", "sondern"))
+        core.commit("sondernn", "sondern")
+        core.onUnlearned("sondern", 0L)
+        core.onContinued("sondern")
+        val resumed: DecisionInput = input("sondernn", suggestions = listOf("sondern"), touch = touch("sondernn")).copy(resumed = true)
+        assertEquals(Decision.KeepTyped, core.decide(resumed, dicts))
+        val report: DecisionReport = core.explainGerman("sondernn", "sondern", intendedRetype = true)
+        assertEquals(DecisionReason.INTENDED_RETYPE, report.reason)
+    }
+
+    private fun MBoardCore.decideResumed(typed: String): Decision =
+        decide(input(typed, suggestions = listOf("sondern"), touch = touch(typed)).copy(resumed = true), dicts)
+
+    @Test fun keptWordStaysWhenResumedAgain() {
+        // Gegenprüfung 2026-12-29, Befund 1: behalten, dann Leerzeichen gelöscht (z.B. für ein Komma) und neu übernommen -> bleibt
+        val own: Map<String, Double> = mapOf("oder" to 79.0, "sondern" to 3000.0)
+        val continued: MBoardCore = core(*german, own = own)
+        continued.commit("sondernn", "sondern")
+        continued.onUnlearned("sondern", 0L)
+        continued.onContinued("sondern")
+        continued.commit("sondernn", "sondernn")
+        continued.onUnlearned("sondernn", 0L)
+        assertEquals(Decision.KeepTyped, continued.decideResumed("sondernn"))
+        // dasselbe nach Zurückholen per Löschtaste
+        val reverted: MBoardCore = core(*german, own = own)
+        reverted.autoCorrectAndRevert("sondernn", "sondern")
+        reverted.commit("sondernn", "sondernn")
+        reverted.onUnlearned("sondernn", 0L)
+        assertEquals(Decision.KeepTyped, reverted.decideResumed("sondernn"))
+    }
+
+    @Test fun continuedCorrectionMatchesTypedRegardlessOfCase() {
+        // Gegenprüfung 2026-12-29, Befund 2: Weitertippen übernimmt die Schreibweise der Korrektur ("sondernn" -> "Sondern" + "n")
+        val core: MBoardCore = core(*german, own = mapOf("oder" to 79.0, "sondern" to 3000.0))
+        core.commit("sondernn", "Sondern")
+        core.onUnlearned("Sondern", 0L)
+        core.onContinued("Sondern")
+        assertEquals(Decision.KeepTyped, core.decideResumed("Sondernn"))
+    }
+
     @Test fun ownWordKeepsItsPointsWhenTypedCapitalizedMidSentence() {
         // gelernt klein ("hans"), groß getippt mitten im Satz: der Kandidat steht groß da, seine Punkte liegen unter der kleinen Form
         val core: MBoardCore = core(*german, own = mapOf("hans" to 300.0))

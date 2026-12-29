@@ -170,6 +170,9 @@ object Scoring {
             // WHY feste Regel statt nur bewusster Punkt: das Zurückholen ist eine ausdrückliche Entscheidung; die Rechnung darf sie nicht
             //     beim nächsten Leerzeichen wieder umwerfen (Vorgabe Nutzer 2026-12-25).  Wird das Wort weiterbearbeitet, rechnet sie wieder.
             isJustReverted -> scored.copy(decision = Decision.KeepTyped, reason = DecisionReason.JUST_REVERTED)
+            // WHY feste Regel (Vorgabe Nutzer 2026-12-29): Korrektur gelöscht und das Getippte neu oder weiter bis dahin getippt ist dieselbe
+            //     ausdrückliche Entscheidung wie das Zurückholen; der bewusste Punkt allein reicht gegen sehr häufige eigene Wörter nicht.
+            isIntendedRetype -> scored.copy(decision = Decision.KeepTyped, reason = DecisionReason.INTENDED_RETYPE)
             !input.correctionAllowed -> scored.copy(decision = Decision.UseOriginal, reason = DecisionReason.CORRECTION_NOT_ALLOWED)
             input.resumed && !config.correctResumedWords -> scored.copy(decision = Decision.UseOriginal, reason = DecisionReason.RESUMED_WORD)
             else -> scored

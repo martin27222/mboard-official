@@ -130,6 +130,7 @@ class Learner(
      * [autocorrected]: Autokorrektur; false = Getipptes übernommen (Korrektur von Hand möglich, E11).
      * [prev], [parts]: Wort davor fürs Paar und Sprach-Aufteilung, falls [typed] zurückgeholt wird (dann nicht mehr bekannt).
      * [continued]: gelöscht, aber im nächsten Wort weitergetippt ([onContinued]); kein "drittes Wort", wohl aber Neu-Tippen des Getippten.
+     * [kept]: ausdrücklich gegen eine Korrektur behalten (Neu-Tippen, Zurückholen); wird es wieder aufgenommen, gilt das weiter.
      */
     private data class Correction(
         val typed: String,
@@ -140,6 +141,7 @@ class Learner(
         val autocorrected: Boolean,
         val deleted: Boolean = false,
         val continued: Boolean = false,
+        val kept: Boolean = false,
     )
 
     private val recent: ArrayDeque<Recent> = ArrayDeque()
@@ -157,7 +159,10 @@ class Learner(
      * Wörtern korrigiert, die Korrektur seitdem gelöscht und seither kein anderes Wort übernommen.
      */
     @Synchronized
-    fun isIntendedRetype(typed: String): Boolean = corrections.any { it.autocorrected && it.deleted && it.typed == typed }
+    fun isIntendedRetype(typed: String): Boolean =
+        // WHY ohne Groß/klein nur bei weitergetippter Korrektur: sie übernimmt deren Schreibweise ("hundd" -> "Hund" + "d"); ganz neu Getipptes
+        //     gilt in genau dieser Form ("ebay" statt "Ebay")
+        corrections.any { it.deleted && (it.autocorrected || it.kept) && it.typed.equals(typed, ignoreCase = it.continued) }
 
     /** [typed] ist das eben per Löschtaste zurückgeholte Wort, unverändert und noch nicht wieder übernommen ([Recent.pendingRevert]). */
     @Synchronized
@@ -185,6 +190,9 @@ class Learner(
         if (isShortcutKey(typed) || shortcuts.isStemOfSeparatorKey(typed, committed)) return
         val wasCorrected: Boolean = kind == CommitKind.DECIDED && committed != typed
         val intendedRetype: Boolean = committed == typed && isIntendedRetype(typed)
+        // WHY vor settlePendingRevert gelesen: danach ist das Zurückholen abgeschlossen.  Gegenprüfung 2026-12-29, Befund 1: Leerzeichen
+        //     nochmal gelöscht und neu übernommen ("dicts" + ",") -> sonst wieder korrigiert
+        val kept: Boolean = intendedRetype || (committed == typed && isJustReverted(typed))
         commitCount++
         // "Drittes Wort": Wort gelöscht, jetzt folgt weder das Getippte noch das Übernommene.  WHY vor dem Verfall lesen: gilt nur für dieses Wort
         val replacedCorrection: Correction? = corrections.lastOrNull { it.deleted && !it.continued && it.typed != committed && it.committed != committed }
@@ -195,7 +203,7 @@ class Learner(
         //     Nur Autokorrektur: von Hand getrennte Wörter kommen als zwei Übernahmen an.
         val learnedSpaces: Int = if (wasCorrected && mayLearn(context, config)) ErrorModel.missingSpaces(typed, committed) else 0
         // WHY auch stehen gelassene Wörter: "is" übernommen, gelöscht, "ist" getippt = Korrektur von Hand (E11)
-        if (wasCorrected || committed == typed) corrections.add(Correction(typed, committed, commitCount, prev, parts, autocorrected = wasCorrected))
+        if (wasCorrected || committed == typed) corrections.add(Correction(typed, committed, commitCount, prev, parts, autocorrected = wasCorrected, kept = kept))
         if (learnedSpaces > 0) {
             meant.addMissingSpaces(learnedSpaces, config.pointsTyped, context.nowMs, config.halfLifeDays)
             spaceLearns.addFirst(SpaceLearn(typed, committed, learnedSpaces))

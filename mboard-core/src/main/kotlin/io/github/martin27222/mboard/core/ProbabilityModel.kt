@@ -669,7 +669,7 @@ object ProbabilityModel {
         } else {
             val reason: DecisionReason = when {
                 // WHY eigener Grund: gelöscht und neu getippt = Schreibweise gewollt -> am Satzanfang nicht wieder großschreiben
-                //     ([Scoring.capitalizedAtSentenceStart]); die Wortwahl selbst kommt aus dem bewussten Punkt (E2, keine feste Sperre)
+                //     ([Scoring.capitalizedAtSentenceStart]); feste Regel seit 2026-12-29 in [Scoring] (Vorgabe Nutzer), hier nur der bewusste Punkt
                 isIntendedRetype -> DecisionReason.INTENDED_RETYPE
                 best == null -> DecisionReason.NO_CANDIDATE
                 else -> DecisionReason.TYPED_PROBABLE
