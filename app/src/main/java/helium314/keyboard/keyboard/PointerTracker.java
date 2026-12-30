@@ -7,6 +7,7 @@
 package helium314.keyboard.keyboard;
 
 import io.github.martin27222.mboard.MBoardBridge; // MBOARD
+import io.github.martin27222.mboard.MBoardVoice; // MBOARD 24
 import static java.lang.Math.abs;
 
 import android.content.res.Resources;
@@ -1214,6 +1215,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         if (DEBUG_EVENT) {
             printTouchEvent("onCancelEvt:", x, y, eventTime);
         }
+        MBoardVoice.onTouchCancelled(); // MBOARD 24
 
         cancelBatchInput();
         cancelAllPointerTrackers();
@@ -1268,7 +1270,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         sTimerProxy.cancelLongPressAlphaSymbolKeyTimer();
         if (sInGesture) return;
         if (key == null) return;
-        if (!key.isLongPressEnabled()) return;
+        if (!key.isLongPressEnabled() && !MBoardVoice.takesHold(key)) return; // MBOARD 24: Enter halten = sprechen, auch ohne Popup
         // Caveat: Please note that isLongPressEnabled() can be true even if the current key
         // doesn't have its popup keys. (e.g. spacebar, globe key) If we are in the dragging finger
         // mode, we will disable long press timer of such key.

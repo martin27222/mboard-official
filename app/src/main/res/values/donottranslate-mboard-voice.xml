@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-License-Identifier: GPL-3.0-only
+    Sprechen statt tippen: Texte der Tastatur.
+-->
+<resources>
+    <!-- Schalter für Geste und Einstellungs-Eintrag; true nur in app/src/beta (Anschlussstelle 24) -->
+    <bool name="mboard_voice">false</bool>
+    <string name="mboard_voice_download_url" translatable="false">https://github.com/martin27222/MBoard/releases/latest</string>
+
+    <string name="mboard_voice_title">Sprechen statt tippen</string>
+    <string name="mboard_voice_summary">Enter halten und sprechen; Anbieter und Prompts einstellen</string>
+    <string name="mboard_voice_summary_missing">App „MBoard Sprechen“ fehlt; tippen öffnet die Download-Seite</string>
+    <string name="mboard_voice_summary_microphone">Mikrofon-Recht fehlt; tippen erteilt es</string>
+
+    <string name="mboard_voice_hint_pin">↑ fixieren</string>
+    <string name="mboard_voice_hint_discard">← verwerfen</string>
+    <string name="mboard_voice_hint_open">Erst die offene Aufnahme erledigen</string>
+    <string name="mboard_voice_hint_microphone">Mikrofon-Recht nötig</string>
+
+    <string name="mboard_voice_waiting">Aufnahme wartet</string>
+    <string name="mboard_voice_converting">wird umgewandelt …</string>
+    <string name="mboard_voice_ready">Text bereit</string>
+    <string name="mboard_voice_inserted">Eingefügt</string>
+    <string name="mboard_voice_failed">Fehlgeschlagen: %s</string>
+    <string name="mboard_voice_failed_silence">nichts verstanden</string>
+    <string name="mboard_voice_failed_busy">ein anderer Auftrag läuft noch</string>
+    <string name="mboard_voice_failed_prompt">den Prompt gibt es nicht mehr</string>
+    <string name="mboard_voice_failed_setup">Anbieter in „MBoard Sprechen“ einrichten</string>
+    <string name="mboard_voice_failed_outdated">„MBoard Sprechen“ aktualisieren</string>
+    <string name="mboard_voice_failed_connection">„MBoard Sprechen“ antwortet nicht</string>
+    <string name="mboard_voice_failed_recording">keine Aufnahme möglich</string>
+    <string name="mboard_voice_undo_impossible">Text wurde geändert, Rückgängig nicht möglich</string>
+
+    <string name="mboard_voice_send_raw">Rohtext senden</string>
+    <string name="mboard_voice_style">Stil:</string>
+    <string name="mboard_voice_discard">Verwerfen</string>
+    <string name="mboard_voice_stop">Umwandlung anhalten</string>
+    <string name="mboard_voice_retry">Erneut</string>
+    <string name="mboard_voice_insert">Einfügen</string>
+    <string name="mboard_voice_insert_raw">Rohtext einfügen</string>
+    <string name="mboard_voice_undo">Rückgängig</string>
+    <string name="mboard_voice_open_app">Öffnen</string>
+    <string name="mboard_voice_get_app">Laden</string>
+</resources>

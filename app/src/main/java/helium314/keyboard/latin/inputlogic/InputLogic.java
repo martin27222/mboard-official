@@ -230,6 +230,11 @@ public final class InputLogic {
         mSpaceState = SpaceState.NONE;
     }
 
+    // MBOARD 24: true = das Original setzt vor dem nächsten Text selbst ein Leerzeichen, falls dort eins hingehört
+    public boolean hasPhantomSpace() {
+        return SpaceState.PHANTOM == mSpaceState;
+    }
+
     /**
      * React to a string input.
      * <p>

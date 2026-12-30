@@ -58,6 +58,7 @@ import helium314.keyboard.latin.suggestions.SuggestedWords;
 import helium314.keyboard.latin.utils.KtxKt;
 import helium314.keyboard.latin.utils.LanguageOnSpacebarUtils;
 import io.github.martin27222.mboard.MBoardBuildMarker; // MBOARD 21
+import io.github.martin27222.mboard.MBoardVoice; // MBOARD 24
 import helium314.keyboard.latin.utils.Log;
 import helium314.keyboard.latin.utils.TypefaceUtils;
 
@@ -484,6 +485,7 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
     @Nullable
     public PopupKeysPanel showPopupKeysKeyboard(@NonNull final Key key,
                                                 @NonNull final PointerTracker tracker) {
+        if (MBoardVoice.takesHold(key)) return MBoardVoice.showHoldPanel(key, this); // MBOARD 24: sprechen statt Popup
         final PopupKeySpec[] popupKeys = key.getPopupKeys();
         if (popupKeys == null) {
             return null;
@@ -607,6 +609,7 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
         // other than the finger that is showing the popup keys panel.
         if (isShowingPopupKeysPanel() && !tracker.isShowingPopupKeysPanel()
                 && PointerTracker.getActivePointerTrackerCount() == 1) {
+            MBoardVoice.onOtherFinger(event); // MBOARD 24
             return true;
         }
         tracker.processMotionEvent(event, mKeyDetector);

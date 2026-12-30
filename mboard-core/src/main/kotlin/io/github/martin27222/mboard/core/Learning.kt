@@ -28,38 +28,6 @@ data class LearnContext(
     val privateField: Boolean,
 )
 
-interface StatSink {
-    fun save(name: String, value: Long)
-}
-
-/** Zähler für die Messung "Wie oft wird eine Autokorrektur zurückgenommen?" (README_MBOARD_FAHRPLAN.md). */
-class Stats(initial: Map<String, Long>, private val sink: StatSink) {
-    private val values: MutableMap<String, Long> = initial.toMutableMap()
-
-    @Synchronized
-    fun get(name: String): Long = values[name] ?: 0L
-
-    @Synchronized
-    fun increment(name: String) {
-        val next: Long = (values[name] ?: 0L) + 1L
-        values[name] = next
-        sink.save(name, next)
-    }
-
-    @Synchronized
-    fun reset() {
-        values.keys.toList().forEach { name ->
-            values[name] = 0L
-            sink.save(name, 0L)
-        }
-    }
-
-    companion object {
-        const val AUTO_CORRECTED: String = "auto_corrected"
-        const val REVERTED: String = "reverted"
-    }
-}
-
 class Learner(
     private val words: WordStore,
     private val pairs: PairStore,
@@ -155,6 +123,13 @@ class Learner(
     private var commitCount: Long = 0L
 
     /**
+     * Eben per Löschtaste zurückgeholtes Wort, bis zum nächsten Übernehmen oder Feldwechsel ([isJustReverted]); null = keins.
+     * WHY getrennt von [Recent.pendingRevert]: die Sperre gilt auch, wo nichts gelernt wird (ein Buchstabe, Inkognito, Lernen aus).  Gerät
+     *     2026-12-29: "U" -> "Zu" zurückgeholt, Leertaste -> wieder "Zu", endlos.
+     */
+    private var reverted: String? = null
+
+    /**
      * "Korrektur gelöscht und dasselbe nochmal getippt = Absicht": [typed] wurde vor höchstens [CORRECTION_WINDOW]
      * Wörtern korrigiert, die Korrektur seitdem gelöscht und seither kein anderes Wort übernommen.
      */
@@ -164,9 +139,9 @@ class Learner(
         //     gilt in genau dieser Form ("ebay" statt "Ebay")
         corrections.any { it.deleted && (it.autocorrected || it.kept) && it.typed.equals(typed, ignoreCase = it.continued) }
 
-    /** [typed] ist das eben per Löschtaste zurückgeholte Wort, unverändert und noch nicht wieder übernommen ([Recent.pendingRevert]). */
+    /** [typed] ist das eben per Löschtaste zurückgeholte Wort, unverändert und noch nicht wieder übernommen ([reverted]). */
     @Synchronized
-    fun isJustReverted(typed: String): Boolean = recent.firstOrNull()?.let { it.pendingRevert && it.committed == typed } == true
+    fun isJustReverted(typed: String): Boolean = reverted == typed
 
     /**
      * Ein Wort wurde ins Textfeld übernommen.  [prevWord]: Wort direkt davor, null ohne ([DecisionInput.prevWord]).
@@ -187,12 +162,14 @@ class Learner(
         touch: TouchInput? = null,
         certainty: Double? = null,
     ) {
+        // WHY vor allem anderen gelesen und gelöscht: mit diesem Übernehmen ist das Zurückholen abgeschlossen, auch bei Kürzeln.
+        //     Gegenprüfung 2026-12-29, Befund 1: Leerzeichen nochmal gelöscht und neu übernommen ("dicts" + ",") -> sonst wieder korrigiert
+        val keptReverted: Boolean = committed == typed && isJustReverted(typed)
+        reverted = null
         if (isShortcutKey(typed) || shortcuts.isStemOfSeparatorKey(typed, committed)) return
         val wasCorrected: Boolean = kind == CommitKind.DECIDED && committed != typed
         val intendedRetype: Boolean = committed == typed && isIntendedRetype(typed)
-        // WHY vor settlePendingRevert gelesen: danach ist das Zurückholen abgeschlossen.  Gegenprüfung 2026-12-29, Befund 1: Leerzeichen
-        //     nochmal gelöscht und neu übernommen ("dicts" + ",") -> sonst wieder korrigiert
-        val kept: Boolean = intendedRetype || (committed == typed && isJustReverted(typed))
+        val kept: Boolean = intendedRetype || keptReverted
         commitCount++
         // "Drittes Wort": Wort gelöscht, jetzt folgt weder das Getippte noch das Übernommene.  WHY vor dem Verfall lesen: gilt nur für dieses Wort
         val replacedCorrection: Correction? = corrections.lastOrNull { it.deleted && !it.continued && it.typed != committed && it.committed != committed }
@@ -226,7 +203,8 @@ class Learner(
         if (wasCorrected) stats.increment(Stats.AUTO_CORRECTED)
         // WHY nicht bei Settled.Replaced: das Zurücknehmen per Löschtaste wurde schon in onReverted gezählt
         if (intendedRetype || (replacedAutocorrection && settled == Settled.None)) stats.increment(Stats.REVERTED)
-        if (!WordForms.isLearnable(committed)) return
+        // WHY behaltenes Wort wie zurückgeholtes (Gegenprüfung 2026-12-29, Befund 1): sonst verlöre "U" seinen Punkt, wenn es wieder aufgenommen wird
+        if (!WordForms.isLearnableCommitted(committed, kept)) return
         if (atSentenceStart && !config.learnSentenceStart) return
         val stored: String = WordForms.storedForm(typed, committed, atSentenceStart) { lower ->
             words.contains(lower) || isInDictionary(lower)
@@ -276,6 +254,8 @@ class Learner(
     /** Eine Autokorrektur wurde per Löschtaste zurückgenommen: [typed] steht wieder im Feld. */
     @Synchronized
     fun onReverted(typed: String, isInDictionary: (String) -> Boolean, context: LearnContext, config: CoreConfig) {
+        // WHY letztes Wort (Befund 2): von "da it" bleibt "it" offen im Feld, wie bei [learnApart]
+        reverted = typed.substringAfterLast(' ')
         // WHY: dieses Zurücknehmen zählt hier; das anschließend gemeldete Löschen der Korrektur darf nicht nochmal als Absicht gelten
         val correction: Correction? = corrections.lastOrNull { it.autocorrected && it.typed == typed }
         corrections.removeAll { it.autocorrected && it.typed == typed }
@@ -287,7 +267,7 @@ class Learner(
         if (isShortcutKey(typed) || shortcuts.isStemOfSeparatorKey(typed)) return
         stats.increment(Stats.REVERTED)
         if (' ' in typed) return learnApart(typed.split(' '), correction, context, config)
-        if (!WordForms.isLearnable(typed)) return
+        if (!WordForms.isLearnableReverted(typed)) return
         // WHY wie in onCommitted (Gegenprüfung F7, Befund 2): gerade ein zurückgeholtes unbekanntes Wort ist ein neues Wort; ohne zählte es nur im Nenner von ν
         val isNew: Boolean = !isInDictionary(typed) && words.scoreAt(typed, context.nowMs, config.halfLifeDays) <= 0.0
         learn(
@@ -382,6 +362,7 @@ class Learner(
      */
     @Synchronized
     fun onFieldChanged() {
+        reverted = null
         val pending: Recent? = recent.firstOrNull()?.takeIf { it.pendingRevert }
         if (pending != null) {
             recent.removeFirst()

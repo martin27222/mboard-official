@@ -420,4 +420,80 @@ class DeviceCasesTest {
         val onlyHungarian = LanguageSource(setOf("hu"), dicts.frequenciesOf, dicts.frequencyIn, dicts.ngramFrequenciesOf, dicts.dictionaryVersion)
         assertEquals(Decision.KeepTyped, core.decide(typed, onlyHungarian))
     }
+
+    @Test fun revertedSingleLetterIsNotCorrectedAgain() {
+        // Gerät 2026-12-29 (beta .233): "U" (U-Bahn) -> "Zu", per Löschtaste zurückgeholt, Leertaste -> wieder "Zu", endlos.
+        // WHY Ursache: ein Buchstabe ist nicht lernbar, die Sperre "eben zurückgeholt" hing am Lernen und fehlte
+        val core: MBoardCore = deviceCore(mapOf("zu" to 300.0, "Zu" to 30.0))
+        val typed: DecisionInput = input("U", suggestions = listOf("Zu", "zu"))
+        assertEquals(Decision.Correct("Zu"), core.decide(typed, dicts))
+        core.autoCorrectAndRevert("U", "Zu")
+        assertEquals(Decision.KeepTyped, core.decide(typed.copy(resumed = true), dicts))
+        // übernommen, Leerzeichen gelöscht (z.B. für ein Komma), wieder übernommen: bleibt
+        core.commit("U", "U")
+        core.onUnlearned("U", 0L)
+        assertEquals(Decision.KeepTyped, core.decide(typed.copy(resumed = true), dicts))
+    }
+
+    @Test fun revertedSingleLetterIsLearned() {
+        // Vorgabe Nutzer 2026-12-29: zurückgeholtes "U" lernt wie jedes Wort; ein neues "U" an anderer Stelle bleibt dann stehen
+        // WHY "zu" 30 Punkte: bei 300 eigenen Punkten braucht es 2 Mal Zurückholen (gemessen 2026-12-29), vorher nie
+        val core: MBoardCore = deviceCore(mapOf("zu" to 30.0, "Zu" to 3.0))
+        val fresh: DecisionInput = input("U", suggestions = listOf("Zu", "zu"), prev = "fahre")
+        assertEquals(Decision.Correct("Zu"), core.decide(fresh, dicts))
+        core.autoCorrectAndRevert("U", "Zu")
+        core.commit("U", "U")
+        core.type("fahre")
+        assertEquals(Decision.KeepTyped, core.decide(fresh, dicts))
+        // Gegenprüfung 2026-12-29, Befund 1: Leerzeichen gelöscht, wieder übernommen -> der Punkt bleibt
+        val resumed: MBoardCore = deviceCore(mapOf("zu" to 30.0, "Zu" to 3.0))
+        resumed.autoCorrectAndRevert("U", "Zu")
+        resumed.commit("U", "U")
+        resumed.onUnlearned("U", 0L)
+        resumed.commit("U", "U")
+        resumed.type("fahre")
+        assertEquals(Decision.KeepTyped, resumed.decide(fresh, dicts))
+    }
+
+    @Test fun revertedWordWithDigitIsLearned() {
+        // Gerät 2026-12-30: "U3" (U-Bahn-Linie) -> "Um", 7 Mal zurückgeholt, jedes neue "U3" wieder "Um" (Wort mit Ziffer bekam keinen Punkt)
+        val core: MBoardCore = deviceCore(mapOf("um" to 30.0, "Um" to 3.0))
+        val fresh: DecisionInput = input("U3", suggestions = listOf("Um", "um"), prev = "fahre")
+        assertEquals(Decision.Correct("Um"), core.decide(fresh, dicts))
+        core.autoCorrectAndRevert("U3", "Um")
+        core.commit("U3", "U3")
+        core.type("fahre")
+        assertEquals(Decision.KeepTyped, core.decide(fresh, dicts))
+    }
+
+    @Test fun revertedNumberIsNotLearned() {
+        // WHY: reine Zahlen (Beträge, Codes) nie lernen; Wörter mit Ziffer nur, wenn sie mit einem Buchstaben beginnen
+        assertEquals(listOf(true, true, true, false, false), listOf("U3", "MP3", "U", "2026", "3U").map { WordForms.isLearnableReverted(it) })
+        assertEquals(false, WordForms.isLearnable("U3"))
+    }
+
+    @Test fun lastWordOfRevertedSplitStaysWhereNothingIsLearned() {
+        // Gegenprüfung 2026-12-29, Befund 2: "da it" -> "damit" zurückgeholt, offen bleibt nur "it"
+        val core: MBoardCore = deviceCore(mapOf("ist" to 3000.0))
+        val blocked: LearnContext = context(fieldBlocksLearning = true)
+        core.commit("da it", "damit", context = blocked)
+        core.onReverted("da it", { false }, blocked)
+        core.onUnlearned("damit", 0L)
+        assertEquals(Decision.KeepTyped, core.decide(input("it", suggestions = listOf("ist"), prev = "da").copy(resumed = true), dicts))
+    }
+
+    @Test fun revertedWordStaysWhereNothingIsLearned() {
+        // Inkognito, Passwort, App "nicht lernen", Lernen aus: die Sperre gilt trotzdem (sonst dieselbe Schleife bei jedem Wort)
+        val core: MBoardCore = deviceCore(mapOf("sondern" to 3000.0))
+        val typed: DecisionInput = input("aondern", suggestions = listOf("sondern"))
+        assertEquals(Decision.Correct("sondern"), core.decide(typed, dicts))
+        val blocked: LearnContext = context(fieldBlocksLearning = true)
+        core.commit("aondern", "sondern", context = blocked)
+        core.onReverted("aondern", { false }, blocked)
+        core.onUnlearned("sondern", 0L)
+        assertEquals(Decision.KeepTyped, core.decide(typed.copy(resumed = true), dicts))
+        // Feldwechsel beendet die Sperre
+        core.onFieldChanged()
+        assertEquals(Decision.Correct("sondern"), core.decide(typed, dicts))
+    }
 }

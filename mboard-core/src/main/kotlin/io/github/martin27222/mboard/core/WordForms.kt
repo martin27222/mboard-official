@@ -58,6 +58,22 @@ object WordForms {
     fun isLearnable(word: String): Boolean = word.length in MIN_LEARN_LENGTH..MAX_LEARN_LENGTH && isWordShaped(word)
 
     /**
+     * Per Löschtaste zurückgeholtes Wort ([Learner.onReverted]): auch ein einzelner Buchstabe.
+     * WHY: das Zurückholen ist eine ausdrückliche Absicht ("U" für U-Bahn, Vorgabe Nutzer 2026-12-29); ohne Punkt korrigierte jedes neue "U" wieder.
+     */
+    fun isLearnableReverted(word: String): Boolean = word.length in 1..MAX_LEARN_LENGTH && (isWordShaped(word) || isLetterDigitShaped(word))
+
+    /**
+     * Buchstabe vorn, danach Buchstaben und Ziffern ("U3", "A4", "MP3"); reine Zahlen nie.
+     * WHY nur beim Zurückholen: dort ist das Wort ausdrücklich gemeint (Gerät 2026-12-30: "U3" -> "Um", 7 Mal zurückgeholt, nie gelernt);
+     *     beim bloßen Übernehmen sähe ein Tippfehler auf der Ziffernreihe ("Ad3") genauso aus.
+     */
+    private fun isLetterDigitShaped(word: String): Boolean = word.first().isLetter() && word.all { it.isLetterOrDigit() }
+
+    /** Übernommenes Wort: [kept] = ausdrücklich gegen eine Korrektur behalten ([Learner]), zählt wie zurückgeholt ([isLearnableReverted]). */
+    fun isLearnableCommitted(word: String, kept: Boolean): Boolean = if (kept) isLearnableReverted(word) else isLearnable(word)
+
+    /**
      * Schreibweise, unter der ein übernommenes Wort ([committed]) gespeichert wird.
      * Am Satzanfang: klein getippt -> kleine Form (der Großbuchstabe kam von der Tastatur);
      * groß getippt -> kleine Form, wenn sie bekannt ist, sonst wie getippt (Namen, Nomen).

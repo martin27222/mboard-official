@@ -32,6 +32,7 @@ import helium314.keyboard.compat.ConfigurationCompatKt;
 import helium314.keyboard.compat.EditorInfoCompatUtils;
 import helium314.keyboard.compat.ImeCompat;
 import helium314.keyboard.compat.IsLockedCompatKt; // MBOARD
+import io.github.martin27222.mboard.MBoardVoice; // MBOARD 24
 import helium314.keyboard.event.HapticEvent;
 import helium314.keyboard.keyboard.KeyboardActionListener;
 import helium314.keyboard.keyboard.KeyboardActionListenerImpl;
@@ -615,6 +616,7 @@ public class LatinIME extends InputMethodService implements
 
     @Override
     public void onDestroy() {
+        MBoardVoice.onDestroy(); // MBOARD 24
         mClipboardHistoryManager.onDestroy();
         mDictionaryFacilitator.closeDictionaries();
         mSettings.onDestroy();
@@ -678,6 +680,7 @@ public class LatinIME extends InputMethodService implements
         // updateSoftInputWindowLayoutParameters needs to happen after setInputView
         mKeyboardSwitcher.updateSoftInputWindowLayoutParameters();
         updateSuggestionStripView(view);
+        MBoardVoice.onInputViewCreated(this, view); // MBOARD 24
     }
 
     public void updateSuggestionStripView(View view) {
@@ -917,6 +920,8 @@ public class LatinIME extends InputMethodService implements
                 currentSettingsValues.mGestureTrailEnabled,
                 currentSettingsValues.mGestureFloatingPreviewTextEnabled);
 
+        MBoardVoice.onStartInputView(isDifferentTextField); // MBOARD 24
+
         if (TRACE) Debug.startMethodTracing("/data/trace/latinime");
     }
 
@@ -934,6 +939,7 @@ public class LatinIME extends InputMethodService implements
     public void onWindowHidden() {
         super.onWindowHidden();
         Log.i(TAG, "onWindowHidden");
+        MBoardVoice.onHidden(); // MBOARD 24
         closeMainKeyboard();
         clearNavigationBarColor();
     }
@@ -1257,13 +1263,23 @@ public class LatinIME extends InputMethodService implements
     }
 
     public void onTextInput(@Nullable String rawText) {
+        onTextInput(rawText, true);
+    }
+
+    // MBOARD 24
+    public boolean hasPhantomSpace() {
+        return mInputLogic.hasPhantomSpace();
+    }
+
+    // MBOARD 24: resumesWord false = letztes Wort nicht wieder aufnehmen, sonst würde es beim Weitertippen gelernt (Diktat)
+    public void onTextInput(@Nullable String rawText, boolean resumesWord) {
         if (rawText == null) return;
         // TODO: have the keyboard pass the correct key code when we need it.
         Event event = Event.createSoftwareTextEvent(rawText, KeyCode.MULTIPLE_CODE_POINTS, null);
         InputTransaction completeInputTransaction = mInputLogic.onTextInput(mSettings.getCurrent(),
             event, mKeyboardSwitcher.getKeyboardCapsMode(), mHandler);
         updateStateAfterInputTransaction(completeInputTransaction);
-        mInputLogic.restartSuggestionsOnWordTouchedByCursor(mSettings.getCurrent());
+        if (resumesWord) mInputLogic.restartSuggestionsOnWordTouchedByCursor(mSettings.getCurrent());
         mKeyboardSwitcher.onEvent(event, getCurrentAutoCapsState(), getCurrentRecapitalizeState());
     }
 

@@ -54,6 +54,7 @@ import helium314.keyboard.latin.utils.ToolbarMode
 import helium314.keyboard.latin.utils.dpToPx
 import helium314.keyboard.latin.utils.prefs
 import helium314.keyboard.latin.utils.updateSoftInputWindowLayoutParameters
+import io.github.martin27222.mboard.MBoardVoice // MBOARD 24
 
 class KeyboardSwitcher private constructor() {
     // created in onCreateInputView (called by LatinIME before starting input), i.e. might not exist initially
@@ -307,9 +308,16 @@ class KeyboardSwitcher private constructor() {
     // MBOARD: Sichtbarkeit der Leiste bei Buchstaben-/Symbol-Tastatur an einer Stelle (Anschlussstelle 14)
     private fun setMainStripVisibility() {
         val inputView = inputView ?: return
-        inputView.stripContainer.isVisible = latinIME.hasSuggestionStripView()
+        inputView.stripContainer.isVisible = latinIME.hasSuggestionStripView() || MBoardVoice.isStripShown // MBOARD 24
         inputView.suggestionStripView.isVisible = latinIME.hasSuggestionStripView()
     }
+
+    // MBOARD 24: die Leiste der Sprachaufnahme erscheint oder verschwindet
+    fun updateStripForVoice() {
+        if (isShowingEmojiPalettes || isShowingClipboardHistory) stripContainer?.isVisible = isSecondaryStripContainerVisible
+        else setMainStripVisibility()
+    }
+    private val isSecondaryStripContainerVisible get() = Settings.getValues().isSecondaryStripVisible || MBoardVoice.isStripShown
     // MBOARD Ende
 
     private fun setMainKeyboardFrame(settingsValues: SettingsValues, toggleState: KeyboardSwitchState) {
@@ -574,7 +582,7 @@ class KeyboardSwitcher private constructor() {
             inputView.keyboardFrame.isGone = false
             inputView.keyboardView.isGone = true
             inputView.suggestionStripView.isGone = true
-            inputView.stripContainer.isVisible = Settings.getValues().isSecondaryStripVisible
+            inputView.stripContainer.isVisible = isSecondaryStripContainerVisible // MBOARD 24
             inputView.clipboardStripScrollView.isGone = true
             inputView.emojiTabStrip.isGone = false
             clipboardHistory?.isGone = true
@@ -595,7 +603,7 @@ class KeyboardSwitcher private constructor() {
             inputView.keyboardView.isGone = true
             inputView.emojiTabStrip.isGone = true
             inputView.suggestionStripView.isGone = true
-            inputView.stripContainer.isVisible = Settings.getValues().isSecondaryStripVisible
+            inputView.stripContainer.isVisible = isSecondaryStripContainerVisible // MBOARD 24
             inputView.clipboardStripScrollView.post { inputView.clipboardStripScrollView.fullScroll(HorizontalScrollView.FOCUS_RIGHT) }
             inputView.clipboardStripScrollView.isGone = false
             emojiPalettes?.isGone = true

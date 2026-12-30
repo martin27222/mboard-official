@@ -1,3 +1,5 @@
 include ':app'
 include ':mboard-core' // MBOARD: reine Entscheidungslogik (README_MBOARD_CORE.md)
 include ':tools:make-emoji-keys'
+// MBOARD: Zusatz-App „MBoard Sprechen“.  WHY nur wenn vorhanden: der öffentliche Stand enthält sie vorerst nicht (tools/export_public.py)
+[':mboard-voice-core', ':mboard-voice'].each { if (new File(settingsDir, it.substring(1)).isDirectory()) include it }

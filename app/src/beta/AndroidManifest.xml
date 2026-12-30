@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-License-Identifier: GPL-3.0-only
+    Sprechen statt tippen: erst nur in der Test-App (Schalter: res/values/voice.xml, Anschlussstelle 24).
+    INVARIANT: kein INTERNET, auch nicht hier.  WHY: die Tastatur sieht jede Taste; senden darf nur die Zusatz-App.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="io.github.martin27222.mboard.voice.permission.TRANSCRIBE" />
+
+    <!-- WHY: ab Android 11 sieht eine App andere nur, wenn sie sie hier nennt -->
+    <queries>
+        <package android:name="io.github.martin27222.mboard.voice" />
+    </queries>
+
+    <!-- WHY: RECORD_AUDIO verlangt sonst stillschweigend ein Mikrofon; tippen geht auch ohne -->
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
+    <application>
+        <activity
+            android:name="io.github.martin27222.mboard.dictation.MicrophoneActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/TransparentActivityTheme" />
+    </application>
+</manifest>

@@ -1,0 +1,51 @@
+// WHAT: Voraussetzungen fürs Sprechen: Zusatz-App mit gleicher Signatur, Mikrofon-Recht, erlaubtes Textfeld; dazu die Wege dorthin.
+// WHY: Geste, Leiste und Einstellungen fragen dasselbe; hier steht es einmal.
+package io.github.martin27222.mboard.dictation
+
+import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import helium314.keyboard.compat.isDeviceLocked
+import helium314.keyboard.latin.R
+import helium314.keyboard.latin.permissions.PermissionsUtil
+import helium314.keyboard.latin.settings.Settings
+import helium314.keyboard.latin.utils.prefs
+import io.github.martin27222.mboard.core.VoiceContract
+
+object VoiceAccess {
+    private const val PREF_MICROPHONE_ASKED = "mboard_voice_microphone_asked"
+
+    /** WHY Signatur statt nur „installiert“: sonst bekäme eine fremde App mit diesem Paketnamen den Ton. */
+    fun hasCompanion(context: Context): Boolean =
+        context.packageManager.checkSignatures(context.packageName, VoiceContract.PACKAGE) == PackageManager.SIGNATURE_MATCH
+
+    fun hasMicrophone(context: Context): Boolean =
+        PermissionsUtil.checkAllPermissionsGranted(context, Manifest.permission.RECORD_AUDIO)
+
+    /** WHY nur Passwort und Sperre: Sprechen ist je Aufnahme eine bewusste Handlung, daher auch in Inkognito-Feldern erlaubt. */
+    fun isAllowedHere(context: Context): Boolean = !Settings.getValues().mInputAttributes.mIsPasswordField && !isDeviceLocked(context)
+
+    fun wasMicrophoneAsked(context: Context): Boolean = context.prefs().getBoolean(PREF_MICROPHONE_ASKED, false)
+
+    fun setMicrophoneAsked(context: Context) = context.prefs().edit().putBoolean(PREF_MICROPHONE_ASKED, true).apply()
+
+    fun askMicrophone(context: Context) = open(context, Intent(context, MicrophoneActivity::class.java))
+
+    fun openCompanion(context: Context) {
+        context.packageManager.getLaunchIntentForPackage(VoiceContract.PACKAGE)?.let { open(context, it) }
+    }
+
+    fun openDownload(context: Context) =
+        open(context, Intent(Intent.ACTION_VIEW, Uri.parse(context.getString(R.string.mboard_voice_download_url))))
+
+    private fun open(context: Context, intent: Intent) {
+        try {
+            context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (_: ActivityNotFoundException) {
+            // kein Browser: der Weg steht auch in den Einstellungen als Text
+        }
+    }
+}

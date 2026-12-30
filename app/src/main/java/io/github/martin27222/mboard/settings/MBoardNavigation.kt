@@ -39,4 +39,5 @@ fun MBoardMainEntry() {
         onClick = { SettingsDestination.navigateTo(MBoardDestination.Main) },
         icon = R.drawable.ic_settings_correction
     ) { NextScreenIcon() }
+    VoiceEntry()
 }
