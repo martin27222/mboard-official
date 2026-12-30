@@ -169,7 +169,7 @@ class VoiceControllerTest {
         assertFalse(controller.onKeyInput(isEnter = true)) // schon gesendet
     }
 
-    /** Der Test-Bau hat wie das Release `mboard_voice` = false. */
+    /** Der Test-Bau hat wie debug `mboard_voice` = false (an nur in release und beta). */
     @Test
     fun `switched off nothing happens`() {
         val enter: Key = mock(Key::class.java)

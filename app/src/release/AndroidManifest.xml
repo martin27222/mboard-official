@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     SPDX-License-Identifier: GPL-3.0-only
-    Sprechen statt tippen: erst nur in der Test-App (Schalter: res/values/voice.xml, Anschlussstelle 24).
+    Sprechen statt tippen: veröffentlichte App und Test-App (Schalter: res/values/voice.xml, Anschlussstelle 24; Test-App liest diesen Ordner mit, app/build.gradle.kts).
     INVARIANT: kein INTERNET, auch nicht hier.  WHY: die Tastatur sieht jede Taste; senden darf nur die Zusatz-App.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">

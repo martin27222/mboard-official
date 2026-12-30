@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nur Hintergrund beim Start; alle Farben der Seiten setzt VoiceTheme -->
+<resources>
+    <style name="VoiceTheme" parent="android:Theme.Material.NoActionBar" />
+</resources>

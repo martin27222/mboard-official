@@ -1,5 +1,5 @@
 // WHAT: Brücke zwischen Original und Sprachaufnahme (Anschlussstelle 24): je Stelle im Original eine Funktion, ausgeschaltet ohne Wirkung.
-// WHY: der Schalter (R.bool.mboard_voice, nur Test-App) wird genau hier geprüft; ohne ihn entsteht nichts von der Sprachaufnahme.
+// WHY: der Schalter (R.bool.mboard_voice, an in release und beta, aus in debug) wird genau hier geprüft; ohne ihn entsteht nichts von der Sprachaufnahme.
 package io.github.martin27222.mboard
 
 import android.content.Context

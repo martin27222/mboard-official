@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import androidx.annotation.StringRes
 import helium314.keyboard.compat.isDeviceLocked
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.permissions.PermissionsUtil
@@ -32,20 +33,33 @@ object VoiceAccess {
 
     fun setMicrophoneAsked(context: Context) = context.prefs().edit().putBoolean(PREF_MICROPHONE_ASKED, true).apply()
 
-    fun askMicrophone(context: Context) = open(context, Intent(context, MicrophoneActivity::class.java))
+    fun askMicrophone(context: Context) {
+        open(context, Intent(context, MicrophoneActivity::class.java))
+    }
 
     fun openCompanion(context: Context) {
         context.packageManager.getLaunchIntentForPackage(VoiceContract.PACKAGE)?.let { open(context, it) }
     }
 
-    fun openDownload(context: Context) =
-        open(context, Intent(Intent.ACTION_VIEW, Uri.parse(context.getString(R.string.mboard_voice_download_url))))
+    fun openDownload(context: Context) {
+        openUrl(context, R.string.mboard_voice_download_url)
+    }
 
-    private fun open(context: Context, intent: Intent) {
+    fun downloadApk(context: Context) {
+        openUrl(context, R.string.mboard_voice_apk_url)
+    }
+
+    /** Legt „MBoard Sprechen“ in Obtainium an (mit Filter).  false = Obtainium fehlt.  WHY nur ein Link: installieren tut Obtainium, die Tastatur braucht dafür kein Internet. */
+    fun addToObtainium(context: Context): Boolean = openUrl(context, R.string.mboard_voice_obtainium_url)
+
+    private fun openUrl(context: Context, @StringRes url: Int): Boolean =
+        open(context, Intent(Intent.ACTION_VIEW, Uri.parse(context.getString(url))))
+
+    private fun open(context: Context, intent: Intent): Boolean =
         try {
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            true
         } catch (_: ActivityNotFoundException) {
-            // kein Browser: der Weg steht auch in den Einstellungen als Text
+            false // kein Browser bzw. kein Obtainium: der Weg steht auch in den Einstellungen als Text
         }
-    }
 }

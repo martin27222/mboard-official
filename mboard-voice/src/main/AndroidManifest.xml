@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- WHY: vor dem Laden eines Modells fragen, wenn das Netz Geld kostet (mobile Daten) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Den Dienst rufen nur Apps mit derselben Signatur (die Tastatur); VoiceService prüft die Signatur zusätzlich je Nachricht. -->
+    <permission
+        android:name="io.github.martin27222.mboard.voice.permission.TRANSCRIBE"
+        android:protectionLevel="signature" />
+
+    <!-- WHY allowBackup=false und leere Regeln: Schlüssel und Prompts verlassen das Gerät nicht; ab Android 12 gilt für den Umzug auf ein neues Gerät nur die Datei -->
+    <application
+        android:name=".VoiceApp"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/no_backup"
+        android:usesCleartextTraffic="false"
+        android:theme="@style/VoiceTheme">
+
+        <service
+            android:name=".VoiceService"
+            android:permission="io.github.martin27222.mboard.voice.permission.TRANSCRIBE"
+            android:exported="true" />
+
+        <!-- WHY configChanges: ein getippter Schlüssel soll beim Drehen bleiben, aber nie in den gesicherten Zustand der Seite gelangen -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

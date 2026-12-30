@@ -4,13 +4,23 @@
     Sprechen statt tippen: Texte der Tastatur.
 -->
 <resources>
-    <!-- Schalter für Geste und Einstellungs-Eintrag; true nur in app/src/beta (Anschlussstelle 24) -->
+    <!-- Schalter für Geste und Einstellungs-Eintrag; true in app/src/release (auch Test-App), aus in debug (Anschlussstelle 24) -->
     <bool name="mboard_voice">false</bool>
-    <string name="mboard_voice_download_url" translatable="false">https://github.com/martin27222/MBoard/releases/latest</string>
+    <!-- WHY mboard-official auch für die Test-App: gleicher Schlüssel, und das private Repo ist ohne Anmeldung nicht erreichbar -->
+    <string name="mboard_voice_download_url" translatable="false">https://github.com/martin27222/mboard-official/releases/latest</string>
+    <string name="mboard_voice_apk_url" translatable="false">https://github.com/martin27222/mboard-official/releases/latest/download/MBoard-Sprechen.apk</string>
+    <!-- Obtainium-Eintrag mit Filter auf MBoard-Sprechen (das Release enthält auch MBoard.apk); derselbe Link steht in .github/README.md.
+         WHY obtainium:// direkt statt der https-Weiterleitung der README: keine Seite eines Dritten dazwischen -->
+    <string name="mboard_voice_obtainium_url" translatable="false" formatted="false">obtainium://app/%7B%22id%22%3A%22io.github.martin27222.mboard.voice%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmartin27222%2Fmboard-official%22%2C%22author%22%3A%22martin27222%22%2C%22name%22%3A%22MBoard%20Sprechen%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22MBoard-Sprechen%5C%22%7D%22%7D</string>
 
     <string name="mboard_voice_title">Sprechen statt tippen</string>
     <string name="mboard_voice_summary">Enter halten und sprechen; Anbieter und Prompts einstellen</string>
-    <string name="mboard_voice_summary_missing">App „MBoard Sprechen“ fehlt; tippen öffnet die Download-Seite</string>
+    <string name="mboard_voice_summary_missing">App „MBoard Sprechen“ fehlt; tippen zeigt, wie man sie installiert</string>
+    <string name="mboard_voice_install_title">„MBoard Sprechen“ installieren</string>
+    <string name="mboard_voice_install_text">Sprechen braucht Internet.  Die Tastatur hat bewusst kein Internet-Recht, damit nichts Getipptes das Handy verlassen kann; deshalb sendet eine eigene App den Ton.\n\nObtainium: Updates kommen automatisch.\nAPK direkt: Updates von Hand.</string>
+    <string name="mboard_voice_install_obtainium">Obtainium</string>
+    <string name="mboard_voice_install_apk">APK direkt</string>
+    <string name="mboard_voice_obtainium_missing">Obtainium ist nicht installiert: erst Obtainium installieren oder „APK direkt“ wählen</string>
     <string name="mboard_voice_summary_microphone">Mikrofon-Recht fehlt; tippen erteilt es</string>
 
     <string name="mboard_voice_hint_pin">↑ fixieren</string>

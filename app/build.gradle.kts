@@ -59,6 +59,12 @@ android {
             initWith(getByName("release"))
             applicationIdSuffix = ".beta"
         }
+        // MBOARD: Sprechen (Rechte + Schalter) aus src/release auch in der Test-App.
+        //     WHY nicht src/main: debug ist anders signiert, die Zusatz-App ließe sich dort ohnehin nicht verbinden.
+        sourceSets.getByName("beta") {
+            manifest.srcFile("src/release/AndroidManifest.xml")
+            res.srcDir("src/release/res")
+        }
         create("nouserlib") { // same as release, but does not allow the user to provide a library
             isMinifyEnabled = true
             isShrinkResources = false

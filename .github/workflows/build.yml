@@ -1,4 +1,4 @@
-# Baut die signierte APK und veröffentlicht sie als Release (Quelle für Obtainium und den Direkt-Download in der README).
+# Baut die signierten APKs (Tastatur + Zusatz-App „MBoard Sprechen“) und veröffentlicht sie als Release (Quelle für Obtainium und den Direkt-Download in der README).
 # WHY bei jedem Push auf main: Pushes kommen nur, wenn eine neue Version erscheinen soll; von Hand: Actions → Build → Run workflow.
 name: Build
 
@@ -23,16 +23,17 @@ jobs:
     concurrency:
       group: release
       cancel-in-progress: false
+    # WHY Aktionen auf Commit festgelegt: im Job liegen Schlüssel und Schreibrecht; ein verschobener Tag liefe sonst mit ihnen (Update: neuen Commit des Tags eintragen)
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up JDK
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           java-version: '17'
           distribution: 'temurin'
 
-      - uses: gradle/actions/setup-gradle@v3
+      - uses: gradle/actions/setup-gradle@d9c87d481d55275bb5441eef3fe0e46805f9ef70 # v3
 
       # WHY Abbruch statt Debug-Schlüssel: eine anders signierte APK ließe sich nicht als Update installieren.
       # WHY Schlüssel und Bau in einem Schritt: trap löscht den Schlüssel auch bei Fehlschlag.
@@ -52,7 +53,19 @@ jobs:
           MBOARD_SOURCE_COMMIT=$(cat mboard_source_commit)
           export MBOARD_SOURCE_COMMIT
           chmod +x gradlew
-          ./gradlew :mboard-core:test assembleRelease
+          # WHY assembleRelease ohne Modul: baut auch :mboard-voice (gleicher Schlüssel, sonst erkennen sich die beiden Apps nicht)
+          ./gradlew :mboard-core:test :mboard-voice-core:test assembleRelease
+
+      # INVARIANT: die Tastatur hat nie INTERNET (Projektregel).  WHY am fertigen APK: eine Bibliothek kann das Recht im eigenen Manifest mitbringen
+      - name: Tastatur ohne Internet-Berechtigung
+        run: |
+          aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | tail -1)
+          permissions=$("$aapt2" dump permissions app/build/outputs/apk/release/*.apk)
+          echo "$permissions"
+          if echo "$permissions" | grep -q 'android\.permission\.INTERNET'; then
+            echo "::error::MBoard verlangt INTERNET; das darf nur „MBoard Sprechen“."
+            exit 1
+          fi
 
       - name: Release
         env:
@@ -60,6 +73,8 @@ jobs:
         run: |
           apk=$(ls app/build/outputs/apk/release/*.apk)
           version=$(basename "$apk" -release.apk | sed 's/^MBoard_//')
-          # WHY fester Name: der Link .../releases/latest/download/MBoard.apk bleibt immer gleich.
+          # WHY feste Namen: die Links .../releases/latest/download/MBoard.apk und MBoard-Sprechen.apk bleiben immer gleich;
+          #     Obtainium unterscheidet die beiden Apps am Namen (Filter in den Links der README).
           mv "$apk" MBoard.apk
-          gh release create "v$version" MBoard.apk --target "$GITHUB_SHA" --title "MBoard $version" --notes "MBoard $version" --latest
+          mv mboard-voice/build/outputs/apk/release/*.apk MBoard-Sprechen.apk
+          gh release create "v$version" MBoard.apk MBoard-Sprechen.apk --target "$GITHUB_SHA" --title "MBoard $version" --notes "MBoard $version.  Obtainium: Filter MBoard[.]apk$ für MBoard, MBoard-Sprechen für MBoard Sprechen (README)." --latest

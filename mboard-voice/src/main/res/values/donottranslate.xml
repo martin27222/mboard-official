@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WHY nur Deutsch: wie die eigenen Einstellungen der Tastatur (donottranslate-mboard.xml) -->
+<resources>
+    <string name="app_name">MBoard Sprechen</string>
+
+    <string name="home_intro">Enter-Taste halten, sprechen, loslassen: der Ton geht an den ersten Eintrag der Liste (Anbieter im Netz oder lokales Modell), der Text kommt zurück ins Textfeld.</string>
+    <string name="home_ready">Bereit · %s</string>
+    <string name="home_missing_provider">Anbieter fehlt</string>
+    <string name="home_not_ready">Schlüssel oder Modell fehlt</string>
+    <string name="home_models">Lokale Modelle</string>
+    <string name="home_prompts">Prompts</string>
+    <string name="home_licences">Lizenzen</string>
+    <string name="home_privacy">Gesendet wird nur, was je Aufnahme gesprochen wird, dazu der Prompt. Text aus dem Textfeld bleibt auf dem Gerät. Schlüssel liegen verschlüsselt auf diesem Gerät.</string>
+
+    <string name="step_speech">Sprache zu Text</string>
+    <string name="step_speech_hint">Schreibt den Ton als Text auf. Der oberste Eintrag ist zuerst dran, bei einem Fehler der nächste. Nach einem lokalen Fehler ein Anbieter im Netz nur, wenn unter „Lokale Modelle“ erlaubt.</string>
+    <string name="step_form">Text formen</string>
+    <string name="step_form_hint">Formt den Text nach dem gewählten Prompt. Der oberste Eintrag ist zuerst dran, bei einem Fehler der nächste. Nach einem lokalen Fehler ein Anbieter im Netz nur, wenn unter „Lokale Modelle“ erlaubt.</string>
+    <string name="key_missing">Schlüssel fehlt</string>
+    <string name="add_local">Lokal hinzufügen: %s</string>
+    <string name="local_row">auf dem Gerät</string>
+    <string name="local_row_missing">auf dem Gerät · Modell fehlt</string>
+    <string name="local_entry_hint">Rechnet auf diesem Gerät: Ton und Text bleiben hier. Das Modell wird unter „Lokale Modelle“ geladen.</string>
+    <string name="local_entry_unknown">Dieses Modell kennt die App nicht mehr. Eintrag entfernen.</string>
+
+    <string name="models_hint">Ein lokales Modell rechnet auf diesem Gerät, auch ohne Netz. Nach dem Laden in der Liste „Sprache zu Text“ auf „Lokal hinzufügen“ tippen und nach oben ziehen.</string>
+    <string name="model_info">%1$s · %2$d MB · Lizenz %3$s</string>
+    <string name="model_missing">Nicht geladen</string>
+    <string name="model_part">Teilweise geladen: %1$d von %2$d MB</string>
+    <string name="model_waiting">Wartet …</string>
+    <string name="model_running">Lädt: %1$d von %2$d MB</string>
+    <string name="model_ready">Geladen und geprüft</string>
+    <string name="model_load">Laden</string>
+    <string name="model_resume">Fortsetzen</string>
+    <string name="model_delete">Löschen</string>
+    <string name="model_delete_question">„%1$s“ löschen? Neu laden kostet %2$d MB.</string>
+    <string name="model_busy">Wird gerade benutzt. Nach dem Diktat erneut löschen</string>
+    <string name="model_add">Modell hinzufügen</string>
+    <string name="model_add_warning">Nur Modelle aus vertrauenswürdigen Quellen hinzufügen. Die Dateien liest nativer Code (sherpa-onnx): eine präparierte Datei kann über eine Lücke darin die App übernehmen, samt gespeicherter Anbieter-Schlüssel.</string>
+    <string name="model_add_run">Prüfen und hinzufügen</string>
+    <string name="model_add_running">Prüft …</string>
+    <string name="model_kind">Art</string>
+    <string name="kind_parakeet">Parakeet (sherpa-onnx, Sprache zu Text)</string>
+    <string name="source_hub">Hugging Face</string>
+    <string name="source_folder">Andere HTTPS-Adresse</string>
+    <string name="field_hub">Hugging Face</string>
+    <string name="field_hub_hint">owner/repo oder https://huggingface.co/owner/repo, optional …/tree/Commit. Größe und SHA-256 liest die App selbst</string>
+    <string name="field_folder">Adresse des Ordners</string>
+    <string name="field_folder_hint">Beginnt mit https://; jede Datei liegt darunter</string>
+    <string name="field_file">Dateiname</string>
+    <string name="field_sha256">SHA-256</string>
+    <string name="licence_unknown">nicht angegeben</string>
+    <string name="model_remove_question">„%s“ entfernen? Die Dateien und die Einträge „Lokal“ dazu werden gelöscht.</string>
+    <string name="model_broken">Laden beendete die App: Modell passt nicht, oder die App wurde beim Laden beendet</string>
+    <string name="model_retry">Erneut versuchen</string>
+    <string name="lookup_address">Adresse in falscher Form oder nicht huggingface.co</string>
+    <string name="lookup_name">Name fehlt oder ist zu lang</string>
+    <string name="lookup_sha256">Jede SHA-256 hat 64 Zeichen aus 0–9 und a–f</string>
+    <string name="lookup_not_found">Nicht gefunden: Repo, Commit oder Datei fehlt, oder Repo ist privat</string>
+    <string name="lookup_gated">Repo nur mit Anmeldung bei Hugging Face; geht nicht</string>
+    <string name="lookup_kind">Eine Datei für diese Art fehlt oder heißt anders</string>
+    <string name="lookup_too_big">Zu groß: höchstens %d MB</string>
+    <string name="lookup_checksum">Datei passt nicht zur Prüfsumme der Quelle</string>
+    <string name="lookup_answer">Antwort der Quelle unlesbar</string>
+    <string name="model_metered_question">Mobile Daten: %d MB laden?</string>
+    <string name="download_network">Abgebrochen: keine Verbindung. „Fortsetzen“ lädt ab der Stelle weiter</string>
+    <string name="download_server">Quelle antwortet nicht mit dem Modell. Später erneut</string>
+    <string name="download_space">Zu wenig Speicher frei: %d MB frei nötig</string>
+    <string name="download_checksum">Datei passt nicht zur Prüfsumme und wurde gelöscht. Erneut laden</string>
+    <string name="download_busy">Modell rechnet oder lädt gerade</string>
+    <string name="cloud_after_local">Wenn lokal scheitert: Cloud nutzen</string>
+    <string name="cloud_after_local_hint">Aus: nach einem lokalen Fehler bleiben Ton und Text auf dem Gerät.</string>
+    <string name="add_provider">Anbieter hinzufügen</string>
+    <string name="new_provider">Neuer Anbieter</string>
+
+    <string name="field_name">Name</string>
+    <string name="field_address">Adresse</string>
+    <string name="field_address_hint">Beginnt mit https://, endet meist mit /v1</string>
+    <string name="field_model">Modell</string>
+    <string name="field_key">Schlüssel</string>
+    <string name="field_key_kept">Gespeichert. Nur zum Ersetzen neu eintragen</string>
+    <string name="fault_name">Name: 1 bis %d Zeichen in einer Zeile</string>
+    <string name="fault_address">Adresse: vollständig, mit https://</string>
+    <string name="fault_model">Modell: 1 bis %d Zeichen in einer Zeile</string>
+    <string name="fault_key">Schlüssel: nur Zeichen ohne Leerzeichen und Umlaute</string>
+    <string name="fault_key_needed">Schlüssel fehlt</string>
+    <string name="fault_key_host">Neue Adresse: Schlüssel neu eintragen. Der gespeicherte gilt nur für die bisherige</string>
+    <string name="test">Testen</string>
+    <string name="testing">Test läuft …</string>
+    <string name="test_ok">Schlüssel gilt. Das Modell zeigt sich erst beim ersten Diktat</string>
+
+    <string name="tested_ok">Letzter Test: Schlüssel gilt</string>
+    <string name="tested_failed">Letzter Test: fehlgeschlagen</string>
+
+    <string name="prompts_hint">Loslassen, ➤ und Enter senden Rohtext. Ein Prompt formt nur nach Tipp auf seinen Knopf hinter „Stil:“; die Reihenfolge ist die der Knöpfe.</string>
+    <string name="prompt_literal">Wörtlich, ohne „Text formen“</string>
+    <string name="add_prompt">Prompt hinzufügen</string>
+    <string name="new_prompt">Neuer Prompt</string>
+    <string name="field_text">Text</string>
+    <string name="field_text_hint">Leer: der Text kommt wörtlich ins Textfeld</string>
+    <string name="fault_text">Text: höchstens %d Zeichen</string>
+
+    <string name="save">Speichern</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="remove">Entfernen</string>
+    <string name="remove_question">„%s“ entfernen?</string>
+    <string name="back">Zurück</string>
+    <string name="move">Ziehen: Reihenfolge ändern</string>
+    <string name="list_unreadable">Liste nicht lesbar. Mit der Vorgabe geht es weiter; eigene Einträge gehen dabei verloren, bei Anbietern auch alle Schlüssel.</string>
+    <string name="list_failed">Liste gerade nicht lesbar. App schließen und neu öffnen</string>
+    <string name="load_preset">Vorgabe laden</string>
+    <string name="not_saved">Nicht gespeichert (Fehler %s). Erneut speichern</string>
+    <string name="not_changed">Nicht gespeichert (Fehler %s)</string>
+
+    <string name="failure_network">keine Verbindung</string>
+    <string name="failure_timeout">keine Antwort innerhalb der Frist</string>
+    <string name="failure_key">Schlüssel abgelehnt</string>
+    <string name="failure_busy">Limit erreicht oder kein Guthaben</string>
+    <string name="failure_refused">Anfrage abgelehnt, Adresse und Modell prüfen</string>
+    <string name="failure_server">Störung beim Anbieter</string>
+    <string name="failure_answer">Antwort unlesbar</string>
+    <string name="failure_cut">Antwort unvollständig</string>
+    <string name="failure_model">lokales Modell fehlt oder lässt sich nicht laden</string>
+    <string name="failure_skipped">nicht gefragt, „Wenn lokal scheitert: Cloud nutzen“ ist aus</string>
+    <string name="reason_no_provider">Kein Anbieter mit Schlüssel für „%s“</string>
+    <string name="reason_no_audio">Aufnahme leer oder zu groß</string>
+    <string name="reason_too_long">Text zu lang</string>
+    <string name="reason_prompt_gone">Prompt wurde entfernt</string>
+    <string name="reason_internal">Interner Fehler (%s)</string>
+
+    <string name="licences_text">MBoard Sprechen: GPL-3.0\ngithub.com/martin27222/mboard-official\n\nEnthalten, alle Apache-2.0:\nAndroidX und Jetpack Compose (Google)\nKotlin, kotlinx.coroutines, kotlinx.serialization (JetBrains)\nReorderable (Calvin Liang)\nMaterial Symbols (Google)\nsherpa-onnx (Xiaomi Corporation, k2-fsa)\n\nEnthalten, MIT:\nONNX Runtime (Microsoft), Text unten\n\nGeladen auf Wunsch, nicht enthalten:\nParakeet TDT 0.6B v3 (NVIDIA), CC-BY-4.0, creativecommons.org/licenses/by/4.0, umgewandelt von sherpa-onnx</string>
+</resources>

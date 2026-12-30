@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grün gibt es im Farbschema des Systems nicht; Werte wie KundenDB -->
+<resources>
+    <color name="tested_ok">#81C784</color>
+</resources>

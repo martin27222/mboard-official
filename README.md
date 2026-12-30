@@ -5,14 +5,25 @@
 
 ## Installieren
 
-| | Link |
-|---|---|
-| **Obtainium** (empfohlen, Updates kommen automatisch) | [In Obtainium hinzufügen](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/martin27222/mboard-official) |
-| **APK direkt** (neueste Version) | [MBoard.apk herunterladen](https://github.com/martin27222/mboard-official/releases/latest/download/MBoard.apk) |
-| **Echtheit prüfen** mit [AppVerifier](https://github.com/soupslurpr/AppVerifier) | Text unten kopieren und an AppVerifier teilen |
+| | MBoard (Tastatur) | MBoard Sprechen (optional) |
+|---|---|---|
+| **Obtainium** (empfohlen, Updates kommen automatisch) | [In Obtainium hinzufügen](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.martin27222.mboard%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmartin27222%2Fmboard-official%22%2C%22author%22%3A%22martin27222%22%2C%22name%22%3A%22MBoard%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22MBoard%5B.%5Dapk%24%5C%22%7D%22%7D) | [In Obtainium hinzufügen](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.martin27222.mboard.voice%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmartin27222%2Fmboard-official%22%2C%22author%22%3A%22martin27222%22%2C%22name%22%3A%22MBoard%20Sprechen%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22MBoard-Sprechen%5C%22%7D%22%7D) |
+| **APK direkt** (neueste Version, Updates von Hand) | [MBoard.apk](https://github.com/martin27222/mboard-official/releases/latest/download/MBoard.apk) | [MBoard-Sprechen.apk](https://github.com/martin27222/mboard-official/releases/latest/download/MBoard-Sprechen.apk) |
+| **QR-Code** (am PC lesen, mit dem Handy scannen) | <img src="art/install/qr_obtainium_mboard.svg" width="140" alt="QR-Code: MBoard in Obtainium"> | <img src="art/install/qr_obtainium_sprechen.svg" width="140" alt="QR-Code: MBoard Sprechen in Obtainium"> |
+
+**Sprechen statt tippen** (optional): Enter halten und sprechen; ein Anbieter im Netz oder ein Modell auf dem Handy macht Text daraus.  Dafür gibt es die Zusatz-App „MBoard Sprechen“, weil die Tastatur bewusst kein Internet-Recht hat: so kann nichts Getipptes das Handy verlassen.  MBoard zeigt den Weg auch selbst: Einstellungen → „Sprechen statt tippen“.
+
+**MBoard schon über Obtainium installiert?**  Ein Release enthält jetzt zwei APKs.  In Obtainium bei MBoard: Einstellungen der App → „APKs nach regulärem Ausdruck filtern“ → `MBoard[.]apk$` eintragen.  Oder MBoard dort löschen und über den Link oben neu hinzufügen (die App selbst bleibt installiert).
+
+**Echtheit prüfen** mit [AppVerifier](https://github.com/soupslurpr/AppVerifier): Text unten kopieren und an AppVerifier teilen (beide Apps haben denselben Schlüssel).
 
 ```
 io.github.martin27222.mboard
+8C:CD:8C:B8:E0:4D:85:3D:15:69:46:66:E2:97:B0:93:26:8D:05:25:AA:7C:20:FF:DE:9A:7C:B6:52:7C:17:E3
+```
+
+```
+io.github.martin27222.mboard.voice
 8C:CD:8C:B8:E0:4D:85:3D:15:69:46:66:E2:97:B0:93:26:8D:05:25:AA:7C:20:FF:DE:9A:7C:B6:52:7C:17:E3
 ```
 
@@ -116,6 +127,7 @@ Das Getippte stehen zu lassen, liegt in allen Fällen unter 0,1 %.  Gerechnet wi
 ## Privatsphäre
 
 - Die App hat **keine Internet-Berechtigung**. Alles Gelernte bleibt auf dem Gerät.
+- Nur die Zusatz-App „MBoard Sprechen“ hat Internet. Sie bekommt nur, was gesprochen wird, nie Getipptes. Mit einem Modell auf dem Handy geht es nach dem einmaligen Laden ganz ohne Internet; nur ein Tipp auf „Stil“ schickt den Text an den dafür eingestellten Anbieter.
 - Gelerntes kann exportiert und wieder eingespielt werden, z. B. beim Handywechsel.
 - Jede Funktion lässt sich einzeln ausschalten (Einstellungen → „Persönliche Autokorrektur“).
 
@@ -137,14 +149,25 @@ Das Getippte stehen zu lassen, liegt in allen Fällen unter 0,1 %.  Gerechnet wi
 
 ## Install
 
-| | Link |
-|---|---|
-| **Obtainium** (recommended, updates arrive automatically) | [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/martin27222/mboard-official) |
-| **APK directly** (latest version) | [Download MBoard.apk](https://github.com/martin27222/mboard-official/releases/latest/download/MBoard.apk) |
-| **Verify authenticity** with [AppVerifier](https://github.com/soupslurpr/AppVerifier) | Copy the text below and share it to AppVerifier |
+| | MBoard (keyboard) | MBoard Sprechen (optional) |
+|---|---|---|
+| **Obtainium** (recommended, updates arrive automatically) | [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.martin27222.mboard%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmartin27222%2Fmboard-official%22%2C%22author%22%3A%22martin27222%22%2C%22name%22%3A%22MBoard%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22MBoard%5B.%5Dapk%24%5C%22%7D%22%7D) | [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.martin27222.mboard.voice%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmartin27222%2Fmboard-official%22%2C%22author%22%3A%22martin27222%22%2C%22name%22%3A%22MBoard%20Sprechen%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22MBoard-Sprechen%5C%22%7D%22%7D) |
+| **APK directly** (latest version, manual updates) | [MBoard.apk](https://github.com/martin27222/mboard-official/releases/latest/download/MBoard.apk) | [MBoard-Sprechen.apk](https://github.com/martin27222/mboard-official/releases/latest/download/MBoard-Sprechen.apk) |
+| **QR code** (read on a PC, scan with the phone) | <img src="art/install/qr_obtainium_mboard.svg" width="140" alt="QR code: MBoard in Obtainium"> | <img src="art/install/qr_obtainium_sprechen.svg" width="140" alt="QR code: MBoard Sprechen in Obtainium"> |
+
+**Speak instead of typing** (optional): hold Enter and speak; a provider on the internet or a model on the phone turns it into text.  This needs the companion app "MBoard Sprechen", because the keyboard deliberately has no internet permission: that way nothing typed can leave the phone.  MBoard also shows the way itself: Settings → "Sprechen statt tippen".
+
+**MBoard already installed via Obtainium?**  A release now contains two APKs.  In Obtainium, for MBoard: app settings → "Filter APKs by regular expression" → enter `MBoard[.]apk$`.  Or remove MBoard there and add it again via the link above (the app itself stays installed).
+
+**Verify authenticity** with [AppVerifier](https://github.com/soupslurpr/AppVerifier): copy the text below and share it to AppVerifier (both apps use the same key).
 
 ```
 io.github.martin27222.mboard
+8C:CD:8C:B8:E0:4D:85:3D:15:69:46:66:E2:97:B0:93:26:8D:05:25:AA:7C:20:FF:DE:9A:7C:B6:52:7C:17:E3
+```
+
+```
+io.github.martin27222.mboard.voice
 8C:CD:8C:B8:E0:4D:85:3D:15:69:46:66:E2:97:B0:93:26:8D:05:25:AA:7C:20:FF:DE:9A:7C:B6:52:7C:17:E3
 ```
 
@@ -250,6 +273,7 @@ Leaving the typed word as it is is below 0.1% in all cases.  Calculated as in th
 ## Privacy
 
 - The app has **no internet permission**. Everything it learns stays on the device.
+- Only the companion app "MBoard Sprechen" has internet. It receives only what is spoken, never anything typed. With a model on the phone it works without any internet after the one-time download; only tapping "Stil" (style) sends the text to the provider set up for it.
 - What it has learned can be exported and imported again, e.g. when switching phones.
 - Every feature can be switched off on its own (Settings → "Persönliche Autokorrektur").
 
