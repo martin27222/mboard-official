@@ -7,11 +7,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="io.github.martin27222.mboard.voice.permission.TRANSCRIBE" />
+    <uses-permission android:name="${mboardVoicePackage}.permission.TRANSCRIBE" />
 
     <!-- WHY: ab Android 11 sieht eine App andere nur, wenn sie sie hier nennt -->
     <queries>
-        <package android:name="io.github.martin27222.mboard.voice" />
+        <package android:name="${mboardVoicePackage}" />
     </queries>
 
     <!-- WHY: RECORD_AUDIO verlangt sonst stillschweigend ein Mikrofon; tippen geht auch ohne -->

@@ -98,7 +98,7 @@ class VoiceServiceTest {
         val data: Bundle = answers.single().second
         assertEquals(VoiceContract.VERSION, data.getInt(VoiceContract.KEY_VERSION))
         assertContentEquals(arrayOf("sauber"), data.getStringArray(VoiceContract.KEY_PROMPT_IDS))
-        assertContentEquals(arrayOf("Sauber"), data.getStringArray(VoiceContract.KEY_PROMPT_NAMES))
+        assertContentEquals(arrayOf("Clean"), data.getStringArray(VoiceContract.KEY_PROMPT_NAMES))
         assertEquals(false, data.getBoolean(VoiceContract.KEY_READY))
     }
 
@@ -127,7 +127,7 @@ class VoiceServiceTest {
         assertEquals(Outcome.PROMPT_GONE, outcomeOf(answers[3]))
         assertTrue((answers - answers[3]).all { outcomeOf(it) == Outcome.FAILED })
         assertTrue(answers.all { !it.second.getString(VoiceContract.KEY_REASON).isNullOrEmpty() })
-        assertEquals("Kein Anbieter mit Schlüssel für „Sprache zu Text“", answers[4].second.getString(VoiceContract.KEY_REASON))
+        assertEquals("No provider with a key for “Speech to text”", answers[4].second.getString(VoiceContract.KEY_REASON))
         assertEquals(answers[4].second.getString(VoiceContract.KEY_REASON), answers[7].second.getString(VoiceContract.KEY_REASON))
     }
 

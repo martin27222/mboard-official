@@ -1,4 +1,4 @@
-// Zusatz-App „MBoard Sprechen“: hält Internet, Anbieter, Schlüssel und Prompts, damit die Tastatur ohne Internet bleibt.
+// Zusatz-App „MBoard Voice“: hält Internet, Anbieter, Schlüssel und Prompts, damit die Tastatur ohne Internet bleibt.
 import java.net.URI
 import java.security.MessageDigest
 
@@ -37,7 +37,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "io.github.martin27222.mboard.voice" // gleich VoiceContract.PACKAGE; später nicht änderbar ohne Neuinstallation
+        applicationId = "io.github.martin27222.mboard.voice" // gleich MBOARD_VOICE_PACKAGE in app/build.gradle.kts; später nicht änderbar ohne Neuinstallation
         minSdk = 26
         targetSdk = 37
         versionCode = 1
@@ -71,6 +71,12 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+        // „MBoard Voice beta“ für die Test-App „MBoard beta“: wie release, eigene Paket-ID (= MBOARD_VOICE_PACKAGE der beta in app/build.gradle.kts).
+        //     WHY: beta und mboard-official zählen getrennt; mit einer Paket-ID scheiterte der Wechsel der Quelle als Downgrade.
+        create("beta") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".beta"
         }
     }
 

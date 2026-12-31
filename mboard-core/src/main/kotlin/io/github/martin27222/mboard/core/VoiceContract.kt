@@ -1,10 +1,10 @@
-// WHAT: Vertrag zwischen der Tastatur und der Zusatz-App „MBoard Sprechen“: Dienst, Nachrichten, Schlüssel der Felder, Grenzen.
+// WHAT: Vertrag zwischen der Tastatur und der Zusatz-App „MBoard Voice“: Dienst, Nachrichten, Schlüssel der Felder, Grenzen.
 // WHY: hier statt in der Zusatz-App: beide Seiten übersetzen gegen dieselbe Datei, und die Tastatur baut auch ohne die Zusatz-App.
 package io.github.martin27222.mboard.core
 
 object VoiceContract {
-    const val PACKAGE = "io.github.martin27222.mboard.voice"
-    const val SERVICE = "$PACKAGE.VoiceService"
+    /** Klasse des Dienstes; das Paket hängt an der Bau-Art (MBOARD_VOICE_PACKAGE in app/build.gradle.kts).  WHY fest: der Namespace der Zusatz-App ist in beta und release gleich. */
+    const val SERVICE = "io.github.martin27222.mboard.voice.VoiceService"
 
     /** Bei jeder unverträglichen Änderung erhöhen.  WHY: beide Apps werden einzeln aktualisiert. */
     const val VERSION = 2

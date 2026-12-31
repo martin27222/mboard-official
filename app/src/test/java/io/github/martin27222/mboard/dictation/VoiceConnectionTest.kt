@@ -15,6 +15,7 @@ import android.os.Messenger
 import android.os.ParcelFileDescriptor
 import androidx.core.os.bundleOf
 import androidx.test.core.app.ApplicationProvider
+import helium314.keyboard.latin.BuildConfig
 import io.github.martin27222.mboard.core.VoiceContract
 import io.github.martin27222.mboard.core.VoiceContract.Outcome
 import io.github.martin27222.mboard.core.VoicePrompt
@@ -77,7 +78,7 @@ class VoiceConnectionTest : VoiceConnection.Listener {
 
     override fun onResult(job: Int, outcome: Outcome, text: String, reason: String) = Unit.also { events += "$job $outcome '$text' '$reason'" }
 
-    private val name = ComponentName(VoiceContract.PACKAGE, VoiceContract.SERVICE)
+    private val name = ComponentName(BuildConfig.MBOARD_VOICE_PACKAGE, VoiceContract.SERVICE)
 
     private fun idle() = shadowOf(Looper.getMainLooper()).idle()
 

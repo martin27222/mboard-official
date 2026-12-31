@@ -19,6 +19,7 @@ import helium314.keyboard.ShadowInputMethodService
 import helium314.keyboard.ShadowLocaleManagerCompat
 import helium314.keyboard.keyboard.Key
 import helium314.keyboard.keyboard.MainKeyboardView
+import helium314.keyboard.latin.BuildConfig
 import helium314.keyboard.latin.LatinIME
 import helium314.keyboard.latin.ShadowFacilitator2
 import helium314.keyboard.latin.ShadowKeyboardSwitcher
@@ -64,7 +65,7 @@ class VoiceControllerTest {
         CompanionShadow.answer = PackageManager.SIGNATURE_MATCH
         shadowOf(app).grantPermissions(Manifest.permission.RECORD_AUDIO)
         val service = Messenger(Handler(Looper.getMainLooper()) { true }) // schweigt; Antworten gibt der Test
-        shadowOf(app).setComponentNameAndServiceForBindService(ComponentName(VoiceContract.PACKAGE, VoiceContract.SERVICE), service.binder)
+        shadowOf(app).setComponentNameAndServiceForBindService(ComponentName(BuildConfig.MBOARD_VOICE_PACKAGE, VoiceContract.SERVICE), service.binder)
         audio.parentFile?.deleteRecursively()
         controller.attach(ime, FrameLayout(ime))
     }

@@ -1,4 +1,4 @@
-// Kern der Zusatz-App „MBoard Sprechen“: Anbieter-Listen, Aufrufe, Rangfolge, Prompts.
+// Kern der Zusatz-App „MBoard Voice“: Anbieter-Listen, Aufrufe, Rangfolge, Prompts.
 // WHY eigenes JVM-Modul: Tests laufen in Sekunden ohne Android gegen einen lokalen HTTPS-Server (`./gradlew :mboard-voice-core:test`).
 plugins {
     id("org.jetbrains.kotlin.jvm")

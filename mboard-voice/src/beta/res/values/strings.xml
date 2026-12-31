@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-License-Identifier: GPL-3.0-only
+    Bau-Art beta: Name neben „MBoard Voice“ (mboard-voice/build.gradle.kts).
+-->
+<resources>
+    <string name="app_name" translatable="false">MBoard Voice beta</string>
+</resources>

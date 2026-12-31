@@ -23,6 +23,8 @@ android {
             versionCode = versionCode!! * 1000 + build
             versionName = "$versionName-mboard.$build-$commit"
         }
+        // MBOARD: Paket der Zusatz-App „MBoard Voice“; beta überschreibt es (README_MBOARD_SPRECHEN.md).
+        mboardVoicePackage("io.github.martin27222.mboard.voice")
         ndk {
             abiFilters.clear()
             // MBOARD: nur arm64 (upstream: armeabi-v7a, arm64-v8a, x86, x86_64).  WHY: alle Zielgeräte arm64, APK -1,3 MB, C++-Bau 1 statt 4×
@@ -58,6 +60,7 @@ android {
         create("beta") {
             initWith(getByName("release"))
             applicationIdSuffix = ".beta"
+            mboardVoicePackage("io.github.martin27222.mboard.voice.beta") // MBOARD: „MBoard Voice beta“ (mboard-voice/build.gradle.kts)
         }
         // MBOARD: Sprechen (Rechte + Schalter) aus src/release auch in der Test-App.
         //     WHY nicht src/main: debug ist anders signiert, die Zusatz-App ließe sich dort ohnehin nicht verbinden.
@@ -189,4 +192,11 @@ dependencies {
     testImplementation("org.robolectric:robolectric:4.16.1")
     testImplementation("androidx.test:runner:1.7.0")
     testImplementation("androidx.test:core:1.7.0")
+}
+
+// MBOARD: Paket der Zusatz-App für Manifest (${mboardVoicePackage}) und Code (BuildConfig.MBOARD_VOICE_PACKAGE).
+//     WHY eine Stelle je Bau-Art: Rechte, Sichtbarkeit und Verbindung zeigen sonst auf verschiedene Apps.
+fun com.android.build.api.dsl.VariantDimension.mboardVoicePackage(id: String) {
+    manifestPlaceholders["mboardVoicePackage"] = id
+    buildConfigField("String", "MBOARD_VOICE_PACKAGE", "\"$id\"")
 }

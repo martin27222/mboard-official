@@ -1,4 +1,4 @@
-// WHAT: Verbindung der Tastatur zum Dienst der Zusatz-App „MBoard Sprechen“ (VoiceContract): verbinden, Prompts holen, Ton senden, Antwort empfangen.
+// WHAT: Verbindung der Tastatur zum Dienst der Zusatz-App „MBoard Voice“ (VoiceContract): verbinden, Prompts holen, Ton senden, Antwort empfangen.
 // WHY: die Tastatur hat kein Internet; der Ton geht nur an die App mit derselben Signatur, sonst nirgendhin.
 package io.github.martin27222.mboard.dictation
 
@@ -16,6 +16,7 @@ import android.os.Messenger
 import android.os.ParcelFileDescriptor
 import android.os.RemoteException
 import androidx.core.os.bundleOf
+import helium314.keyboard.latin.BuildConfig
 import io.github.martin27222.mboard.core.VoiceContract
 import io.github.martin27222.mboard.core.VoiceContract.Outcome
 import io.github.martin27222.mboard.core.VoicePrompt
@@ -58,7 +59,7 @@ class VoiceConnection(private val context: Context, private val listener: Listen
     }
 
     private fun bind(next: Link): Boolean {
-        val intent = Intent().setComponent(ComponentName(VoiceContract.PACKAGE, VoiceContract.SERVICE))
+        val intent = Intent().setComponent(ComponentName(BuildConfig.MBOARD_VOICE_PACKAGE, VoiceContract.SERVICE))
         return try {
             context.bindService(intent, next, BIND_FLAGS)
         } catch (_: SecurityException) {

@@ -7,7 +7,7 @@
 
     <!-- Den Dienst rufen nur Apps mit derselben Signatur (die Tastatur); VoiceService prüft die Signatur zusätzlich je Nachricht. -->
     <permission
-        android:name="io.github.martin27222.mboard.voice.permission.TRANSCRIBE"
+        android:name="${applicationId}.permission.TRANSCRIBE"
         android:protectionLevel="signature" />
 
     <!-- WHY allowBackup=false und leere Regeln: Schlüssel und Prompts verlassen das Gerät nicht; ab Android 12 gilt für den Umzug auf ein neues Gerät nur die Datei -->
@@ -24,7 +24,7 @@
 
         <service
             android:name=".VoiceService"
-            android:permission="io.github.martin27222.mboard.voice.permission.TRANSCRIBE"
+            android:permission="${applicationId}.permission.TRANSCRIBE"
             android:exported="true" />
 
         <!-- WHY configChanges: ein getippter Schlüssel soll beim Drehen bleiben, aber nie in den gesicherten Zustand der Seite gelangen -->

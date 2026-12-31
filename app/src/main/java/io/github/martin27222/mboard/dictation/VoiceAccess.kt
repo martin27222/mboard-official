@@ -10,18 +10,18 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import androidx.annotation.StringRes
 import helium314.keyboard.compat.isDeviceLocked
+import helium314.keyboard.latin.BuildConfig
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.permissions.PermissionsUtil
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.prefs
-import io.github.martin27222.mboard.core.VoiceContract
 
 object VoiceAccess {
     private const val PREF_MICROPHONE_ASKED = "mboard_voice_microphone_asked"
 
     /** WHY Signatur statt nur „installiert“: sonst bekäme eine fremde App mit diesem Paketnamen den Ton. */
     fun hasCompanion(context: Context): Boolean =
-        context.packageManager.checkSignatures(context.packageName, VoiceContract.PACKAGE) == PackageManager.SIGNATURE_MATCH
+        context.packageManager.checkSignatures(context.packageName, BuildConfig.MBOARD_VOICE_PACKAGE) == PackageManager.SIGNATURE_MATCH
 
     fun hasMicrophone(context: Context): Boolean =
         PermissionsUtil.checkAllPermissionsGranted(context, Manifest.permission.RECORD_AUDIO)
@@ -38,7 +38,7 @@ object VoiceAccess {
     }
 
     fun openCompanion(context: Context) {
-        context.packageManager.getLaunchIntentForPackage(VoiceContract.PACKAGE)?.let { open(context, it) }
+        context.packageManager.getLaunchIntentForPackage(BuildConfig.MBOARD_VOICE_PACKAGE)?.let { open(context, it) }
     }
 
     fun openDownload(context: Context) {
@@ -49,7 +49,7 @@ object VoiceAccess {
         openUrl(context, R.string.mboard_voice_apk_url)
     }
 
-    /** Legt „MBoard Sprechen“ in Obtainium an (mit Filter).  false = Obtainium fehlt.  WHY nur ein Link: installieren tut Obtainium, die Tastatur braucht dafür kein Internet. */
+    /** Legt „MBoard Voice“ in Obtainium an (mit Filter).  false = Obtainium fehlt.  WHY nur ein Link: installieren tut Obtainium, die Tastatur braucht dafür kein Internet. */
     fun addToObtainium(context: Context): Boolean = openUrl(context, R.string.mboard_voice_obtainium_url)
 
     private fun openUrl(context: Context, @StringRes url: Int): Boolean =

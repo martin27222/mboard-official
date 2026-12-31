@@ -1,4 +1,4 @@
-# Baut die signierten APKs (Tastatur + Zusatz-App „MBoard Sprechen“) und veröffentlicht sie als Release (Quelle für Obtainium und den Direkt-Download in der README).
+# Baut die signierten APKs (Tastatur + Zusatz-App „MBoard Voice“) und veröffentlicht sie als Release (Quelle für Obtainium und den Direkt-Download in der README).
 # WHY bei jedem Push auf main: Pushes kommen nur, wenn eine neue Version erscheinen soll; von Hand: Actions → Build → Run workflow.
 name: Build
 
@@ -63,7 +63,7 @@ jobs:
           permissions=$("$aapt2" dump permissions app/build/outputs/apk/release/*.apk)
           echo "$permissions"
           if echo "$permissions" | grep -q 'android\.permission\.INTERNET'; then
-            echo "::error::MBoard verlangt INTERNET; das darf nur „MBoard Sprechen“."
+            echo "::error::MBoard verlangt INTERNET; das darf nur „MBoard Voice“."
             exit 1
           fi
 
@@ -73,8 +73,8 @@ jobs:
         run: |
           apk=$(ls app/build/outputs/apk/release/*.apk)
           version=$(basename "$apk" -release.apk | sed 's/^MBoard_//')
-          # WHY feste Namen: die Links .../releases/latest/download/MBoard.apk und MBoard-Sprechen.apk bleiben immer gleich;
+          # WHY feste Namen: die Links .../releases/latest/download/MBoard.apk und MBoard-Voice.apk bleiben immer gleich;
           #     Obtainium unterscheidet die beiden Apps am Namen (Filter in den Links der README).
           mv "$apk" MBoard.apk
-          mv mboard-voice/build/outputs/apk/release/*.apk MBoard-Sprechen.apk
-          gh release create "v$version" MBoard.apk MBoard-Sprechen.apk --target "$GITHUB_SHA" --title "MBoard $version" --notes "MBoard $version.  Obtainium: Filter MBoard[.]apk$ für MBoard, MBoard-Sprechen für MBoard Sprechen (README)." --latest
+          mv mboard-voice/build/outputs/apk/release/*.apk MBoard-Voice.apk
+          gh release create "v$version" MBoard.apk MBoard-Voice.apk --target "$GITHUB_SHA" --title "MBoard $version" --notes "MBoard $version.  Obtainium: Filter MBoard[.]apk$ für MBoard, MBoard-Voice für MBoard Voice (README)." --latest

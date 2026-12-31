@@ -8,4 +8,10 @@
     <string name="mboard_build_marker" translatable="false">beta</string>
     <string name="ime_settings" translatable="false">MBoard beta Settings</string>
 
+    <!-- MBOARD: Test-App spricht mit „MBoard Voice beta“ (eigene Paket-ID, Release im privaten Repo; README_MBOARD_SPRECHEN.md).
+         WHY privates Repo: nur dort liegt MBoard-Voice-beta.apk; Download braucht Anmeldung, Obtainium den GitHub-Token -->
+    <string name="mboard_voice_download_url" translatable="false">https://github.com/martin27222/MBoard/releases/latest</string>
+    <string name="mboard_voice_apk_url" translatable="false">https://github.com/martin27222/MBoard/releases/latest/download/MBoard-Voice-beta.apk</string>
+    <string name="mboard_voice_obtainium_url" translatable="false" formatted="false">obtainium://app/%7B%22id%22%3A%22io.github.martin27222.mboard.voice.beta%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmartin27222%2FMBoard%22%2C%22author%22%3A%22martin27222%22%2C%22name%22%3A%22MBoard%20Voice%20beta%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22MBoard-Voice-beta%5C%22%7D%22%7D</string>
+
 </resources>
