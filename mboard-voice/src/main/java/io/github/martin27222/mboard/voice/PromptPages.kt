@@ -1,4 +1,4 @@
-// WHAT: Seiten der Prompts: Liste (Reihenfolge = Knöpfe „Stil:“ der Tastatur) und ein Prompt mit Name und Text.
+// WHAT: Seiten der Prompts: Liste (Reihenfolge = Knöpfe „Style:“ der Tastatur) und ein Prompt mit Name und Text.
 // WHY: Ziehen bestimmt die Reihenfolge der Knöpfe ohne eigene Einstellung; ohne Stil sendet die Tastatur Rohtext.
 package io.github.martin27222.mboard.voice
 

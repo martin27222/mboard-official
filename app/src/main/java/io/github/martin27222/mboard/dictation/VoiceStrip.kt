@@ -80,7 +80,7 @@ class VoiceStrip(context: Context, private val taps: Taps) : LinearLayout(contex
         for (action in actionsOf(state)) addView(button(iconOf(action, state) ?: context.getString(nameOf(action)), nameOf(action)) { taps.onAction(action) })
     }
 
-    /** ✕ | Pegel, Dauer | Stil: Prompts | ➤ (Rohtext).  WHY „Stil:“: zeigt, dass diese Knöpfe formen und ➤ nicht (Nutzer 2026-12-30). */
+    /** ✕ | Pegel, Dauer | Style: Prompts | ➤ (Rohtext).  WHY „Style:“: zeigt, dass diese Knöpfe formen und ➤ nicht (Nutzer 2026-12-30). */
     private fun buildPinned(prompts: List<VoicePrompt>) {
         label.isClickable = false
         addView(button(DISCARD_ICON, R.string.mboard_voice_discard) { taps.onAction(VoiceAction.DISCARD) })

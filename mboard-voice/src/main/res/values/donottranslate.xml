@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- WHY nur Englisch: eine Sprache genügt für die Zusatz-App (Nutzer 2026-12-31); Knöpfe der Tastatur stehen hier im Original („Stil:“) -->
+<!-- WHY nur Englisch: eine Sprache genügt für die Zusatz-App (Nutzer 2026-12-31) -->
 <resources>
     <string name="app_name">MBoard Voice</string>
 
@@ -92,7 +92,7 @@
     <string name="tested_ok">Last test: key is valid</string>
     <string name="tested_failed">Last test: failed</string>
 
-    <string name="prompts_hint">Letting go, ➤ and Enter send raw text. A prompt shapes the text only after a tap on its button behind “Stil:”; the order is the order of the buttons.</string>
+    <string name="prompts_hint">Letting go, ➤ and Enter send raw text. A prompt shapes the text only after a tap on its button behind “Style:”; the order is the order of the buttons.</string>
     <string name="prompt_literal">Verbatim, without “Shape text”</string>
     <string name="add_prompt">Add prompt</string>
     <string name="new_prompt">New prompt</string>

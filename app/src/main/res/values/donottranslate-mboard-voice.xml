@@ -43,7 +43,7 @@
     <string name="mboard_voice_undo_impossible">Text wurde geändert, Rückgängig nicht möglich</string>
 
     <string name="mboard_voice_send_raw">Rohtext senden</string>
-    <string name="mboard_voice_style">Stil:</string>
+    <string name="mboard_voice_style">Style:</string>
     <string name="mboard_voice_discard">Verwerfen</string>
     <string name="mboard_voice_stop">Umwandlung anhalten</string>
     <string name="mboard_voice_retry">Erneut</string>

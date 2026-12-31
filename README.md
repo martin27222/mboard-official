@@ -127,7 +127,7 @@ Das Getippte stehen zu lassen, liegt in allen Fällen unter 0,1 %.  Gerechnet wi
 ## Privatsphäre
 
 - Die App hat **keine Internet-Berechtigung**. Alles Gelernte bleibt auf dem Gerät.
-- Nur die Zusatz-App „MBoard Voice“ hat Internet. Sie bekommt nur, was gesprochen wird, nie Getipptes. Mit einem Modell auf dem Handy geht es nach dem einmaligen Laden ganz ohne Internet; nur ein Tipp auf „Stil“ schickt den Text an den dafür eingestellten Anbieter.
+- Nur die Zusatz-App „MBoard Voice“ hat Internet. Sie bekommt nur, was gesprochen wird, nie Getipptes. Mit einem Modell auf dem Handy geht es nach dem einmaligen Laden ganz ohne Internet; nur ein Tipp auf „Style“ schickt den Text an den dafür eingestellten Anbieter.
 - Gelerntes kann exportiert und wieder eingespielt werden, z. B. beim Handywechsel.
 - Jede Funktion lässt sich einzeln ausschalten (Einstellungen → „Persönliche Autokorrektur“).
 
@@ -273,7 +273,7 @@ Leaving the typed word as it is is below 0.1% in all cases.  Calculated as in th
 ## Privacy
 
 - The app has **no internet permission**. Everything it learns stays on the device.
-- Only the companion app "MBoard Voice" has internet. It receives only what is spoken, never anything typed. With a model on the phone it works without any internet after the one-time download; only tapping "Stil" (style) sends the text to the provider set up for it.
+- Only the companion app "MBoard Voice" has internet. It receives only what is spoken, never anything typed. With a model on the phone it works without any internet after the one-time download; only tapping "Style" sends the text to the provider set up for it.
 - What it has learned can be exported and imported again, e.g. when switching phones.
 - Every feature can be switched off on its own (Settings → "Persönliche Autokorrektur").
 

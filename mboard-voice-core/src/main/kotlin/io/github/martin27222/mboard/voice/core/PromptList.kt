@@ -1,4 +1,4 @@
-// WHAT: Die Prompts (Name, Text); die Reihenfolge ist die der Knöpfe „Stil:“ in der Tastatur.
+// WHAT: Die Prompts (Name, Text); die Reihenfolge ist die der Knöpfe „Style:“ in der Tastatur.
 // WHY: leerer Text = „wörtlich“, der Schritt Formen entfällt; so braucht es keinen eigenen Schalter.
 package io.github.martin27222.mboard.voice.core
 
