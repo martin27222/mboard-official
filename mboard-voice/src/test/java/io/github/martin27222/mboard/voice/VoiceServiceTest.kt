@@ -92,13 +92,14 @@ class VoiceServiceTest {
     }
 
     @Test
-    fun `prompts in order, not ready without a key`() {
+    fun `no prompts and not ready without a key`() {
+        // WHY geändert (Nutzer 2026-12-31): ohne Anbieter fürs Formen keine Knöpfe „Style:“; Reihenfolge mit Schlüssel prüft VoiceStoreTest
         ask(VoiceContract.ASK_PROMPTS)
         await(1)
         val data: Bundle = answers.single().second
         assertEquals(VoiceContract.VERSION, data.getInt(VoiceContract.KEY_VERSION))
-        assertContentEquals(arrayOf("sauber"), data.getStringArray(VoiceContract.KEY_PROMPT_IDS))
-        assertContentEquals(arrayOf("Clean"), data.getStringArray(VoiceContract.KEY_PROMPT_NAMES))
+        assertContentEquals(emptyArray(), data.getStringArray(VoiceContract.KEY_PROMPT_IDS))
+        assertContentEquals(emptyArray(), data.getStringArray(VoiceContract.KEY_PROMPT_NAMES))
         assertEquals(false, data.getBoolean(VoiceContract.KEY_READY))
     }
 

@@ -63,3 +63,6 @@ fun VoiceStore.firstUsable(step: ProviderStep, local: LocalEngines): ProviderEnt
     }
     return null
 }
+
+/** Prompts für die Knöpfe „Style:“ der Tastatur: leer, solange kein Eintrag unter „Text formen“ rechnen kann.  WHY: ein Knopf ohne Anbieter fürs Formen scheitert immer (Nutzer 2026-12-31). */
+fun VoiceStore.offeredPrompts(local: LocalEngines): List<Prompt> = if (firstUsable(ProviderStep.FORM, local) != null) prompts() else emptyList()

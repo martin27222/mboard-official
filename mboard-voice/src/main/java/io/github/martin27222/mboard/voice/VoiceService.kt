@@ -23,6 +23,7 @@ import io.github.martin27222.mboard.voice.core.ProviderStep
 import io.github.martin27222.mboard.voice.core.VoiceJob
 import io.github.martin27222.mboard.voice.core.VoiceOutcome
 import io.github.martin27222.mboard.voice.core.firstUsable
+import io.github.martin27222.mboard.voice.core.offeredPrompts
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.util.concurrent.ExecutorService
@@ -98,7 +99,7 @@ class VoiceService : Service() {
     private fun sendPrompts(replyTo: Messenger) {
         val store = app.store
         val (prompts: List<Prompt>, ready: Boolean) = try {
-            store.prompts() to (store.firstUsable(ProviderStep.SPEECH, app.local) != null)
+            store.offeredPrompts(app.local) to (store.firstUsable(ProviderStep.SPEECH, app.local) != null)
         } catch (_: Exception) {
             emptyList<Prompt>() to false // WHY: unlesbare Liste = nicht eingerichtet; die Seite der App zeigt den Grund
         }

@@ -214,4 +214,16 @@ class VoiceStoreTest {
         store.orderProviders(ProviderStep.SPEECH, listOf("preset-speech", "l1"))
         assertEquals("preset-speech", store.firstUsable(ProviderStep.SPEECH, local)?.id)
     }
+
+    @Test
+    fun `prompts are offered only when a form entry can run`() {
+        val none = object : LocalEngines {
+            override fun isReady(entry: ProviderEntry.Local, step: ProviderStep): Boolean = false
+            override fun of(entry: ProviderEntry.Local, step: ProviderStep): Engine = error("not used")
+        }
+        store.saveProvider(ProviderStep.SPEECH, testProviders.speech.single() as ProviderEntry.Remote, "sk-1")
+        assertEquals(emptyList(), store.offeredPrompts(none), "Schlüssel nur für Sprache zu Text")
+        store.saveProvider(ProviderStep.FORM, testProviders.form.single() as ProviderEntry.Remote, "sk-2")
+        assertEquals(listOf("sauber", "woertlich"), store.offeredPrompts(none).map { it.id })
+    }
 }
