@@ -41,11 +41,14 @@ class DeviceCasesTest {
             "auf" to 190, "dem" to 186, "unter" to 165,
             // Protokoll 2026-12-24: Fernbedienung 0,000495 % (eigenes DE f 133, Fernsehen f 166, fernsehen f 132, hier − 38 wie oben)
             "Fernbedienung" to 95, "Fernsehen" to 128, "fernsehen" to 94,
+            // Protokolle 2027-01-01: und 2,00 %, auch 0,969 %, Leerzeichen 6,82e-5 %; ohne Protokoll: aber ≈ 0,4 %, zwar ≈ 0,05 % (nur als Paar belegt)
+            "und" to 210, "auch" to 199, "aber" to 186, "zwar" to 156, "Leerzeichen" to 58,
         ),
         // EN eigenes Wörterbuch: "the" f 254 (Anker 4 %), "and" ≈ 2,5 %
         "en" to mapOf("the" to 254, "and" to 247, "I" to 231, "don't" to 219, "won't" to 193),
         // Paar im eigenen DE f 213 = 0,19 %
-        ngrams = mapOf("de" to mapOf("Wir brauchen" to 175)),
+        // Protokoll 2027-01-01: "und zwar" 0,479 % nach Wort davor
+        ngrams = mapOf("de" to mapOf("Wir brauchen" to 175, "und zwar" to 189)),
     )
 
     /** Wortpaar-Tabelle der App (`word_pairs_de.tsv`, 2026-12-22) für die hier benutzten Paare: "wir brauchen" 1,07^−62 = 1,5 %. */
@@ -496,4 +499,81 @@ class DeviceCasesTest {
         core.onFieldChanged()
         assertEquals(Decision.Correct("sondern"), core.decide(typed, dicts))
     }
+
+    @Test fun keyPositionCountsForResumedWord() {
+        // Gerät 2027-01-01: "undzwar" wieder aufgenommen -> "und war"; ohne Tastenlage zählte "z statt Leerzeichen" wie eine Nachbartaste
+        // eigene Punkte wie im Protokoll (dort N 21.800, hier 6.600)
+        val core: MBoardCore = deviceCore(mapOf("und" to 592.33, "zwar" to 7.18, "war" to 45.79))
+        val resumed: TouchInput = touchAt("undzwar", emptyMap())
+        assertEquals(Decision.Correct("und zwar"), core.explain("undzwar", "und war", "und zwar", touch = resumed))
+        // so vor der Änderung (Tastenlage fehlte ganz)
+        assertEquals(Decision.Correct("und war"), core.explain("undzwar", "und war", "und zwar"))
+    }
+
+    @Test fun wrongOwnWordsLoseOnceDeleted() {
+        // Gerät 2027-01-01: "auvy" -> eigenes "auvh" (Paar "aber auvh"), "leerEichen" -> eigenes "LeerEichen"; Nutzer löscht beide Wörter
+        // eigene Punkte wie im Protokoll: auch 316,58 (Paar 13,62), auvh 1,78 (Paar 1,78), Leerzeichen 12,12, LeerEichen 0,87
+        val own: Map<String, Double> = mapOf("auch" to 316.58, "Leerzeichen" to 12.12)
+        val learned: MBoardCore = deviceCore(own + mapOf("auvh" to 1.78, "LeerEichen" to 0.87))
+        learned.pairs.add("aber", "auch", 13.62, 0L, config.halfLifeDays)
+        learned.pairs.add("aber", "auvh", 1.78, 0L, config.halfLifeDays)
+        assertEquals(Decision.Correct("auvh"), learned.explain("auvy", "auch", prev = "aber", touch = touchAt("auvy", emptyMap())))
+        assertEquals(Decision.Correct("LeerEichen"), learned.explain("leerEichen", "Leerzeichen", touch = touchAt("leerEichen", emptyMap())))
+        val core: MBoardCore = deviceCore(own)
+        core.pairs.add("aber", "auch", 13.62, 0L, config.halfLifeDays)
+        assertEquals(Decision.Correct("auch"), core.explain("auvy", "auch", prev = "aber", touch = touchAt("auvy", emptyMap())))
+        assertEquals(Decision.Correct("Leerzeichen"), core.explain("leerEichen", "Leerzeichen", touch = touchAt("leerEichen", emptyMap())))
+    }
+
+    @Test fun editedRevertedWordLearnsOnlyFinalForm() {
+        // Gerät 2027-01-01: "Lübecknel" -> "Lübeck el" zurückgeholt (Punkt), zu "Lübecknél" bearbeitet -> wieder "Lübecknel" (Vorgabe Nutzer:
+        //     gelernt wird die zuletzt übernommene Form)
+        val core: MBoardCore = deviceCore(emptyMap())
+        core.autoCorrectAndRevert("Lübecknel", "Lübeck el")
+        assertTrue(core.words.scoreAt("Lübecknel", 0L, config.halfLifeDays) > 0.0)
+        assertEquals(Decision.KeepTyped, core.decide(input("Lübecknél", suggestions = listOf("Lübecknel")).copy(resumed = true), dicts))
+        assertEquals(0.0, core.words.scoreAt("Lübecknel", 0L, config.halfLifeDays))
+        core.commit("Lübecknél", "Lübecknél")
+        assertTrue(core.words.scoreAt("Lübecknél", 0L, config.halfLifeDays) > 0.0)
+        assertEquals(0.0, core.words.scoreAt("Lübecknel", 0L, config.halfLifeDays))
+    }
+
+    @Test fun revertedWordEditedAndBackKeepsItsPoints() {
+        // Gegenprüfung PR 255, Befund 1: zurückgeholt, "x" angehängt und gelöscht, übernommen -> Punkt bleibt, das nächste "aondern" bleibt stehen
+        val core: MBoardCore = deviceCore(mapOf("sondern" to 5.0))
+        val typed: DecisionInput = input("aondern", suggestions = listOf("sondern"), textToCursor = "ich aondern")
+        assertEquals(Decision.Correct("sondern"), core.decide(typed, dicts))
+        core.autoCorrectAndRevert("aondern", "sondern")
+        val points: Double = core.words.scoreAt("aondern", 0L, config.halfLifeDays)
+        core.decide(typed, dicts)
+        core.decide(input("aondernx", suggestions = listOf("sondern"), textToCursor = "ich aondernx"), dicts)
+        assertEquals(0.0, core.words.scoreAt("aondern", 0L, config.halfLifeDays))
+        core.decide(typed, dicts)
+        assertEquals(points, core.words.scoreAt("aondern", 0L, config.halfLifeDays), 1e-9)
+        core.commit("aondern", "aondern")
+        core.onFieldChanged()
+        assertEquals(Decision.KeepTyped, core.decide(input("aondern", suggestions = listOf("sondern")), dicts))
+    }
+
+    @Test fun otherWordElsewhereDoesNotEditRevertedWord() {
+        // Gegenprüfung PR 255, Befund 2: zurückgeholt, Cursor in ein anderes Wort (wieder aufgenommen, übernommen) -> Punkt bleibt
+        val core: MBoardCore = deviceCore(mapOf("sondern" to 5.0))
+        core.autoCorrectAndRevert("aondern", "sondern")
+        val points: Double = core.words.scoreAt("aondern", 0L, config.halfLifeDays)
+        core.decide(input("aondern", suggestions = listOf("sondern"), textToCursor = "nicht ich aondern"), dicts)
+        core.decide(input("nicht", textToCursor = "nicht").copy(resumed = true), dicts)
+        assertEquals(points, core.words.scoreAt("aondern", 0L, config.halfLifeDays), 1e-9)
+        core.commit("nicht", "nicht")
+        assertEquals(points, core.words.scoreAt("aondern", 0L, config.halfLifeDays), 1e-9)
+        core.onFieldChanged()
+        assertEquals(Decision.KeepTyped, core.decide(input("aondern", suggestions = listOf("sondern")), dicts))
+    }
+
+    @Test fun missingLetterInShortFirstWordOfMissingSpaceIsSplit() {
+        // Gerät 2027-01-01 (Fall 7): "unzwar" -> "zwar"; "und zwar" braucht 2 Fehler (d fehlt + Leerzeichen fehlt), die Trennung berichtigte den
+        //     2-Buchstaben-Teil "un" nicht.  Eigene Punkte wie im Protokoll von "undzwar"
+        val core: MBoardCore = deviceCore(mapOf("und" to 592.33, "zwar" to 7.18, "war" to 45.79))
+        assertEquals(Decision.Correct("und zwar"), core.explain("unzwar", "zwar", touch = touchAt("unzwar", emptyMap())))
+    }
 }
+

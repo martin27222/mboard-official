@@ -22,10 +22,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import io.github.martin27222.mboard.voice.core.LocalModel
 import io.github.martin27222.mboard.voice.core.Prompt
 import io.github.martin27222.mboard.voice.core.ProviderEntry
 import io.github.martin27222.mboard.voice.core.ProviderStep
 import io.github.martin27222.mboard.voice.core.firstUsable
+import io.github.martin27222.mboard.voice.core.statesOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -75,16 +77,23 @@ private fun pageOf(step: ProviderStep, row: ProviderRow?): Page = when (val entr
 /** Zeile der Übersicht mit dem Stand dahinter, z.B. Name des ersten nutzbaren Anbieters oder was fehlt. */
 private class Status(val title: Int, val page: Page, val hint: String?)
 
-private fun statusOf(app: VoiceApp): List<Status> = ProviderStep.entries.map { step ->
-    val missing: Int = if (app.store.providers().of(step).isEmpty()) R.string.home_missing_provider else R.string.home_not_ready
-    val first: String? = app.store.firstUsable(step, app.local)?.name
-    Status(titleOf(step), Page.Providers(step), first?.let { app.getString(R.string.home_ready, it) } ?: app.getString(missing))
-} + Status(R.string.home_prompts, Page.Prompts, app.store.prompts().joinToString(" · ") { it.name }) + modelsStatus(app)
+/**
+ * Ohne Modell für „Speech to text“ steht der Weg dorthin oben.  WHY: lokal ist der einfachste Weg, ohne Schlüssel und ohne Netz beim Diktat (Nutzer 2026-12-31).
+ * Blockiert (liest Dateien).
+ */
+private fun statusOf(app: VoiceApp): List<Status> {
+    val ready: List<LocalModel> = app.local.usable().filter { app.local.isUsable(it) }
+    val steps: List<Status> = ProviderStep.entries.map { stepStatus(app, it) } + Status(R.string.home_prompts, Page.Prompts, app.store.prompts().joinToString(" · ") { it.name })
+    return if (ready.none { it.step == ProviderStep.SPEECH }) listOf(Status(R.string.home_get_model, Page.Models, app.getString(R.string.home_get_model_hint))) + steps
+    else steps + Status(R.string.home_models, Page.Models, ready.joinToString(" · ") { it.title })
+}
 
-/** Geladene Modelle, z.B. „Parakeet TDT 0.6B v3“, sonst „Nicht geladen“. */
-private fun modelsStatus(app: VoiceApp): Status {
-    val ready: List<String> = app.local.usable().filter { app.local.files.isReady(it) }.map { it.title }
-    return Status(R.string.home_models, Page.Models, ready.joinToString(" · ").ifEmpty { app.getString(R.string.model_missing) })
+/** z.B. „Ready · Parakeet“, sonst was den Einträgen fehlt (wie in der Leiste der Tastatur). */
+private fun stepStatus(app: VoiceApp, step: ProviderStep): Status {
+    val first: String? = app.store.firstUsable(step, app.local)?.name
+    val hint: String = first?.let { app.getString(R.string.home_ready, it) }
+        ?: gapsOf(app, app.store.statesOf(step, app.local)) ?: app.getString(R.string.home_missing_provider)
+    return Status(titleOf(step), Page.Providers(step), hint)
 }
 
 // Liste nicht gelesen: ohne Stand; die Seite dahinter sagt, was hilft
@@ -93,7 +102,7 @@ private val plainRows: List<Status> = ProviderStep.entries.map { Status(titleOf(
 
 @Composable
 private fun HomePage(app: VoiceApp, open: (Page) -> Unit) {
-    val loaded: Loaded<List<Status>> by rememberLoaded(0) { statusOf(app) }
+    val loaded: Loaded<List<Status>> by rememberLoaded(app.loads.completed) { statusOf(app) }
     PageFrame(stringResource(R.string.app_name), onBack = null) { modifier ->
         Column(modifier.verticalScroll(rememberScrollState())) {
             HintText(stringResource(R.string.home_intro), Modifier.padding(pagePadding))

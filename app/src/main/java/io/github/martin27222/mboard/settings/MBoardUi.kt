@@ -56,13 +56,16 @@ fun NumberPreference(
     default: Double,
     range: ClosedFloatingPointRange<Double>,
     description: String? = null,
+    info: String? = null,
     onChanged: () -> Unit,
 ) {
     val prefs = LocalContext.current.prefs()
     var showDialog by rememberSaveable { mutableStateOf(false) }
     var value by remember { mutableStateOf(MBoardPrefs.number(prefs, key, default)) }
-    Preference(name = name, onClick = { showDialog = true }, description = description) {
-        Text(formatNumber(value))
+    WithInfo(info) {
+        Preference(name = name, onClick = { showDialog = true }, description = description) {
+            Text(formatNumber(value))
+        }
     }
     if (showDialog) {
         TextInputDialog(
@@ -95,25 +98,21 @@ data class NumberSetting(
     val default: Double,
     val range: ClosedFloatingPointRange<Double>,
     val summaryId: Int,
+    /** Lange Erklärung hinter ⓘ; null = Kurzsatz genügt. */
+    val infoId: Int? = null,
 )
 
 /**
- * Aufklappbare Gruppe „Feinheiten“ mit den Zahlen eines Blocks; zu Beginn zu, Zeile darunter: wie viele vom Standard abweichen.
- * WHY: Zahlen ändert man selten, sie machten die Seite lang (UX_FORMS.md „Settings“: Seltenes zuklappen, mit Stand in einer Zeile).
- * WHY rememberSaveable statt Einstellung: bleibt offen beim Wechsel auf eine Unterseite und zurück; nach Neustart wieder zu = ruhige Seite,
- *     und kein zusätzlicher Schlüssel im Einstellungs-Export.
- */
-/**
- * Schalter mit ⓘ daneben: Tippen öffnet [info] als Dialog.  WHY ⓘ statt Text darunter: lange Erklärung nimmt sonst dauerhaft Platz
- * (UX_SOFT X2).  WHY ⓘ hinter dem Schalter: der Schalter des Originals hat keinen Platz neben der Beschriftung.
+ * [content] mit ⓘ rechts daneben, falls [info] gesetzt: Tippen öffnet [info] als Dialog.
+ * WHY ⓘ statt Text darunter: lange Erklärung nimmt sonst dauerhaft Platz (UX_SOFT X2; Vorgabe Nutzer 2026-12-31: sichtbar ein kurzer Satz).
+ * WHY rechts daneben: die Zeilen des Originals haben keinen Platz neben der Beschriftung.
  */
 @Composable
-fun InfoSwitchPreference(name: String, key: String, default: Boolean, info: String, onCheckedChange: (Boolean) -> Unit) {
+fun WithInfo(info: String?, content: @Composable () -> Unit) {
+    if (info == null) return content()
     var showInfo: Boolean by rememberSaveable { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.weight(1f)) {
-            SwitchPreference(name = name, key = key, default = default, onCheckedChange = onCheckedChange)
-        }
+        Box(Modifier.weight(1f)) { content() }
         IconButton(onClick = { showInfo = true }) {
             Text(text = "ⓘ", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -121,6 +120,20 @@ fun InfoSwitchPreference(name: String, key: String, default: Boolean, info: Stri
     if (showInfo) InfoDialog(info) { showInfo = false }
 }
 
+/** Schalter mit kurzem Satz darunter und langer Erklärung [info] hinter ⓘ ([WithInfo]). */
+@Composable
+fun InfoSwitchPreference(name: String, key: String, default: Boolean, description: String, info: String, onCheckedChange: (Boolean) -> Unit = {}) {
+    WithInfo(info) {
+        SwitchPreference(name = name, key = key, default = default, description = description, onCheckedChange = onCheckedChange)
+    }
+}
+
+/**
+ * Aufklappbare Gruppe „Feinheiten“ mit den Zahlen eines Blocks; zu Beginn zu, Zeile darunter: wie viele vom Standard abweichen.
+ * WHY: Zahlen ändert man selten, sie machten die Seite lang (UX_FORMS.md „Settings“: Seltenes zuklappen, mit Stand in einer Zeile).
+ * WHY rememberSaveable statt Einstellung: bleibt offen beim Wechsel auf eine Unterseite und zurück; nach Neustart wieder zu = ruhige Seite,
+ *     und kein zusätzlicher Schlüssel im Einstellungs-Export.
+ */
 @Composable
 fun FineTuning(numbers: List<NumberSetting>, onChanged: () -> Unit) {
     val prefs = LocalContext.current.prefs()
@@ -139,7 +152,7 @@ fun FineTuning(numbers: List<NumberSetting>, onChanged: () -> Unit) {
     }
     if (expanded) {
         numbers.forEach { n ->
-            NumberPreference(stringResource(n.nameId), n.key, n.default, n.range, stringResource(n.summaryId)) {
+            NumberPreference(stringResource(n.nameId), n.key, n.default, n.range, stringResource(n.summaryId), n.infoId?.let { stringResource(it) }) {
                 version++
                 onChanged()
             }

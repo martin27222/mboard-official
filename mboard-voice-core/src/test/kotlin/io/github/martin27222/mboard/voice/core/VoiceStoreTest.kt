@@ -179,6 +179,19 @@ class VoiceStoreTest {
     }
 
     @Test
+    fun `a downloaded model goes first, once, an existing entry moves up`() {
+        val model = LocalModel("parakeet-v3", "Parakeet", ModelKind.PARAKEET, null, "https://example.org/m/", emptyList())
+        store.putLocalFirst(model)
+        val added: ProviderEntry = store.providers().speech.first()
+        assertEquals(ProviderEntry.Local(added.id, "Parakeet", "parakeet-v3"), added)
+        assertEquals(testProviders.speech, store.providers().speech.drop(1))
+        store.orderProviders(ProviderStep.SPEECH, listOf(testProviders.speech.single().id))
+        store.putLocalFirst(model)
+        assertEquals(listOf(added) + testProviders.speech, store.providers().speech, "kein zweiter Eintrag, wieder oben")
+        assertEquals(testProviders.form, store.providers().form)
+    }
+
+    @Test
     fun `strict form of local entries and the switch`() {
         listOf(
             """{"v":1,"speech":[{"id":"a","kind":"lokal","name":"n","model":"m"}],"form":[]}""",
@@ -208,6 +221,7 @@ class VoiceStoreTest {
         ready.clear()
         store.saveProvider(ProviderStep.SPEECH, testProviders.speech.single() as ProviderEntry.Remote, "sk-1")
         assertNull(store.firstUsable(ProviderStep.SPEECH, local), "lokal oben fehlt, Cloud danach ist aus")
+        assertEquals(listOf(EntryGap.MODEL, EntryGap.CLOUD_OFF), store.statesOf(ProviderStep.SPEECH, local).map { it.gap })
         store.setCloudAfterLocal(true)
         assertEquals("preset-speech", store.firstUsable(ProviderStep.SPEECH, local)?.id)
         store.setCloudAfterLocal(false)

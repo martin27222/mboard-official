@@ -18,7 +18,7 @@ object VoiceContract {
     const val PROMPTS = 11
     const val RESULT = 12
 
-    /** PROMPTS: Kennungen und Namen gleicher Länge, Reihenfolge der Knöpfe; READY: ein Anbieter für Sprache zu Text hat einen Schlüssel. */
+    /** PROMPTS: Kennungen und Namen gleicher Länge, Reihenfolge der Knöpfe (leer = kein Anbieter fürs Formen); READY: ein Anbieter für Sprache zu Text kann rechnen; REASON (wie bei RESULT): was fehlt, wenn nicht READY. */
     const val KEY_VERSION = "version"
     const val KEY_PROMPT_IDS = "prompt_ids"
     const val KEY_PROMPT_NAMES = "prompt_names"

@@ -124,7 +124,7 @@ sealed interface Loaded<out T> {
 
 /** Liest im Hintergrund, erneut bei jedem neuen [version]. */
 @Composable
-fun <T> rememberLoaded(version: Int, read: () -> T): State<Loaded<T>> = produceState<Loaded<T>>(Loaded.Loading, version) {
+fun <T> rememberLoaded(version: Any, read: () -> T): State<Loaded<T>> = produceState<Loaded<T>>(Loaded.Loading, version) {
     value = withContext(Dispatchers.IO) { loadedOf(read) }
 }
 
@@ -139,14 +139,17 @@ internal fun <T> loadedOf(read: () -> T): Loaded<T> = try {
 /** Eine Liste und der Weg, sie zu ändern; [failures] zählt gescheiterte Änderungen. */
 class KeptList<T>(val loaded: Loaded<T>, val failures: Int, val change: (() -> Unit) -> Unit)
 
-/** Liest mit [read], nach jeder Änderung erneut.  Eine gescheiterte Änderung wird gemeldet.  WHY: voller Speicher beendete sonst die App. */
+/**
+ * Liest mit [read], nach jeder Änderung erneut, ebenso bei neuem [outside] (Änderung von außerhalb der Seite).  Eine gescheiterte Änderung wird gemeldet.
+ * WHY: voller Speicher beendete sonst die App.
+ */
 @Composable
-fun <T> rememberKeptList(read: () -> T): KeptList<T> {
+fun <T> rememberKeptList(outside: Int = 0, read: () -> T): KeptList<T> {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var version: Int by remember { mutableIntStateOf(0) }
     var failures: Int by remember { mutableIntStateOf(0) }
-    val loaded: Loaded<T> by rememberLoaded(version, read)
+    val loaded: Loaded<T> by rememberLoaded(version to outside, read)
     return KeptList(loaded, failures) { change ->
         scope.launch {
             val failure: Exception? = withContext(Dispatchers.IO) { failureOf(change) }

@@ -25,6 +25,7 @@ import helium314.keyboard.latin.ShadowFacilitator2
 import helium314.keyboard.latin.ShadowKeyboardSwitcher
 import helium314.keyboard.latin.common.Constants
 import io.github.martin27222.mboard.MBoardVoice
+import io.github.martin27222.mboard.core.Saved
 import io.github.martin27222.mboard.core.VoiceAction
 import io.github.martin27222.mboard.core.VoiceContract
 import io.github.martin27222.mboard.core.VoiceContract.Outcome
@@ -95,8 +96,8 @@ class VoiceControllerTest {
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
         audio.writeText("Ton") // Robolectric nimmt nichts auf
         controller.onRelease()
-        controller.onSaved(1, true)
-        controller.onServiceAnswer(VoiceContract.VERSION, true, listOf(VoicePrompt("a", "A")))
+        controller.onSaved(1, Saved.OK)
+        controller.onServiceAnswer(VoiceContract.VERSION, true, listOf(VoicePrompt("a", "A")), "")
     }
 
     @Test

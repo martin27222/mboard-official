@@ -61,7 +61,7 @@ private fun stepViewOf(app: VoiceApp, step: ProviderStep): StepView {
 
 @Composable
 fun ProvidersPage(app: VoiceApp, step: ProviderStep, onBack: () -> Unit, onOpen: (ProviderRow?) -> Unit) {
-    val list: KeptList<StepView> = rememberKeptList { stepViewOf(app, step) }
+    val list: KeptList<StepView> = rememberKeptList(app.loads.completed) { stepViewOf(app, step) }
     PageFrame(stringResource(titleOf(step)), onBack) { modifier ->
         when (val now = list.loaded) {
             Loaded.Loading -> Unit

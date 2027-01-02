@@ -6,6 +6,8 @@ import android.content.Context
 import androidx.annotation.StringRes
 import io.github.martin27222.mboard.voice.core.Attempt
 import io.github.martin27222.mboard.voice.core.DownloadFailure
+import io.github.martin27222.mboard.voice.core.EntryGap
+import io.github.martin27222.mboard.voice.core.EntryState
 import io.github.martin27222.mboard.voice.core.Failure
 import io.github.martin27222.mboard.voice.core.LookupFailure
 import io.github.martin27222.mboard.voice.core.ModelKind
@@ -53,6 +55,7 @@ fun textOf(failure: LookupFailure): Int = when (failure) {
 @StringRes
 fun titleOf(kind: ModelKind): Int = when (kind) {
     ModelKind.PARAKEET -> R.string.kind_parakeet
+    ModelKind.COHERE -> R.string.kind_cohere
 }
 
 @StringRes
@@ -60,6 +63,23 @@ fun titleOf(step: ProviderStep): Int = when (step) {
     ProviderStep.SPEECH -> R.string.step_speech
     ProviderStep.FORM -> R.string.step_form
 }
+
+@StringRes
+fun textOf(gap: EntryGap): Int = when (gap) {
+    EntryGap.KEY -> R.string.gap_key
+    EntryGap.MODEL -> R.string.failure_model // WHY: isReady ist auch bei kaputtem oder unbekanntem Modell false
+    EntryGap.CLOUD_OFF -> R.string.failure_skipped
+}
+
+/** Was [step] fehlt, z.B. „Speech to text: Parakeet: local model missing or cannot be loaded · OVHcloud: no key“; ohne Eintrag „No provider …“. */
+fun setupReasonOf(context: Context, states: List<EntryState>, step: ProviderStep): String {
+    val title: String = context.getString(titleOf(step))
+    return gapsOf(context, states)?.let { "$title: $it" } ?: context.getString(R.string.reason_no_provider, title)
+}
+
+/** Was den Einträgen fehlt, z.B. „Parakeet: local model missing or cannot be loaded · OVHcloud: no key“; null ohne Lücke.  WHY eine Stelle: Startseite und Leiste der Tastatur nennen denselben Grund. */
+fun gapsOf(context: Context, states: List<EntryState>): String? =
+    states.mapNotNull { state -> state.gap?.let { "${state.entry.name}: ${context.getString(textOf(it))}" } }.ifEmpty { null }?.joinToString(" · ")
 
 /** Alle gescheiterten Aufrufe eines Schritts, z.B. „OVHcloud: Schlüssel abgelehnt“. */
 fun reasonOf(context: Context, failed: List<Attempt>, step: ProviderStep): String =

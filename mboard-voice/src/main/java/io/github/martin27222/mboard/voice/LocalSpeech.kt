@@ -1,7 +1,8 @@
-// WHAT: Erkennt Sprache auf dem Gerät mit sherpa-onnx (Parakeet); hält höchstens ein geladenes Modell und belegt dessen Dateien so lange.
+// WHAT: Erkennt Sprache auf dem Gerät mit sherpa-onnx (Parakeet, Cohere); hält höchstens ein geladenes Modell und belegt dessen Dateien so lange.
 // WHY: ein Modell zur Zeit und Freigabe nach dem Auftrag: es belegt rund 1 GB Arbeitsspeicher (Messung Pixel 9a).
 package io.github.martin27222.mboard.voice
 
+import com.k2fsa.sherpa.onnx.OfflineCohereTranscribeModelConfig
 import com.k2fsa.sherpa.onnx.OfflineModelConfig
 import com.k2fsa.sherpa.onnx.OfflineRecognizer
 import com.k2fsa.sherpa.onnx.OfflineRecognizerConfig
@@ -75,6 +76,7 @@ class LocalSpeech(private val files: ModelFiles) {
     /** Ein Zweig je Art.  WHY `when` ohne `else`: eine neue Art bricht hier den Bau, bis sie ihre Konfiguration hat. */
     private fun configOf(model: LocalModel): OfflineRecognizerConfig = when (model.kind) {
         ModelKind.PARAKEET -> parakeetOf(model)
+        ModelKind.COHERE -> cohereOf(model)
     }
 
     /** Dateien in der Reihenfolge der Rollen von [ModelKind.PARAKEET]: encoder, decoder, joiner, tokens. */
@@ -87,6 +89,20 @@ class LocalSpeech(private val files: ModelFiles) {
                 numThreads = VoiceDefaults.LOCAL_THREADS,
                 provider = "cpu",
                 modelType = "nemo_transducer",
+            ),
+            decodingMethod = "greedy_search",
+        )
+    }
+
+    /** Dateien in der Reihenfolge der Rollen von [ModelKind.COHERE]: encoder, decoder, tokens.  WHY „auto“: kein Sprachfeld (mehrsprachig, Nutzer 2026-12-29). */
+    private fun cohereOf(model: LocalModel): OfflineRecognizerConfig {
+        fun path(role: Int): String = files.fileOf(model, model.fileOf(role)).path
+        return OfflineRecognizerConfig(
+            modelConfig = OfflineModelConfig(
+                cohereTranscribe = OfflineCohereTranscribeModelConfig(encoder = path(0), decoder = path(1), language = "auto"),
+                tokens = path(2),
+                numThreads = VoiceDefaults.LOCAL_THREADS,
+                provider = "cpu",
             ),
             decodingMethod = "greedy_search",
         )

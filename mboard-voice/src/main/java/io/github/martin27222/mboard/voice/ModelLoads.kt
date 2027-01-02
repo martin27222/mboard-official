@@ -4,11 +4,16 @@ package io.github.martin27222.mboard.voice
 
 import android.os.Handler
 import android.os.Looper
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.setValue
 import io.github.martin27222.mboard.voice.core.DownloadException
 import io.github.martin27222.mboard.voice.core.DownloadFailure
+import io.github.martin27222.mboard.voice.core.ListFormException
 import io.github.martin27222.mboard.voice.core.LocalModel
 import io.github.martin27222.mboard.voice.core.ModelDownload
+import java.io.IOException
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
@@ -20,9 +25,13 @@ sealed interface LoadState {
     data class Failed(val failure: DownloadFailure) : LoadState
 }
 
-/** Alle Aufrufe im Haupt-Thread.  [states] fehlt für ein Modell, das in diesem Prozess nicht geladen wurde. */
-class ModelLoads(private val download: ModelDownload) {
+/** Alle Aufrufe im Haupt-Thread.  [states] fehlt für ein Modell, das in diesem Prozess nicht geladen wurde.  [onLoaded] läuft im Hintergrund nach jedem fertigen Download. */
+class ModelLoads(private val download: ModelDownload, private val onLoaded: (LocalModel) -> Unit) {
     val states: MutableMap<String, LoadState> = mutableStateMapOf()
+
+    /** Zählt fertige Downloads.  WHY: [onLoaded] ändert die Anbieter-Liste; offene Seiten lesen sie daran neu, Ziehen mit alter Liste setzte „Lokal“ sonst ans Ende. */
+    var completed: Int by mutableIntStateOf(0)
+        private set
     private val main = Handler(Looper.getMainLooper())
     private val running = mutableMapOf<String, Future<*>>()
 
@@ -46,6 +55,7 @@ class ModelLoads(private val download: ModelDownload) {
     private fun fetch(model: LocalModel) {
         val end: LoadState? = try {
             download.fetch(model) { done, total -> post(model, LoadState.Running(done, total), finished = false) }
+            afterLoad(model)
             LoadState.Done
         } catch (_: InterruptedException) {
             null
@@ -57,9 +67,20 @@ class ModelLoads(private val download: ModelDownload) {
         if (end != null) post(model, end, finished = true)
     }
 
+    /** WHY Fehler hier nicht als Download-Fehler: das Modell liegt fertig da; die Startseite nennt dann, was „Speech to text“ fehlt. */
+    private fun afterLoad(model: LocalModel) = try {
+        onLoaded(model)
+    } catch (_: ListFormException) {
+        Unit // die Seite der Anbieter zeigt die unlesbare Liste und bietet die Vorgabe an
+    } catch (_: IOException) {
+        Unit
+    }
+
     private fun post(model: LocalModel, state: LoadState, finished: Boolean) = main.post {
         if (!isRunning(model)) return@post // inzwischen abgebrochen
         states[model.id] = state
-        if (finished) running.remove(model.id)
+        if (!finished) return@post
+        running.remove(model.id)
+        if (state == LoadState.Done) completed++
     }
 }

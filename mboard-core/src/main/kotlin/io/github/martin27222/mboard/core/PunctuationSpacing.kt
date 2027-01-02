@@ -6,10 +6,8 @@ object PunctuationSpacing {
     /** So viel Text vor dem Cursor wird für das passende öffnende Zeichen gelesen; steht es weiter vorn, bleibt das Leerzeichen. */
     const val LOOK_BEHIND_CHARS: Int = 500
 
+    /** WHY ohne ":" und ";": „Hallo :“ kann gewollt sein, dazu Smileys („:)“); sie bleiben, wo getippt (Vorgabe Nutzer 2027-01-01). */
     private const val SENTENCE_MARKS: String = ".,!?…"
-
-    /** WHY erst beim nächsten Leerzeichen: ":" und ";" beginnen auch Smileys ("Hallo :)", ":D"); ob es einer wird, zeigt erst das nächste Zeichen. */
-    private const val DELAYED_MARKS: String = ":;"
 
     /** Schließendes Zeichen -> öffnende, die es schließt.  Gleiches Zeichen auf beiden Seiten (") zählt über gerade/ungerade. */
     private val OPENING_OF: Map<Char, String> = mapOf(
@@ -24,10 +22,6 @@ object PunctuationSpacing {
         if (!endsWithWordAndSpace(textBeforeCursor)) return false
         return mark in SENTENCE_MARKS || OPENING_OF[mark]?.let { opening -> isOpen(mark, opening, textBeforeCursor) } == true
     }
-
-    /** [textBeforeCursor] endet mit "Wort :" bzw. "Wort ;", jetzt folgt ein Leerzeichen: das Zeichen rückt ans Wort ("Wort: "). */
-    fun movesDelayedMark(textBeforeCursor: CharSequence): Boolean =
-        textBeforeCursor.isNotEmpty() && textBeforeCursor.last() in DELAYED_MARKS && endsWithWordAndSpace(textBeforeCursor.dropLast(1))
 
     private fun endsWithWordAndSpace(text: CharSequence): Boolean {
         val last: Char = text.dropLast(1).lastOrNull() ?: return false

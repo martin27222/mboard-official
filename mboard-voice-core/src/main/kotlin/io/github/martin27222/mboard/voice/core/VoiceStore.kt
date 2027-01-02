@@ -37,9 +37,23 @@ class VoiceStore(folder: File, private val secrets: Secrets, providerPreset: Pro
 
     /** Lokaler Eintrag neu am Ende; ohne Schlüssel. */
     fun addLocal(step: ProviderStep, entry: ProviderEntry.Local) {
-        require(isShortLine(entry.name, VoiceRules.MAX_NAME) && isShortLine(entry.model, VoiceRules.MAX_NAME)) { "entry" }
+        requireLocal(entry)
         providerFile.change { it.with(step, it.of(step).withEntry(entry)) }
     }
+
+    /**
+     * Eintrag „Lokal“ zu [model] an die erste Stelle seines Schritts; fehlt er, neu mit dem Namen des Modells.
+     * WHY: nach dem Download rechnet das Modell ohne weitere Klicks und vor jedem Anbieter im Netz (Nutzer 2026-12-31).
+     */
+    fun putLocalFirst(model: LocalModel) = providerFile.change { lists ->
+        val list: List<ProviderEntry> = lists.of(model.step)
+        val entry: ProviderEntry.Local = list.filterIsInstance<ProviderEntry.Local>().firstOrNull { it.model == model.id }
+            ?: ProviderEntry.Local(freshId(), model.title, model.id).also(::requireLocal)
+        lists.with(model.step, listOf(entry) + list.filter { it.id != entry.id })
+    }
+
+    private fun requireLocal(entry: ProviderEntry.Local) =
+        require(isShortLine(entry.name, VoiceRules.MAX_NAME) && isShortLine(entry.model, VoiceRules.MAX_NAME)) { "entry" }
 
     fun setCloudAfterLocal(on: Boolean) = providerFile.change { it.copy(cloudAfterLocal = on) }
 

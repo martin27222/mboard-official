@@ -11,11 +11,14 @@ import java.io.FileInputStream
 import java.io.IOException
 import java.nio.ByteBuffer
 
+/** Die Datei ist lesbar, enthält aber keinen Ton.  WHY eigene Art: die Leiste rät dann zum Mikrofon, nicht zu neuer Aufnahme. */
+class NoSoundException : IOException("kein Ton")
+
 object VoicePacker {
     /** Größter ADTS-Rahmen: die Länge steht in 13 Bit. */
     private const val MAX_FRAME_BYTES = 1 shl 13
 
-    /** Wirft bei unlesbarer Quelle oder ohne einen einzigen Rahmen. */
+    /** Wirft [NoSoundException] ohne einen einzigen Rahmen, sonst [IOException] bei unlesbarer Quelle. */
     fun toM4a(source: File, target: File) {
         val extractor = MediaExtractor()
         try {
@@ -35,7 +38,7 @@ object VoicePacker {
         try {
             val track: Int = muxer.addTrack(format)
             muxer.start()
-            if (copyFrames(extractor, muxer, track) == 0) throw IOException("kein Ton")
+            if (copyFrames(extractor, muxer, track) == 0) throw NoSoundException()
             muxer.stop()
         } finally {
             muxer.release()

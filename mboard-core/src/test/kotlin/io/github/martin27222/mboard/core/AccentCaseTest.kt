@@ -12,7 +12,7 @@ class AccentCaseTest {
     private val halfLife: Double = config.halfLifeDays
 
     private fun MBoardCore.factor(typed: String, candidate: String, atSentenceStart: Boolean = false): Double =
-        ErrorModel(typos, meant, corrections, spreads = null, nowMs = 0L, config = config, languagesOf = { emptyMap() }) { 0.0 }
+        ErrorModel(typos, meant, corrections, spreads = null, nowMs = 0L, phaseFactor = 1.0, config = config, languagesOf = { emptyMap() }) { 0.0 }
             .weigh(typed, candidate, touch = null, atSentenceStart = atSentenceStart).weight.factor
 
     private fun observation(uses: List<AccentUse>): MeantObservation = MeantObservation.PLAIN.copy(accents = uses)

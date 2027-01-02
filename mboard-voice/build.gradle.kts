@@ -1,4 +1,5 @@
 // Zusatz-App „MBoard Voice“: hält Internet, Anbieter, Schlüssel und Prompts, damit die Tastatur ohne Internet bleibt.
+import com.android.build.api.dsl.ApplicationExtension
 import java.net.URI
 import java.security.MessageDigest
 
@@ -9,8 +10,9 @@ plugins {
 
 // Lokale Spracherkennung: sherpa-onnx (Apache-2.0) mit ONNX Runtime (MIT).
 // WHY Download statt Maven: das Android-Paket gibt es nur auf GitHub-Releases; Version und SHA-256 fest, eine andere Datei bricht den Bau ab.
-val sherpaVersion = "1.12.36"
-val sherpaSha256 = "f75a32a094e50080f1ffeb89d01b34bc9b52fbf1e2b48516bf676a0ac723c577"
+// Neue Version: nur diese zwei Zeilen; Modellarten mit höherer `ModelKind.minRuntime` erscheinen dann von selbst.
+val sherpaVersion = "2.0.4"
+val sherpaSha256 = "1a0408dd0b315e20c2f7a340476c56e5581e923f44e0dc38e9f7750640905efc"
 val sherpaAar: File = layout.buildDirectory.file("sherpa/sherpa-onnx-$sherpaVersion.aar").get().asFile
 val fetchSherpa = tasks.register("fetchSherpa") {
     // WHY lokale Kopien: der Konfigurations-Cache speichert keine Verweise auf das Skript
@@ -32,6 +34,11 @@ val fetchSherpa = tasks.register("fetchSherpa") {
     }
 }
 
+// WHY Versionsname der Tastatur (mit Build und Commit): Obtainium vergleicht ihn mit dem Release-Namen v<Versionsname der Tastatur>; sonst „Installed-version comparison is off“
+evaluationDependsOn(":app")
+val keyboardVersionName: String = project(":app").extensions.getByType(ApplicationExtension::class.java).defaultConfig.versionName
+    ?: error("versionName der Tastatur fehlt (app/build.gradle.kts)")
+
 android {
     namespace = "io.github.martin27222.mboard.voice"
     compileSdk = 37
@@ -41,14 +48,15 @@ android {
         minSdk = 26
         targetSdk = 37
         versionCode = 1
-        versionName = "1.0"
+        versionName = keyboardVersionName
+        buildConfigField("String", "SHERPA_VERSION", "\"$sherpaVersion\"") // WHY: Katalog zeigt nur Arten, die diese Laufzeit lädt
         // WHY nur arm64: die native Bibliothek je Architektur machte das APK um je rund 25 MB größer; Pixel und fast alle Geräte seit 2017 sind arm64
         ndk { abiFilters += "arm64-v8a" }
         // Gleiche Zählung wie :app, damit Obtainium jedes Release als Update erkennt (README_RELEASE.md)
         System.getenv("MBOARD_BUILD_NUMBER")?.toInt()?.let { build ->
             val commit = System.getenv("MBOARD_SOURCE_COMMIT") ?: error("MBOARD_SOURCE_COMMIT fehlt (CI setzt es neben MBOARD_BUILD_NUMBER)")
             versionCode = build
-            versionName = "$versionName.$build-$commit"
+            check(keyboardVersionName.endsWith("mboard.$build-$commit")) { "Versionsname der Tastatur ohne Build $build-$commit: $keyboardVersionName" }
         }
     }
 
@@ -82,6 +90,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     testOptions {

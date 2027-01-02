@@ -33,6 +33,7 @@ import helium314.keyboard.compat.EditorInfoCompatUtils;
 import helium314.keyboard.compat.ImeCompat;
 import helium314.keyboard.compat.IsLockedCompatKt; // MBOARD
 import io.github.martin27222.mboard.MBoardVoice; // MBOARD 24
+import io.github.martin27222.mboard.MBoardShiftHold; // MBOARD 25
 import helium314.keyboard.event.HapticEvent;
 import helium314.keyboard.keyboard.KeyboardActionListener;
 import helium314.keyboard.keyboard.KeyboardActionListenerImpl;
@@ -921,6 +922,7 @@ public class LatinIME extends InputMethodService implements
                 currentSettingsValues.mGestureFloatingPreviewTextEnabled);
 
         MBoardVoice.onStartInputView(isDifferentTextField); // MBOARD 24
+        MBoardShiftHold.refresh(this); // MBOARD 25: Schalter übernehmen
 
         if (TRACE) Debug.startMethodTracing("/data/trace/latinime");
     }

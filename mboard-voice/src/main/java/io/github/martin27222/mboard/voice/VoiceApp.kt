@@ -20,5 +20,5 @@ class VoiceApp : Application() {
     /** WHY noBackupFilesDir: 700 MB gehören in keine Sicherung; die Prüfsumme macht sie jederzeit neu ladbar. */
     val local: LocalModels by lazy { LocalModels(VoiceDefaults.models, store::addedModels, ModelFiles(File(noBackupFilesDir, "models"))) }
     val lookup: ModelLookup by lazy { ModelLookup(VoiceDefaults.USER_AGENT) }
-    val loads: ModelLoads by lazy { ModelLoads(ModelDownload(local.files, VoiceDefaults.USER_AGENT)) }
+    val loads: ModelLoads by lazy { ModelLoads(ModelDownload(local.files, VoiceDefaults.USER_AGENT), store::putLocalFirst) }
 }

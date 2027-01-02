@@ -111,6 +111,14 @@ class FingerOffsetTest {
         assertEquals(listOf('t'), FingerOffsets.samples("teh", "the", touch).map { it.key.key })
     }
 
+    // Gegenprüfung PR 273, Fund 1 ("odre" → "oder"): beim vertauschten Paar gehören die Punkte nicht zur Stelle; nur w und s werden gelernt
+    @Test fun swappedPairIsNotLearnedAndShiftedWordNotAtAll() {
+        val wtes = TouchInput("wtes".map { keys.getValue(it) }, keys, List(4) { OffsetEstimate.NONE })
+        assertEquals(listOf('w', 's'), FingerOffsets.samples("wtes", "wets", wtes).map { it.key.key })
+        assertEquals(setOf(0, 3), Typos.letterForLetter("wtes", "wets"))
+        assertEquals(emptySet<Int>(), Typos.letterForLetter("wetss", "wwets")) // zu viel + fehlt: Stellen dazwischen verschoben
+    }
+
     private fun touchFor(word: String, dx: Double): TouchInput = TouchInput(
         word.map { c -> keys.getValue(c).let { KeyPoint(it.x + dx, it.y) } }, keys, List(word.length) { OffsetEstimate.NONE },
     )
@@ -174,7 +182,7 @@ class FingerOffsetTest {
         val a: FingerPrevSummary = summary.prevs[1]
         assertEquals(0.4, a.meanX, 1e-9)
         assertEquals(fingers.estimate(Posture.PORTRAIT, 'a', 's', keys, config), a.model.offset)
-        assertEquals("nach a  12 Tipps  Mittel +0,40|+0,00  wirkt ${String.format(java.util.Locale.GERMANY, "%+.2f", a.model.offset.x)}|+0,00", DecisionLogText.fingerPrev(a))
+        assertEquals("after a  12 taps  mean +0.40|+0.00  effective ${String.format(java.util.Locale.US, "%+.2f", a.model.offset.x)}|+0.00", DecisionLogText.fingerPrev(a))
     }
 
     // ausführliche Ansicht: Start, je Stufe eine Zeile, final = Glockenkurve der Tastenwahl (eine Rechnung)

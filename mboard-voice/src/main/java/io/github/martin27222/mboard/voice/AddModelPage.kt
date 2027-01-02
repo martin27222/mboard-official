@@ -54,7 +54,7 @@ private class Typed(kind: ModelKind) {
 fun AddModelPage(app: VoiceApp, close: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var kind: ModelKind by remember { mutableStateOf(ModelKind.entries.first()) }
+    var kind: ModelKind by remember { mutableStateOf(VoiceDefaults.kinds.first()) }
     var source: Source by remember { mutableStateOf(Source.HUB) }
     val typed: Typed = remember(kind) { Typed(kind) }
     var message: String? by remember { mutableStateOf(null) }
@@ -75,7 +75,7 @@ fun AddModelPage(app: VoiceApp, close: () -> Unit) {
     PageFrame(stringResource(R.string.model_add), close) { modifier ->
         Column(modifier.verticalScroll(rememberScrollState()).padding(pagePadding), Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.model_add_warning), color = MaterialTheme.colorScheme.error)
-            Choice(stringResource(R.string.model_kind), ModelKind.entries, kind, { stringResource(titleOf(it)) }) { kind = it }
+            Choice(stringResource(R.string.model_kind), VoiceDefaults.kinds, kind, { stringResource(titleOf(it)) }) { kind = it }
             Choice(null, Source.entries, source, { stringResource(if (it == Source.HUB) R.string.source_hub else R.string.source_folder) }) { source = it }
             Fields(source, kind, typed)
             message?.let { Text(it, color = MaterialTheme.colorScheme.error) }

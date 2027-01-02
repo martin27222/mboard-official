@@ -16,6 +16,7 @@ import helium314.keyboard.keyboard.MainKeyboardView
 import helium314.keyboard.keyboard.PopupKeysPanel
 import helium314.keyboard.latin.LatinIME
 import helium314.keyboard.latin.R
+import io.github.martin27222.mboard.core.Saved
 import io.github.martin27222.mboard.core.VoiceAction
 import io.github.martin27222.mboard.core.VoiceContract.Outcome
 import io.github.martin27222.mboard.core.VoiceEffect
@@ -126,15 +127,18 @@ class VoiceController(private val context: Context, worker: Executor = Executors
 
     override fun onAudioFound(found: Boolean) = run(flow.onAudioFound(found))
 
-    override fun onSaved(recording: Int, ok: Boolean) = run(flow.onSaved(recording, ok))
+    override fun onSaved(recording: Int, saved: Saved) = run(flow.onSaved(recording, saved))
 
     override fun onMicrophoneLost() = run(flow.onInterrupted(now()))
 
-    override fun onServiceAnswer(version: Int, isReady: Boolean, prompts: List<VoicePrompt>) = run(flow.onServiceAnswer(version, isReady, prompts))
+    override fun onServiceAnswer(version: Int, isReady: Boolean, prompts: List<VoicePrompt>, reason: String) =
+        run(flow.onServiceAnswer(version, isReady, prompts, reason))
 
     override fun onServiceLost() = run(flow.onServiceLost())
 
     override fun onServiceUnavailable() = run(flow.onServiceUnavailable())
+
+    override fun onPermissionMissing() = run(flow.onPermissionMissing())
 
     override fun onResult(job: Int, outcome: Outcome, text: String, reason: String) = run(flow.onResult(job, outcome, text, reason))
 

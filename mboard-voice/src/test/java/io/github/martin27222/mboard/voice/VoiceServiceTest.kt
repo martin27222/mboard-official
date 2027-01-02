@@ -101,6 +101,8 @@ class VoiceServiceTest {
         assertContentEquals(emptyArray(), data.getStringArray(VoiceContract.KEY_PROMPT_IDS))
         assertContentEquals(emptyArray(), data.getStringArray(VoiceContract.KEY_PROMPT_NAMES))
         assertEquals(false, data.getBoolean(VoiceContract.KEY_READY))
+        val reason: String = data.getString(VoiceContract.KEY_REASON).orEmpty()
+        assertTrue(reason.startsWith("Speech to text: ") && reason.endsWith(": no key"), reason)
     }
 
     @Test

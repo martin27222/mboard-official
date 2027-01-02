@@ -18,12 +18,13 @@ import androidx.core.os.BundleCompat
 import androidx.core.os.bundleOf
 import io.github.martin27222.mboard.core.VoiceContract
 import io.github.martin27222.mboard.core.VoiceContract.Outcome
+import io.github.martin27222.mboard.voice.core.EntryState
 import io.github.martin27222.mboard.voice.core.Prompt
 import io.github.martin27222.mboard.voice.core.ProviderStep
 import io.github.martin27222.mboard.voice.core.VoiceJob
 import io.github.martin27222.mboard.voice.core.VoiceOutcome
-import io.github.martin27222.mboard.voice.core.firstUsable
 import io.github.martin27222.mboard.voice.core.offeredPrompts
+import io.github.martin27222.mboard.voice.core.statesOf
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.util.concurrent.ExecutorService
@@ -98,16 +99,19 @@ class VoiceService : Service() {
 
     private fun sendPrompts(replyTo: Messenger) {
         val store = app.store
-        val (prompts: List<Prompt>, ready: Boolean) = try {
-            store.offeredPrompts(app.local) to (store.firstUsable(ProviderStep.SPEECH, app.local) != null)
+        val (prompts: List<Prompt>, reason: String?) = try {
+            val speech: List<EntryState> = store.statesOf(ProviderStep.SPEECH, app.local)
+            val isReady: Boolean = speech.any { it.gap == null }
+            store.offeredPrompts(app.local) to (if (isReady) null else setupReasonOf(this, speech, ProviderStep.SPEECH))
         } catch (_: Exception) {
-            emptyList<Prompt>() to false // WHY: unlesbare Liste = nicht eingerichtet; die Seite der App zeigt den Grund
+            emptyList<Prompt>() to getString(R.string.list_failed) // WHY: unlesbare Liste = nicht eingerichtet; die Seite der App zeigt mehr
         }
         val data = bundleOf(
             VoiceContract.KEY_VERSION to VoiceContract.VERSION,
             VoiceContract.KEY_PROMPT_IDS to prompts.map { it.id }.toTypedArray(),
             VoiceContract.KEY_PROMPT_NAMES to prompts.map { it.name }.toTypedArray(),
-            VoiceContract.KEY_READY to ready,
+            VoiceContract.KEY_READY to (reason == null),
+            VoiceContract.KEY_REASON to reason.orEmpty(),
         )
         send(replyTo, VoiceContract.PROMPTS, data)
     }

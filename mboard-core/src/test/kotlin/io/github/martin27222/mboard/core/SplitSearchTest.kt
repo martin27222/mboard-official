@@ -20,7 +20,7 @@ class SplitSearchTest {
     )
 
     private val dicts: LanguageSource = frequencies("de" to german)
-    private val common: CommonWords = CommonWords.parse(sequenceOf("# ${CommonWords.FORMAT} de") + german.keys.asSequence())
+    private val common: CommonWords = CommonWords.parse(sequenceOf("# ${CommonWords.FORMAT} de") + german.entries.asSequence().map { (word, f) -> "$word\t$f" })
 
     private val keys: Map<Char, KeyPoint> = listOf("qwertzuiop" to 0.5, "asdfghjkl" to 1.0, "yxcvbnm" to 2.0)
         .flatMapIndexed { row, (letters, start) -> letters.mapIndexed { i, c -> c to KeyPoint(start + i, row + 0.5) } }.toMap()
@@ -46,8 +46,10 @@ class SplitSearchTest {
 
     @Test fun shortSecondWordIsFound() {
         assertEquals(Decision.Correct("wird es"), decide("wirdes", prev = "heute"))
-        // bis 2026-12-22 "dass", "nichts": ein o zu viel zählte so viel wie ein Doppeltipp
-        assertEquals(Decision.Correct("das so"), decide("dasso", prev = "wir"))
+        // bis 2026-12-22 "dass", "nichts": ein o zu viel zählte so viel wie ein Doppeltipp.  Seit 2027-01-01 wieder "dass": die Suche mit
+        //     mehreren Tippfehlern findet es erstmals ([TypoSearch]); WHY erwartet: ohne Wortpaare ("wir das") ist es ≈ 1,25-mal so wahrscheinlich
+        //     wie "das so" (2,7e-8 zu 2,2e-8), das bleibt Kandidat Nr. 2
+        assertEquals(Decision.Correct("dass"), decide("dasso", prev = "wir"))
         assertEquals(Decision.Correct("nicht so"), decide("nichtso", prev = "noch"))
     }
 
@@ -71,7 +73,7 @@ class SplitSearchTest {
 
     @Test fun brokenCommonWordsFileFails() {
         assertFailsWith<IllegalArgumentException> { CommonWords.parse(sequenceOf("# etwas anderes", "der")) }
-        assertFailsWith<IllegalArgumentException> { CommonWords.parse(sequenceOf("# ${CommonWords.FORMAT} de", "der die")) }
+        assertFailsWith<IllegalArgumentException> { CommonWords.parse(sequenceOf("# ${CommonWords.FORMAT} de", "der\t300")) }
         assertFailsWith<IllegalStateException> { CommonWords.parse(emptySequence()) }
     }
 

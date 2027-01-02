@@ -23,16 +23,6 @@ object MBoardWordEnd {
         return PunctuationSpacing.movesBeforeSpace(codePoint.toChar(), textBefore(connection))
     }
 
-    /** InputLogic.handleSeparatorEvent, vor einem Leerzeichen: "Wort :" wird zu "Wort:". */
-    @JvmStatic
-    fun attachDelayedMark(connection: RichInputConnection, settings: SettingsValues) {
-        if (!isAllowed(connection, settings)) return
-        val text: CharSequence = textBefore(connection)
-        if (!PunctuationSpacing.movesDelayedMark(text) || settings.isUsuallyPrecededBySpace(text.last().code)) return
-        connection.deleteTextBeforeCursor(2)
-        connection.commitText(text.last().toString(), 1)
-    }
-
     /**
      * InputLogic.handleBackspaceEvent: hinter der rücknehmbaren Übernahme [word] steht genau ihr Trennzeichen (Leerzeichen, Komma, Punkt, …)
      * -> nur das Trennzeichen löschen (true = erledigt).  Die Korrektur bleibt, nichts wird umgelernt; erst das nächste Löschen,

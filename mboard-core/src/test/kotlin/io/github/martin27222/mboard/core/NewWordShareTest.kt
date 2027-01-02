@@ -6,7 +6,8 @@ import kotlin.test.assertTrue
 import org.junit.Test
 
 class NewWordShareTest {
-    private val learned: CoreConfig = TEST_CONFIG
+    /** WHY [NO_TYPO_SEARCH]: die Testwörter ("akakak…", "alalal…") wären füreinander Kandidaten. */
+    private val learned: CoreConfig = NO_TYPO_SEARCH
     private val fixed: CoreConfig = learned.copy(probability = learned.probability.copy(newWordMode = RateMode.FIXED))
     private val language: LanguageContext = LanguageContext(LanguageShares(emptyMap()), NO_LANGUAGES)
 

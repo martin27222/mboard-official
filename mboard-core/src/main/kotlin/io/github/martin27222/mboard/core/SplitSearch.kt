@@ -28,9 +28,13 @@ class SplitSearch(private val input: DecisionInput, private val data: ScoringDat
         }
     }
 
-    /** Eigene und häufige Wörter mit genau einem Tippfehler zu [part]; eigene auch ohne Fehler. */
+    /**
+     * Eigene und häufige Wörter mit genau einem Tippfehler zu [part]; eigene auch ohne Fehler.
+     * WHY auch 2 Buchstaben (Gerät 2027-01-01: "unzwar" -> "und zwar"): die Mindestlänge der Einzelwort-Suche ([Similarity.maxDistanceFor]) gilt
+     *     gegen Zufallstreffer allein; hier wiegt das Paar mit dem anderen Teil, die Zahl der Fehler ist dieselbe.
+     */
     private fun near(part: String, own: WordsByLength): List<String> {
-        val reach: Int = minOf(config.probability.splitMaxTypos, Similarity.maxDistanceFor(part.length, config.lettersPerTypo))
+        val reach: Int = minOf(config.probability.splitMaxTypos, maxOf(1, Similarity.maxDistanceFor(part.length, config.lettersPerTypo)))
         if (reach < 1) return emptyList()
         return Scoring.nearAmong(part, own.of(part.length - reach..part.length + reach), reach, minScore = 0.0).map { it.entry.word } +
             data.commonWords.values.flatMap { it.near(part) }

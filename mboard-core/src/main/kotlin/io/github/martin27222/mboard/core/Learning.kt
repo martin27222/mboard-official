@@ -40,60 +40,6 @@ class Learner(
     private val stats: Stats,
 ) {
     /**
-     * [prev]: Wort davor, mit dem [stored] als Paar gelernt wurde; null = kein Paar ([PairStore.usablePrev]).
-     * [edits]: Tippfehler-Schritte, die mit diesem Wort bestätigt wurden ([TypoTable]); bekommen dieselben Punkte.
-     * [pendingRevert]: Wort steht nach dem Zurücknehmen wieder zur Bearbeitung im Feld; sein nächstes Übernehmen ist kein neues Tippen.
-     */
-    private data class Recent(
-        val committed: String,
-        val stored: String,
-        val points: Double,
-        val prev: String?,
-        /** Aufteilung der Punkte auf Sprachen: Sprache des Worts aus dem Sprach-HMM ([MBoardCore.onCommitted]). */
-        val parts: Map<String, Double>,
-        val edits: List<Edit>,
-        val pendingRevert: Boolean = false,
-        /** Tipps fürs Finger-Versatz-Lernen ([FingerOffsets]); verschwinden mit dem Wort. */
-        val taps: List<TapSample> = emptyList(),
-        /** Bewusster Punkt (E2): Zurücknehmen oder Neu-Tippen; 1 je Ereignis, 0 sonst.  Verschwindet mit dem Wort. */
-        val conscious: Double = 0.0,
-        /** Änderung eines Korrektur-Paars (E11), mit dem Wort zurückgenommen; null = keine. */
-        val correctionPair: PairChange? = null,
-        /** Wort war beim Übernehmen unbekannt und blieb stehen: zählt für den Anteil neuer Wörter ν ([MeantCounts.NEW_WORDS_IN]). */
-        val isNew: Boolean = false,
-        /** Umschalttaste am Wortanfang nötig und benutzt/vergessen ([MeantCounts.SHIFT_MISSED]). */
-        val shift: ShiftUse = ShiftUse.NOT_NEEDED,
-        /** Fehlerzahl je berichtigtem getipptem Wort für den Folgefehler ([MeantObservation.errorWords]). */
-        val errorWords: List<Int> = emptyList(),
-        /**
-         * Gemeinte Zusatzbuchstaben je Groß/klein, vergessen oder nicht ([MeantObservation.accents]).
-         * WHY leer bei zurückgeholten und getrennten Wörtern: dort ist der Satzanfang nicht bekannt, die Schreibweise also nicht sicher; die Zähler
-         *     je Schreibweise sind dann eine kleinere Teilmenge, ohne Verzerrung ([ErrorModel] rechnet die Stufe Buchstabe ohne sie).
-         */
-        val accents: List<AccentUse> = emptyList(),
-    ) {
-        val observation: MeantObservation get() = MeantObservation(isNew, errorWords, shift, accents, parts)
-    }
-
-    /** Von der Autokorrektur eingefügte Leerzeichen ([MeantCounts.addMissingSpaces]): [typed] -> [committed], [count] Leerzeichen. */
-    private data class SpaceLearn(val typed: String, val committed: String, val count: Int)
-
-    /** [points] > 0: Paar "[typed] -> [meant]" bekommt Punkte (Korrektur von Hand); < 0: verliert sie (Autokorrektur zurückgenommen). */
-    private data class PairChange(val typed: String, val meant: String, val points: Double)
-
-    /** Ergebnis von [settlePendingRevert]. */
-    private sealed interface Settled {
-        /** Kein offenes Zurücknehmen. */
-        data object None : Settled
-
-        /** Das zurückgeholte Wort wurde unverändert übernommen. */
-        data object Same : Settled
-
-        /** Statt des zurückgeholten [typed] wurde ein anderes Wort übernommen. */
-        data class Replaced(val typed: String) : Settled
-    }
-
-    /**
      * Übernommenes Wort [typed] -> [committed] als [seq]-tes Wort; [deleted], sobald [committed] wieder aus dem Text entfernt wurde.
      * [autocorrected]: Autokorrektur; false = Getipptes übernommen (Korrektur von Hand möglich, E11).
      * [prev], [parts]: Wort davor fürs Paar und Sprach-Aufteilung, falls [typed] zurückgeholt wird (dann nicht mehr bekannt).
@@ -120,6 +66,8 @@ class Learner(
      *     ein später gelöschtes "auf dem" bliebe sonst gezählt.
      */
     private val spaceLearns: ArrayDeque<SpaceLearn> = ArrayDeque()
+    private val phase: TypingPhase = TypingPhase()
+    private val spread: SpreadPhase = SpreadPhase()
     private var commitCount: Long = 0L
 
     /**
@@ -128,6 +76,9 @@ class Learner(
      *     2026-12-29: "U" -> "Zu" zurückgeholt, Leertaste -> wieder "Zu", endlos.
      */
     private var reverted: String? = null
+
+    /** Offenes Zurückholen beim Bearbeiten ([onComposing]). */
+    private val revertEditing: RevertEditing = RevertEditing()
 
     /**
      * "Korrektur gelöscht und dasselbe nochmal getippt = Absicht": [typed] wurde vor höchstens [CORRECTION_WINDOW]
@@ -138,6 +89,19 @@ class Learner(
         // WHY ohne Groß/klein nur bei weitergetippter Korrektur: sie übernimmt deren Schreibweise ("hundd" -> "Hund" + "d"); ganz neu Getipptes
         //     gilt in genau dieser Form ("ebay" statt "Ebay")
         corrections.any { it.deleted && (it.autocorrected || it.kept) && it.typed.equals(typed, ignoreCase = it.continued) }
+
+    /** Wort im Aufbau ist [typed]: Punkte des Zurückholens (Wort, Paar, bewusster Punkt) fallen oder kommen wieder ([RevertEditing]). */
+    @Synchronized
+    fun onComposing(typed: String, textToCursor: String, nowMs: Long, config: CoreConfig) {
+        when (val step: RevertEditing.Step = revertEditing.composing(recent.firstOrNull()?.takeIf { it.pendingRevert }, typed, textToCursor)) {
+            RevertEditing.Step.None -> Unit
+            is RevertEditing.Step.Withdraw -> {
+                recent.removeFirst()
+                unlearn(step.entry, nowMs, config)
+            }
+            is RevertEditing.Step.Restore -> learn(step.entry, nowMs, config)
+        }
+    }
 
     /** [typed] ist das eben per Löschtaste zurückgeholte Wort, unverändert und noch nicht wieder übernommen ([reverted]). */
     @Synchronized
@@ -167,6 +131,7 @@ class Learner(
         val keptReverted: Boolean = committed == typed && isJustReverted(typed)
         reverted = null
         if (isShortcutKey(typed) || shortcuts.isStemOfSeparatorKey(typed, committed)) return
+        observePhase(typed, committed, kind, context, config, touch) // WHY nach Kürzeln: ihr Ziel ist kein Tippfehler
         val wasCorrected: Boolean = kind == CommitKind.DECIDED && committed != typed
         val intendedRetype: Boolean = committed == typed && isIntendedRetype(typed)
         val kept: Boolean = intendedRetype || keptReverted
@@ -247,7 +212,7 @@ class Learner(
         learn(
             Recent(committed, stored, points, prev, parts, ownEdits + thirdWordEdits, taps = taps, conscious = consciousPoint, correctionPair = pairChange,
                 isNew = isNew, shift = shift, errorWords = errorWords, accents = accents),
-            context, config,
+            context.nowMs, config,
         )
     }
 
@@ -256,6 +221,7 @@ class Learner(
     fun onReverted(typed: String, isInDictionary: (String) -> Boolean, context: LearnContext, config: CoreConfig) {
         // WHY letztes Wort (Befund 2): von "da it" bleibt "it" offen im Feld, wie bei [learnApart]
         reverted = typed.substringAfterLast(' ')
+        revertEditing.clear()
         // WHY: dieses Zurücknehmen zählt hier; das anschließend gemeldete Löschen der Korrektur darf nicht nochmal als Absicht gelten
         val correction: Correction? = corrections.lastOrNull { it.autocorrected && it.typed == typed }
         corrections.removeAll { it.autocorrected && it.typed == typed }
@@ -265,6 +231,8 @@ class Learner(
         if (!mayLearn(context, config)) return
         // WHY Wortteil ohne Zieltext-Prüfung: beim Zurückholen von "mz." steht nur "mz" wieder im Feld
         if (isShortcutKey(typed) || shortcuts.isStemOfSeparatorKey(typed)) return
+        phase.onReverted(typed, config.probability) // WHY nach mayLearn und Kürzeln: dort zählt die Phase auch beim Übernehmen nicht (Fund 2)
+        spread.onReverted(typed)
         stats.increment(Stats.REVERTED)
         if (' ' in typed) return learnApart(typed.split(' '), correction, context, config)
         if (!WordForms.isLearnableReverted(typed)) return
@@ -275,7 +243,7 @@ class Learner(
                 conscious = CONSCIOUS_POINT, isNew = isNew,
                 // WHY: die Autokorrektur war falsch -> ein Korrektur-Paar, das sie ausgelöst haben kann, verliert Punkte (E11)
                 correctionPair = correction?.let { PairChange(typed, it.committed, -CORRECTION_PAIR_POINT) }),
-            context, config,
+            context.nowMs, config,
         )
     }
 
@@ -291,22 +259,22 @@ class Learner(
             val prev: String? = if (index == 0) correction?.prev else PairStore.usablePrev(words[index - 1], atSentenceStart = false, config)
             val entry: Recent = if (index < words.lastIndex) Recent(word, word, config.pointsTyped, prev, parts, edits = emptyList()) else
                 Recent(word, word, config.consciousEventPoints, prev, parts, edits = emptyList(), pendingRevert = true, conscious = CONSCIOUS_POINT)
-            learn(entry, context, config)
+            learn(entry, context.nowMs, config)
         }
     }
 
     /** Punkte für Wort, ggf. Paar und Tippfehler-Schritte vergeben und für ein späteres Zurücknehmen merken. */
-    private fun learn(entry: Recent, context: LearnContext, config: CoreConfig) {
+    private fun learn(entry: Recent, nowMs: Long, config: CoreConfig) {
         // WHY 0 Punkte trotzdem merken: wird das Wort gelöscht, träfe das Zurücknehmen sonst eine frühere Übernahme desselben Worts
         if (entry.points > 0.0) {
-            words.add(entry.stored, entry.points, context.nowMs, config.halfLifeDays, entry.parts)
-            if (entry.prev != null) pairs.add(entry.prev, entry.stored, entry.points, context.nowMs, config.halfLifeDays)
-            typos.add(entry.edits, entry.points, context.nowMs, config.halfLifeDays)
-            meant.add(entry.stored, entry.points, entry.observation, context.nowMs, config.halfLifeDays)
+            words.add(entry.stored, entry.points, nowMs, config.halfLifeDays, entry.parts)
+            if (entry.prev != null) pairs.add(entry.prev, entry.stored, entry.points, nowMs, config.halfLifeDays)
+            typos.add(entry.edits, entry.points, nowMs, config.halfLifeDays)
+            meant.add(entry.stored, entry.points, entry.observation, nowMs, config.halfLifeDays)
         }
         fingers.add(entry.taps, config)
-        if (entry.conscious > 0.0) conscious.add(entry.stored, entry.conscious, context.nowMs, config.halfLifeDays, parts = emptyMap())
-        val applied: PairChange? = entry.correctionPair?.let { applyPairChange(it, context.nowMs, config) }
+        if (entry.conscious > 0.0) conscious.add(entry.stored, entry.conscious, nowMs, config.halfLifeDays, parts = emptyMap())
+        val applied: PairChange? = entry.correctionPair?.let { applyPairChange(it, nowMs, config) }
         recent.addFirst(entry.copy(correctionPair = applied))
         while (recent.size > config.unlearnReachWords) recent.removeLast()
     }
@@ -346,8 +314,18 @@ class Learner(
      *     kein Löschen; das nächste Wort ist dann ein frisches.  Sonst bliebe ein Tippfehler mit 2,0 geschützt.
      */
     private fun settlePendingRevert(committed: String, context: LearnContext, config: CoreConfig): Settled {
+        val settling: RevertEditing.Settling = revertEditing.settle()
+        val withdrawn: Recent? = settling.withdrawn
+        // WHY zurück zur gleichen Form, ohne dass es im Aufbau gemeldet wurde: wie in [onComposing] gilt das Zurückholen wieder
+        if (withdrawn != null && committed == withdrawn.committed) learn(withdrawn, context.nowMs, config)
+        else if (withdrawn != null) return Settled.Replaced(withdrawn.committed)
         val pending: Recent = recent.firstOrNull()?.takeIf { it.pendingRevert } ?: return Settled.None
         recent.removeFirst()
+        // WHY anderswo übernommen (Befund 2): das zurückgeholte Wort blieb stehen wie beim Feldwechsel; das übernommene lernt für sich
+        if (settling.elsewhere) {
+            recent.addFirst(pending.copy(pendingRevert = false))
+            return Settled.None
+        }
         if (committed == pending.committed) {
             recent.addFirst(pending.copy(pendingRevert = false))
             return Settled.Same
@@ -363,6 +341,7 @@ class Learner(
     @Synchronized
     fun onFieldChanged() {
         reverted = null
+        revertEditing.clear()
         val pending: Recent? = recent.firstOrNull()?.takeIf { it.pendingRevert }
         if (pending != null) {
             recent.removeFirst()
@@ -416,6 +395,7 @@ class Learner(
     @Synchronized
     fun forgetRecent() {
         recent.clear()
+        revertEditing.clear()
         corrections.clear()
         spaceLearns.clear()
     }
@@ -424,6 +404,23 @@ class Learner(
      * Getipptes ist ein Kürzel -> weder Kürzel noch Zieltext bekommen Punkte (auch nicht das zurückgeholte Kürzel).
      * WHY beide Formen: beim Zurücknehmen/Wiederaufnehmen ist nicht mehr bekannt, ob automatisch großgeschrieben wurde.
      */
+    /**
+     * INVARIANT: kein Lernen in Inkognito-/Passwort-Feldern und Apps mit "nicht lernen", auch keine Fehlerphase.
+     * WHY ohne angetippten Vorschlag: Vorhersage und Vervollständigung („Ent“ → „Entscheidung“) zählten jeden ergänzten Buchstaben als Fehler (Fund 1).
+     */
+    private fun observePhase(typed: String, committed: String, kind: CommitKind, context: LearnContext, config: CoreConfig, touch: TouchInput?) {
+        if (kind == CommitKind.PICKED || !mayLearn(context, config)) return
+        val p: ProbabilityConfig = config.probability
+        if (config.phaseEnabled) phase.onCommitted(typed, committed, context.nowMs, p)
+        if (config.spreadPhaseEnabled && touch != null) spread.onCommitted(typed, committed, touch, fingers.spreads(touch.posture, p.defaultSpread), context.nowMs, p)
+    }
+
+    /** Fehler- und Streuungsphase zum Zeitpunkt [nowMs]; je 1, wenn ausgeschaltet ([CoreConfig.phaseEnabled], [CoreConfig.spreadPhaseEnabled]). */
+    fun phase(nowMs: Long, config: CoreConfig): PhaseReading = PhaseReading(
+        if (config.phaseEnabled) phase.factor(nowMs, config.probability) else 1.0,
+        if (config.spreadPhaseEnabled) spread.scale(nowMs, config.probability) else 1.0,
+    )
+
     private fun isShortcutKey(typed: String): Boolean =
         shortcuts.isShortcut(typed, atSentenceStart = false) || shortcuts.isShortcut(typed, atSentenceStart = true)
 

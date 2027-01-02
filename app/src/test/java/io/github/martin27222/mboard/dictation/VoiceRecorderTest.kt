@@ -4,6 +4,7 @@ package io.github.martin27222.mboard.dictation
 import android.content.Context
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
+import io.github.martin27222.mboard.core.Saved
 import java.io.File
 import java.io.FileInputStream
 import java.io.IOException
@@ -25,17 +26,17 @@ class VoiceRecorderTest : VoiceRecorder.Listener {
     private val live = File(folder, "live.aac")
     private val audio = File(folder, "audio.m4a")
     private val reports = mutableListOf<String>()
-    private var packFails = false
+    private var packFails: IOException? = null
     private val recorder = VoiceRecorder(context, pack = ::pack, listener = this)
 
     private fun pack(from: File, to: File) {
-        if (packFails) throw IOException()
+        packFails?.let { throw it }
         to.writeBytes(from.readBytes())
     }
 
     override fun onAudioFound(found: Boolean) = Unit.also { reports += "found $found" }
 
-    override fun onSaved(recording: Int, ok: Boolean) = Unit.also { reports += "saved $recording $ok" }
+    override fun onSaved(recording: Int, saved: Saved) = Unit.also { reports += "saved $recording $saved" }
 
     override fun onMicrophoneLost() = Unit.also { reports += "lost" }
 
@@ -72,7 +73,7 @@ class VoiceRecorderTest : VoiceRecorder.Listener {
     @Test
     fun `unreadable rest stays until the next recording`() {
         afterCrash()
-        packFails = true
+        packFails = IOException()
         recorder.find()
         await("found false")
         assertTrue(live.exists())
@@ -85,7 +86,7 @@ class VoiceRecorderTest : VoiceRecorder.Listener {
         await("bereit")
         live.writeText("ton")
         recorder.save(1)
-        await("saved 1 true")
+        await("saved 1 OK")
         recorder.open { file -> file?.use { reports.add(FileInputStream(it.fileDescriptor).readBytes().decodeToString()) } }
         await("ton")
         recorder.start(2)
@@ -98,12 +99,29 @@ class VoiceRecorderTest : VoiceRecorder.Listener {
         recorder.start(1)
         recorder.drop()
         recorder.save(1)
-        await("saved 1 false")
+        await("saved 1 NO_SOUND")
         afterCrash()
         audio.writeText("alt")
         recorder.drop()
         recorder.find()
         await("found false")
         assertEquals(0, folder.list()?.size)
+    }
+
+    @Test
+    fun `saving names why there is no audio`() {
+        for ((written, fails, expected) in listOf(
+            Triple("", null, Saved.NO_SOUND), // Stop vor dem ersten Ton
+            Triple("ton", NoSoundException(), Saved.NO_SOUND),
+            Triple("ton", IOException(), Saved.UNREADABLE),
+        )) {
+            recorder.start(1)
+            recorder.open { reports += "bereit" }
+            await("bereit")
+            live.writeText(written)
+            packFails = fails
+            recorder.save(1)
+            await("saved 1 $expected")
+        }
     }
 }

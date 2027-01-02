@@ -50,6 +50,8 @@ data class DecisionInput(
     val textToCursor: String = "",
     /** Wort wieder aufgenommen: der Cursor kam in ein schon übernommenes Wort zurück ([CoreConfig.correctResumedWords]). */
     val resumed: Boolean = false,
+    /** Anfrage beim Übernehmen des Worts; false = je Tastendruck für die Leiste ([CoreConfig.decidesNow]). */
+    val atWordEnd: Boolean = true,
 )
 
 /**
@@ -74,6 +76,12 @@ class ScoringData(
     val wordPairs: Map<String, WordPairTable>,
     val letterTables: Map<String, LetterTable>,
     val ownParts: OwnPartsCache,
+    /** Eigene Wörter als Suchraum der Suche mit mehreren Tippfehlern ([OwnTypoCache]). */
+    val ownTypo: OwnTypoCache,
+    /** Faktor der Fehlerphase ([TypingPhase]), einmal zum Entscheidungszeitpunkt gelesen; 1 = ohne Phase. */
+    val phaseFactor: Double,
+    /** Faktor der Streuungsphase ([SpreadPhase]) auf die Streuung je Taste, einmal zum Entscheidungszeitpunkt gelesen; 1 = ohne Phase. */
+    val spreadScale: Double,
 )
 
 /** Gelernte Punkte eines Worts samt Sprachprofil ([Scoring.personal]). */

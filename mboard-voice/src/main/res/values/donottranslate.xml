@@ -6,8 +6,9 @@
     <string name="home_intro">Hold the Enter key, speak, let go: the audio goes to the first entry of the list (online provider or local model), and the text comes back into the text field.</string>
     <string name="home_ready">Ready · %s</string>
     <string name="home_missing_provider">Provider missing</string>
-    <string name="home_not_ready">Key or model missing</string>
     <string name="home_models">Local models</string>
+    <string name="home_get_model">Download local model</string>
+    <string name="home_get_model_hint">Speech to text on this device: no key needed, the audio stays on the phone</string>
     <string name="home_prompts">Prompts</string>
     <string name="home_licences">Licences</string>
     <string name="home_privacy">Only what is spoken per recording is sent, plus the prompt. Text from the text field stays on the device. Keys are stored encrypted on this device.</string>
@@ -23,7 +24,7 @@
     <string name="local_entry_hint">Runs on this device: audio and text stay here. The model is downloaded under “Local models”.</string>
     <string name="local_entry_unknown">The app no longer knows this model. Remove the entry.</string>
 
-    <string name="models_hint">A local model runs on this device, even offline. After downloading, tap “Add local” in the “Speech to text” list and drag it to the top.</string>
+    <string name="models_hint">A local model runs on this device, even offline. After the download it becomes the first entry under “Speech to text”.</string>
     <string name="model_info">%1$s · %2$d MB · licence %3$s</string>
     <string name="model_missing">Not downloaded</string>
     <string name="model_part">Partly downloaded: %1$d of %2$d MB</string>
@@ -41,6 +42,7 @@
     <string name="model_add_running">Checking …</string>
     <string name="model_kind">Type</string>
     <string name="kind_parakeet">Parakeet (sherpa-onnx, speech to text)</string>
+    <string name="kind_cohere">Cohere Transcribe 2 (sherpa-onnx, speech to text)</string>
     <string name="source_hub">Hugging Face</string>
     <string name="source_folder">Other HTTPS address</string>
     <string name="field_hub">Hugging Face</string>
@@ -122,6 +124,7 @@
     <string name="failure_cut">answer incomplete</string>
     <string name="failure_model">local model missing or cannot be loaded</string>
     <string name="failure_skipped">not asked, “If local fails: use cloud” is off</string>
+    <string name="gap_key">no key</string>
     <string name="reason_no_provider">No provider with a key for “%s”</string>
     <string name="reason_no_audio">Recording empty or too big</string>
     <string name="reason_too_long">Text too long</string>

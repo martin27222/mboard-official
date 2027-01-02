@@ -32,8 +32,8 @@ class ProbabilityTest {
     )
 
     /** Kern mit N ≈ 20.000 eigenen Punkten samt Wortschatz ([addOwnVocabulary]); [sentence] wird vorher getippt (setzt die Satzsprache). */
-    private fun core(vararg sentence: String, own: Map<String, Double> = emptyMap()): MBoardCore {
-        val core: MBoardCore = newCore(config = config)
+    private fun core(vararg sentence: String, own: Map<String, Double> = emptyMap(), settings: CoreConfig = config): MBoardCore {
+        val core: MBoardCore = newCore(config = settings)
         val vocabulary: Double = core.addOwnVocabulary(own.keys.map { it.lowercase() }.toSet() + sentence, config.halfLifeDays)
         // WHY Füllwort ohne ähnliche Wörter: macht N realistisch, ohne Kandidat zu sein
         core.words.add("qqqqqqqq", 20_000.0 - vocabulary, 0L, config.halfLifeDays, emptyMap())
@@ -222,8 +222,8 @@ class ProbabilityTest {
         core.commit("aondern", "sondern")
         core.onReverted("aondern", { false }, context())
         core.onUnlearned("sondern", 0L)
-        // zurückgeholt, dann "n" gelöscht: anderes Wort -> die Rechnung entscheidet (hier für das eben gelernte "aondern")
-        assertEquals(Decision.Correct("aondern"), core.decide("aonder", "sondern", "sonder"))
+        // zurückgeholt, "n" gelöscht: die Rechnung entscheidet, ohne den Punkt des Zurückholens ([Learner.onComposing], Nutzer 2027-01-01: vorher "aondern")
+        assertEquals(Decision.Correct("sondern"), core.decide("aonder", "sondern", "sonder"))
     }
 
     @Test fun resumedWordIsCorrectedUnlessSwitchedOff() {
@@ -272,7 +272,7 @@ class ProbabilityTest {
     }
 
     @Test fun unknownWordWithoutCandidateStays() {
-        val report: DecisionReport = core(*german).explainGerman("xyzzy")
+        val report: DecisionReport = core(*german).explainGerman("xyzzy", settings = NO_TYPO_SEARCH)
         assertEquals(Decision.KeepTyped, report.decision)
         assertEquals(DecisionReason.NO_CANDIDATE, report.reason)
     }
@@ -389,7 +389,7 @@ class ProbabilityTest {
         core: MBoardCore = newCore(config = config),
         meantWord: Double = 0.0,
     ): Double {
-        return ErrorModel(core.typos, core.meant, core.corrections, spreads = null, nowMs = 0L, config, { emptyMap() }) { meantWord }.weigh(typed, meant, touch, atSentenceStart).weight.factor
+        return ErrorModel(core.typos, core.meant, core.corrections, spreads = null, nowMs = 0L, phaseFactor = 1.0, config, { emptyMap() }) { meantWord }.weigh(typed, meant, touch, atSentenceStart).weight.factor
     }
 
     @Test fun followUpFactorMakesSecondTypoCheaper() {
@@ -457,10 +457,10 @@ class ProbabilityTest {
         core.commit("aondern", "sondern")
         val entry: LogEntry = core.decisionLog.decided().first()
         val text: String = DecisionLogText.details(entry).joinToString("\n")
-        assertTrue(text.contains("Entscheidung: korrigieren auf „sondern“"), text)
+        assertTrue(text.contains("Decision: correct to “sondern”"), text)
         assertFalse(text.contains("Punkte-Modell"), text)
-        assertTrue(text.contains("µs letzter Tastendruck"), text)
-        assertTrue(text.contains("sondern [Original Platz 1]  Vertippen 1,70e-03 (a statt s 0,170 %)"), text)
+        assertTrue(text.contains("µs last key press"), text)
+        assertTrue(text.contains("sondern [original rank 1]  typo 1.70e-03 (a for s 0.170 %)"), text)
     }
 
     private val halfLife: Double get() = config.halfLifeDays
@@ -575,7 +575,7 @@ class ProbabilityTest {
     @Test fun fingerNearMeantKeyRaisesSubstitution() {
         val core: MBoardCore = newCore(config = config)
         val spread = KeySpread(0.3, 0.3)
-        val errors = ErrorModel(core.typos, core.meant, core.corrections, KeySpreads(emptyMap(), spread), 0L, config, { emptyMap() }) { 0.0 }
+        val errors = ErrorModel(core.typos, core.meant, core.corrections, KeySpreads(emptyMap(), spread), 0L, 1.0, config, { emptyMap() }) { 0.0 }
         val o: KeyPoint = qwertz.getValue('o')
         val i: KeyPoint = qwertz.getValue('i')
         fun factor(point: KeyPoint): Double = errors.weigh("hoer", "hier", TouchInput(listOf(null, point, null, null), qwertz), false).weight.factor
@@ -593,7 +593,7 @@ class ProbabilityTest {
     @Test fun touchRatioStepIsOutsideFollowUp() {
         val core: MBoardCore = newCore(config = config)
         val spread = KeySpread(0.3, 0.3)
-        val errors = ErrorModel(core.typos, core.meant, core.corrections, KeySpreads(emptyMap(), spread), 0L, config, { emptyMap() }) { 0.0 }
+        val errors = ErrorModel(core.typos, core.meant, core.corrections, KeySpreads(emptyMap(), spread), 0L, 1.0, config, { emptyMap() }) { 0.0 }
         val o: KeyPoint = qwertz.getValue('o')
         val point = KeyPoint(o.x - 0.6, o.y)
         val ratio: Double = exp(ErrorModel.logDensity(point, qwertz.getValue('i'), spread) - ErrorModel.logDensity(point, o, spread))
@@ -691,7 +691,7 @@ class ProbabilityTest {
     }
 
     @Test fun newWordWithoutCandidatesLearnsFullPoint() {
-        val core: MBoardCore = core(*german)
+        val core: MBoardCore = core(*german, settings = NO_TYPO_SEARCH)
         assertEquals(Decision.KeepTyped, core.decide("Zxqvw"))
         core.type("Zxqvw", languages = dicts)
         assertEquals(1.0, core.words.scoreAt("Zxqvw", 0L, halfLife), 1e-9)

@@ -131,7 +131,7 @@ class FormerRuleCasesTest {
     @Test fun originalSuggestionsLimit() {
         val input: DecisionInput = input("hsllo", original = "Hans", suggestions = listOf("Hans", "hallo"))
         assertEquals(Decision.Correct("hallo"), core().decide(input, dicts))
-        // WHY lettersPerTypo 3 fest: mit 2 (Standard) findet die eigene Suche "halle" (2 Fehler); der Fall prüft nur die Grenze
-        assertEquals(Decision.KeepTyped, core(cfg = config.copy(originalSuggestionsConsidered = 1, lettersPerTypo = 3)).decide(input, dicts))
+        // WHY Suche mit mehreren Tippfehlern aus: sie findet das eigene Wort "halle" (2 Fehler); der Fall prüft nur die Grenze der Vorschläge
+        assertEquals(Decision.KeepTyped, core(cfg = NO_TYPO_SEARCH.copy(originalSuggestionsConsidered = 1)).decide(input, dicts))
     }
 }

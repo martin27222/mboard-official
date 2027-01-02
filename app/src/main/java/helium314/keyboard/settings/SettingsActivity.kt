@@ -51,6 +51,7 @@ import helium314.keyboard.settings.dialogs.ConfirmationDialog
 import helium314.keyboard.settings.dialogs.NewDictionaryDialog
 import helium314.keyboard.settings.screens.gesturedata.END_DATE_EPOCH_MILLIS
 import helium314.keyboard.settings.screens.gesturedata.TWO_WEEKS_IN_MILLIS
+import io.github.martin27222.mboard.MBoardShiftHold // MBOARD 25
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -127,7 +128,9 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
                     else if (showWelcomeWizard) {
                         WelcomeWizard(close = { showWelcomeWizard = false }, finish = this::finish)
                     } else {
-                        SettingsNavHost(onClickBack = { this.finish() })
+                        // MBOARD 25: Shift gehalten -> Start beim Entscheidungs-Protokoll; WHY rememberSaveable: einmal je Aufbau, bleibt beim Drehen
+                        val mboardStart: String = rememberSaveable { MBoardShiftHold.takeStartDestination() ?: SettingsDestination.Settings }
+                        SettingsNavHost(onClickBack = { this.finish() }, startDestination = mboardStart)
                         if (crashReports.isNotEmpty()) {
                             val ctx = LocalContext.current
                             ConfirmationDialog(

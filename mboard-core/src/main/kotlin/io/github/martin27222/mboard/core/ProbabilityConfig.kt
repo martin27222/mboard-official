@@ -284,6 +284,32 @@ data class ProbabilityConfig(
      */
     val splitMaxTypos: Int = 1,
     /**
+     * Suche mit mehreren Tippfehlern ([TypoSearch]): höchstens so viele bearbeitete Einträge je Entscheidung; 0 = Suche aus.
+     * WHY Grenze: die Schranke ε stoppt die Suche sonst erst, wenn ein Kandidat den Bezug hebt; ohne guten Kandidaten (Name, neues Wort) läuft
+     *     sie bis hierher.  Wert: Messung README_MBOARD_RECHENZEIT_SCHRANKEN.md.
+     */
+    val typoSearchMaxSteps: Int = 20_000,
+    /**
+     * Obere Schranke der gelernten Quote je Lücken-Schritt (Buchstabe fehlt, zu viel, umschrieben) in der Suche mit mehreren Tippfehlern ([TypoSteps.indel]).
+     * WHY 0,05: 6-mal die Startquote "fehlt" (0,77 %), 25-mal "zu viel" (0,2 %); lernt jemand eine höhere, findet die Suche Wörter mit
+     *     vielen solchen Schritten etwas später, sie entscheidet aber nichts anders.  **Annahme**, ohne Messung.
+     */
+    val typoSearchIndelRate: Double = 0.05,
+    /** Fehlerphase ([TypingPhase]): Anteil der Basis im Faktor.  Vorgabe Nutzer 2027-01-01: 40 % Basis, 60 % letzte Wörter. */
+    val phaseBaseShare: Double = 0.4,
+    /** Fehlerphase: Wörter im gleitenden Mittel (α = 2 ÷ (N + 1)).  Vorgabe Nutzer 2027-01-01: letzte 10 Wörter. */
+    val phaseWords: Int = 10,
+    /** Fehlerphase: Wörter der langen Quote (Basis des Faktors).  WHY 500: rund ein Tag Tippen, gleicht Phasen aus.  **Annahme**, ohne Messung. */
+    val phaseBaseWords: Int = 500,
+    /** Fehlerphase: Gewicht der Startquote in Wörtern, bis genug eigene vorliegen ([TypingPhase]).  WHY 10: wie die kurze Quote.  **Annahme**, ohne Messung. */
+    val phaseStartWeightWords: Int = 10,
+    /** Fehlerphase: Vorwissen a in erwarteten Fehlern ([TypingPhase]).  WHY 1: ein einzelner Vertipper hebt das Verhältnis höchstens auf 2 (Gegenprüfung PR 265/266, Fund 2).  **Annahme**, ohne Messung. */
+    val phasePriorErrors: Double = 1.0,
+    /** Streuungsphase: Vorwissen a in Werten mit z² = 1 ([SpreadPhase]).  WHY 10: ein Wort mit 5 Buchstaben; gleitend liegen rund 55 Werte vor.  **Annahme**. */
+    val spreadPriorValues: Double = 10.0,
+    /** Fehlerphase: Pause in ms, nach der die Phase verworfen wird.  Vorgabe Nutzer 2027-01-01: 1 Minute. */
+    val phaseResetMs: Long = 60_000L,
+    /**
      * Zwei Tippfehler, einer je Teil ([CompoundSearch], [SplitSearch]), werden nur gesucht, wenn jeder falsche Teil getippt mindestens so lang ist.
      * WHY: ein kurzer Teil mit Fehler passt auf fast alles ("ges" -> 400 Kandidaten); ohne Mindestlänge 2,3-mal so viele Kandidaten je
      *     Tastendruck.  Gemessen 2026-12-24, README_MBOARD_MODELL_WORT_DAVOR.md.
@@ -331,6 +357,13 @@ data class ProbabilityConfig(
         require(pairPriorErrors > 0.0) { "pairPriorErrors must be > 0, was $pairPriorErrors" }
         require(learnedRateFloor in 0.0..1.0) { "learnedRateFloor must be in [0,1], was $learnedRateFloor" }
         require(splitMaxTypos >= 0) { "splitMaxTypos must be >= 0, was $splitMaxTypos" }
+        require(typoSearchMaxSteps >= 0) { "typoSearchMaxSteps must be >= 0, was $typoSearchMaxSteps" }
+        require(phaseBaseShare in 0.0..1.0) { "phaseBaseShare must be in [0,1], was $phaseBaseShare" }
+        require(phaseWords >= 1 && phaseStartWeightWords >= 1) { "phaseWords and phaseStartWeightWords must be >= 1, was $phaseWords, $phaseStartWeightWords" }
+        require(phaseBaseWords > phaseWords) { "phaseBaseWords must be > phaseWords, was $phaseBaseWords" }
+        require(spreadPriorValues > 0.0) { "spreadPriorValues must be > 0, was $spreadPriorValues" }
+        require(phasePriorErrors > 0.0 && phaseResetMs > 0L) { "phasePriorErrors and phaseResetMs must be > 0, was $phasePriorErrors, $phaseResetMs" }
+        require(typoSearchIndelRate > 0.0 && typoSearchIndelRate <= 1.0) { "typoSearchIndelRate must be in (0,1], was $typoSearchIndelRate" }
         require(defaultSpread > 0.0) { "defaultSpread must be > 0, was $defaultSpread" }
         require(pairPrior > 0.0) { "pairPrior must be > 0, was $pairPrior" }
         require(pairDiscount in 0.0..1.0) { "pairDiscount must be in [0,1], was $pairDiscount" }

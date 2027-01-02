@@ -11,7 +11,7 @@ class AccentLanguageTest {
     private val halfLife: Double = config.halfLifeDays
 
     private fun MBoardCore.factor(typed: String, candidate: String, languages: Map<String, Double>): Double =
-        ErrorModel(typos, meant, corrections, spreads = null, nowMs = 0L, config = config, languagesOf = { languages }) { 0.0 }
+        ErrorModel(typos, meant, corrections, spreads = null, nowMs = 0L, phaseFactor = 1.0, config = config, languagesOf = { languages }) { 0.0 }
             .weigh(typed, candidate, touch = null, atSentenceStart = false).weight.factor
 
     /**
@@ -140,7 +140,7 @@ class AccentLanguageTest {
         val q: Double = p.accentForgotten
         val pooled: Double = (10.0 + k * q) / (40.0 + k)
         // ö ohne eigene Zählung, klein: Faktor der Schreibweise (alle klein) ist 1
-        val factor: Double = ErrorModel(core.typos, core.meant, core.corrections, spreads = null, nowMs = 0L, config = same, languagesOf = { emptyMap() }) { 0.0 }
+        val factor: Double = ErrorModel(core.typos, core.meant, core.corrections, spreads = null, nowMs = 0L, phaseFactor = 1.0, config = same, languagesOf = { emptyMap() }) { 0.0 }
             .weigh("kor", "kör", touch = null, atSentenceStart = false).weight.factor
         assertEquals(pooled, factor, 1e-12)
     }

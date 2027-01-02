@@ -42,10 +42,11 @@ class AcceptedExceptionsTest {
         assertTrue(core.ratio("uns", "treffen", "und", 1.49) > config.probability.correctionRatio)
     }
 
-    @Test fun sevenTyposAreOutsideTheSearch() {
-        // "benuzterfeuenlciuz": Suche nach 7 Fehlern kostet zu viel Rechenzeit
+    @Test fun sevenTyposInAnOwnWordAreFound() {
+        // "benuzterfeuenlciuz": gekippt zur gewollten Seite (2027-01-01): eigene Wörter stehen in der Suche mit beliebig vielen Fehlern
+        //     ([TypoSearch]); vorher KeepTyped, weil die eigene Suche höchstens 4 Fehler zuließ
         val core: MBoardCore = coreWith(16_302.0, mapOf("benutzerfreundlich" to 5.0))
         val report: DecisionReport = Scoring.explain(input("benuzterfeuenlciuz"), core.scoringData(language), config)
-        assertEquals(Decision.KeepTyped, report.decision)
+        assertEquals(Decision.Correct("benutzerfreundlich"), report.decision)
     }
 }

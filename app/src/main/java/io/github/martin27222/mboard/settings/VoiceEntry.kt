@@ -1,4 +1,4 @@
-// WHAT: Eintrag „Sprechen statt tippen“ auf der obersten Einstellungs-Seite: öffnet die Zusatz-App; fehlt sie, ein Fenster mit Obtainium und APK direkt; fehlt das Mikrofon-Recht, die Abfrage.
+// WHAT: Eintrag „Diktieren (Sprache zu Text)“ auf der obersten Einstellungs-Seite: öffnet die Zusatz-App; fehlt sie, ein Fenster mit Obtainium und APK direkt; fehlt das Mikrofon-Recht, die Abfrage.
 // WHY: Anbieter, Schlüssel und Prompts stehen in der Zusatz-App, weil nur sie Internet hat; hier gibt es deshalb keine eigene Seite.
 package io.github.martin27222.mboard.settings
 

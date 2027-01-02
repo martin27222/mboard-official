@@ -24,9 +24,10 @@ import io.github.martin27222.mboard.core.VoicePrompt
 /** Nur im Haupt-Thread. */
 class VoiceConnection(private val context: Context, private val listener: Listener) {
     interface Listener {
-        fun onServiceAnswer(version: Int, isReady: Boolean, prompts: List<VoicePrompt>)
+        fun onServiceAnswer(version: Int, isReady: Boolean, prompts: List<VoicePrompt>, reason: String)
         fun onServiceLost()
         fun onServiceUnavailable()
+        fun onPermissionMissing()
         fun onResult(job: Int, outcome: Outcome, text: String, reason: String)
     }
 
@@ -38,11 +39,17 @@ class VoiceConnection(private val context: Context, private val listener: Listen
         if (!VoiceAccess.hasCompanion(context)) return listener.onServiceUnavailable()
         val next = Link()
         link = next
-        if (!bind(next)) {
-            disconnect()
-            listener.onServiceUnavailable()
+        val bound: Bound = bind(next)
+        if (bound == Bound.YES) return
+        disconnect()
+        when (bound) {
+            Bound.NO -> listener.onServiceUnavailable()
+            Bound.NO_PERMISSION -> listener.onPermissionMissing()
+            Bound.YES -> Unit
         }
     }
+
+    private enum class Bound { YES, NO, NO_PERMISSION }
 
     fun disconnect() {
         val old: Link = link ?: return
@@ -58,12 +65,12 @@ class VoiceConnection(private val context: Context, private val listener: Listen
         audio.use { link?.send(VoiceContract.SEND, data) }
     }
 
-    private fun bind(next: Link): Boolean {
+    private fun bind(next: Link): Bound {
         val intent = Intent().setComponent(ComponentName(BuildConfig.MBOARD_VOICE_PACKAGE, VoiceContract.SERVICE))
         return try {
-            context.bindService(intent, next, BIND_FLAGS)
+            if (context.bindService(intent, next, BIND_FLAGS)) Bound.YES else Bound.NO
         } catch (_: SecurityException) {
-            false // Recht fehlt: Tastatur vor der Zusatz-App installiert
+            Bound.NO_PERMISSION // WHY: die Signatur passt (hasCompanion), also fehlt das Recht; vermutlich Tastatur vor der Zusatz-App installiert
         }
     }
 
@@ -119,6 +126,7 @@ class VoiceConnection(private val context: Context, private val listener: Listen
         val names: Array<out String> = data.getStringArray(VoiceContract.KEY_PROMPT_NAMES).orEmpty()
         listener.onServiceAnswer(
             data.getInt(VoiceContract.KEY_VERSION), data.getBoolean(VoiceContract.KEY_READY), ids.zip(names) { id, name -> VoicePrompt(id, name) },
+            data.getString(VoiceContract.KEY_REASON).orEmpty(),
         )
     }
 

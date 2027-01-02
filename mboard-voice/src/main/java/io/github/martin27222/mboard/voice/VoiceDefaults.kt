@@ -40,11 +40,16 @@ object VoiceDefaults {
     /** WHY 4: so gemessen auf dem Pixel 9a (RTF 0,05); mehr Threads bremsen die kleinen Kerne. */
     const val LOCAL_THREADS = 4
 
+    /** Arten, die die eingebaute Laufzeit lädt (Version aus dem Bau). */
+    val kinds: List<ModelKind> = ModelKind.entries.filter { it.runsOn(BuildConfig.SHERPA_VERSION) }
+
     /**
      * Eingebaute Modelle zum Rechnen auf dem Gerät (dazu eigene: VoiceStore.addedModels); Quelle mit festem Commit, Größe und SHA-256 je Datei (Messung 2026-12-29, Pixel 9a).
-     * WHY nur Parakeet: schnellstes und genauestes der Messung (27 s Ton in 1,5 s, WER 1,7 %), 25 europäische Sprachen.
+     * WHY Parakeet zuerst: schnellstes und genauestes der Messung (27 s Ton in 1,5 s, WER 1,7 %), 25 europäische Sprachen.
+     * Neues Modell: Eintrag hier; neue Art: `ModelKind` (Rollen, `minRuntime`).  Verworfen (Nutzer 2026-12-31): Cohere Transcribe 2 Nano, weil nicht besser als
+     * Parakeet (x86, 637 s: gleiche Zeit und WER), 14 Sprachen ohne Ungarisch; die Art `COHERE` bleibt für „Modell hinzufügen“.
      */
-    val models: List<LocalModel> = listOf(
+    val catalog: List<LocalModel> = listOf(
         LocalModel(
             id = PARAKEET_ID,
             title = "Parakeet TDT 0.6B v3",
@@ -59,4 +64,7 @@ object VoiceDefaults {
             ),
         ),
     )
+
+    /** Angebotene eingebaute Modelle: nur Arten, die die Laufzeit lädt. */
+    val models: List<LocalModel> = catalog.filter { it.kind in kinds }
 }

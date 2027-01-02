@@ -32,6 +32,7 @@ import helium314.keyboard.latin.utils.GestureDataGatheringSettings
 import helium314.keyboard.latin.utils.RecapitalizeMode
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.prefs
+import io.github.martin27222.mboard.MBoardShiftHold // MBOARD 25
 import io.github.martin27222.mboard.MBoardVoice // MBOARD 24
 import kotlin.math.abs
 
@@ -190,6 +191,11 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
         }
         KeyboardActionListener.CustomAction.TOUCHPAD_OFF -> {
             keyboardSwitcher.mainKeyboardView?.alpha = 1f
+            true
+        }
+        KeyboardActionListener.CustomAction.MBOARD_OPEN_DECISION_LOG -> { // MBOARD 25
+            MBoardShiftHold.requestDecisionLog()
+            latinIME.launchSettings()
             true
         }
         KeyboardActionListener.CustomAction.PERFORM_HAPTIC -> {

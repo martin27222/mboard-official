@@ -20,6 +20,9 @@ object MBoardPrefs {
     const val SCORING_ENABLED: String = "mboard_scoring_enabled"
     const val CAPITALIZE_SENTENCE_START: String = "mboard_capitalize_sentence_start"
     const val JOIN_WORDS_ENABLED: String = "mboard_join_words_enabled"
+    const val PHASE_ENABLED: String = "mboard_phase_enabled"
+    const val SPREAD_PHASE_ENABLED: String = "mboard_spread_phase_enabled"
+    const val DECIDE_WHILE_TYPING: String = "mboard_decide_while_typing"
     const val CORRECT_RESUMED_WORDS: String = "mboard_correct_resumed_words"
     const val LEARN_SENTENCE_START: String = "mboard_learn_sentence_start"
     const val UNLEARN_REACH_WORDS: String = "mboard_unlearn_reach_words"
@@ -48,6 +51,10 @@ object MBoardPrefs {
 
     /** WHY hier statt CoreConfig: reine Anzeige-Einstellung der Versatz-Seite, der Kern kennt sie nicht. */
     const val FINGER_VERBOSE_DEFAULT: Boolean = false
+    const val DECISION_LOG_SHIFT: String = "mboard_decision_log_shift"
+
+    /** WHY hier statt CoreConfig: Tastenkürzel der Android-Seite ([MBoardShiftHold]), der Kern kennt es nicht. */
+    const val DECISION_LOG_SHIFT_DEFAULT: Boolean = true
     const val KEY_CHOICE_ENABLED: String = "mboard_key_choice_enabled"
     const val KEY_CHOICE_CORE: String = "mboard_key_choice_core"
     const val PAIRS_ENABLED: String = "mboard_pairs_enabled"
@@ -115,6 +122,9 @@ object MBoardPrefs {
         scoringEnabled = prefs.getBoolean(SCORING_ENABLED, DEFAULTS.scoringEnabled),
         capitalizeSentenceStart = prefs.getBoolean(CAPITALIZE_SENTENCE_START, DEFAULTS.capitalizeSentenceStart),
         joinWordsEnabled = prefs.getBoolean(JOIN_WORDS_ENABLED, DEFAULTS.joinWordsEnabled),
+        phaseEnabled = prefs.getBoolean(PHASE_ENABLED, DEFAULTS.phaseEnabled),
+        spreadPhaseEnabled = prefs.getBoolean(SPREAD_PHASE_ENABLED, DEFAULTS.spreadPhaseEnabled),
+        decideWhileTyping = prefs.getBoolean(DECIDE_WHILE_TYPING, DEFAULTS.decideWhileTyping),
         correctResumedWords = prefs.getBoolean(CORRECT_RESUMED_WORDS, DEFAULTS.correctResumedWords),
         learnSentenceStart = prefs.getBoolean(LEARN_SENTENCE_START, DEFAULTS.learnSentenceStart),
         unlearnReachWords = number(prefs, UNLEARN_REACH_WORDS, DEFAULTS.unlearnReachWords.toDouble()).roundToInt(),
@@ -128,8 +138,9 @@ object MBoardPrefs {
         deleteThreshold = number(prefs, DELETE_THRESHOLD, DEFAULTS.deleteThreshold),
         decisionLogEnabled = prefs.getBoolean(DECISION_LOG_ENABLED, DEFAULTS.decisionLogEnabled),
         decisionLogWords = number(prefs, DECISION_LOG_WORDS, DEFAULTS.decisionLogWords.toDouble()).roundToInt(),
-        originalSuggestionsConsidered =
+        originalSuggestionsConsidered = CoreConfig.storedOriginalSuggestions(
             number(prefs, ORIGINAL_SUGGESTIONS_CONSIDERED, DEFAULTS.originalSuggestionsConsidered.toDouble()).roundToInt(),
+        ),
         languageEnabled = prefs.getBoolean(LANGUAGE_ENABLED, DEFAULTS.languageEnabled),
         languageStay = number(prefs, LANGUAGE_STAY, DEFAULTS.languageStay),
         typosEnabled = prefs.getBoolean(TYPOS_ENABLED, DEFAULTS.typosEnabled),

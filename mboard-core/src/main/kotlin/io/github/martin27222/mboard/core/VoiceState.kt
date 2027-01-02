@@ -32,8 +32,8 @@ sealed interface VoiceState {
     /** [promptId] null = Rohtext (nicht formen); [field]: Textfeld beim Senden; [sent]: Ton ist bei der Zusatz-App. */
     data class Converting(val job: Int, val promptId: String?, val field: Int, val sinceMs: Long, val sent: Boolean) : VoiceState
 
-    /** [detail]: Grund der Zusatz-App in Klartext; [rawText]: erkannt, aber nicht geformt; [promptId]: für „Erneut“, null = Rohtext. */
-    data class Failed(val why: VoiceFailure, val detail: String, val rawText: String?, val promptId: String?) : VoiceState
+    /** [detail]: Grund der Zusatz-App in Klartext; [rawText]: erkannt, aber nicht geformt; [promptId]: für „Erneut“, null = Rohtext; [hasAudio]: Ton liegt (noch) bereit, „Erneut“ möglich. */
+    data class Failed(val why: VoiceFailure, val detail: String, val rawText: String?, val promptId: String?, val hasAudio: Boolean) : VoiceState
 
     /** Text ist da, aber nicht eingefügt (Feld gewechselt, Tastatur zu, Feld nimmt nichts an). */
     data class Ready(val text: String) : VoiceState
@@ -52,8 +52,26 @@ enum class VoiceFailure {
     OUTDATED,
     CONNECTION,
 
-    /** Kein brauchbarer Ton; „Erneut“ hilft nicht. */
-    NO_RECORDING,
+    /** Android verweigert die Verbindung: der Tastatur fehlt das Recht der Zusatz-App (vermutlich vor ihr installiert). */
+    PERMISSION,
+
+    // WHY drei statt „keine Aufnahme“: die Abhilfe unterscheidet sich (Mikrofon frei machen, lauter sprechen, neu aufnehmen).  Bei allen hilft „Retry“ nicht.
+    /** Aufnahme beginnt nicht (Mikrofon belegt oder gesperrt). */
+    MICROPHONE,
+
+    /** Aufnahme lief, das Mikrofon lieferte aber keinen Ton. */
+    NO_SOUND,
+
+    /** Ton da, aber die Datei ist nicht lesbar oder fehlt beim Senden. */
+    UNREADABLE,
+}
+
+/** Ergebnis von [VoiceEffect.SaveRecording] (oder eines gescheiterten Beginns); [failure] null = Ton liegt bereit. */
+enum class Saved(val failure: VoiceFailure?) {
+    OK(null),
+    MICROPHONE(VoiceFailure.MICROPHONE),
+    NO_SOUND(VoiceFailure.NO_SOUND),
+    UNREADABLE(VoiceFailure.UNREADABLE),
 }
 
 enum class VoiceAction { SEND, DISCARD, STOP, RETRY, INSERT, INSERT_RAW, UNDO, OPEN_APP, GET_APP }
@@ -68,7 +86,7 @@ fun actionsOf(state: VoiceState): List<VoiceAction> = when (state) {
         if (state.why == VoiceFailure.NOT_SET_UP) add(VoiceAction.OPEN_APP)
         if (state.why == VoiceFailure.OUTDATED) add(VoiceAction.GET_APP)
         if (state.rawText != null) add(VoiceAction.INSERT_RAW)
-        if (state.why != VoiceFailure.NO_RECORDING) add(VoiceAction.RETRY)
+        if (state.hasAudio) add(VoiceAction.RETRY)
         add(VoiceAction.DISCARD)
     }
     is VoiceState.Ready -> listOf(VoiceAction.INSERT, VoiceAction.DISCARD)

@@ -39,7 +39,7 @@ class DecisionLogTest {
         assertEquals("rechenzei", missed.lastDecided)
         val text: String = DecisionLogText.entryText(missed, "13:59:42")
         assertTrue(text.startsWith("13:59:42  rechenzeit → rechenzeit"), text)
-        assertTrue(text.contains("Letzte fertige Rechnung: für „rechenzei“"), text)
+        assertTrue(text.contains("Last finished calculation: for “rechenzei”"), text)
     }
 
     /** Nachträgliche Korrektur (App): das Wort wird erst übernommen, wenn das nächste schon entschieden wird. */
@@ -133,9 +133,9 @@ class DecisionLogTest {
         typeAndCommit("peinzipiell", "peinzipiell")
         val text: String = DecisionLogText.all(core.decisionLog.decided()) { "12:00:00" }
         assertTrue(text.startsWith("12:00:00  peinzipiell → peinzipiell"), text)
-        assertTrue(text.contains("Entscheidung: "), text)
-        assertTrue(text.contains("Eigene ähnliche Wörter (höchster Score): zugelassen"), text)
-        assertTrue(text.contains("  prinzipiell  Abstand 1  Score 1,00 (Profil ohne)"), text)
+        assertTrue(text.contains("Decision: "), text)
+        assertTrue(text.contains("Own similar words (highest score): allowed"), text)
+        assertTrue(text.contains("  prinzipiell  Distance 1  Score 1.00 (profile none)"), text)
     }
 
     @Test fun entryTextMatchesAllForSingleEntry() {
@@ -156,13 +156,13 @@ class DecisionLogTest {
         val text: String = DecisionLogText.details(entry).joinToString("\n")
         // Sprach-HMM: "the" steht nur im englischen Wörterbuch -> gelernt mit Profil en ≈ 100 %; Vorhersage danach en 93 % (b nach 1 Wortpaar gelernt,
         //     Langzeit-Anteile aus 2 Wörtern + Vorab-Gewicht).  Bis 2026-12-15 (Fenster + Mindestanteil): en 59 %, Profil de 88 %.
-        assertTrue(text.contains("Sprache: en 93 %, de 7 % | Getipptes: en | Wort davor: „wir“"), text)
-        assertTrue(text.contains("  1. die  Score 1000000  norm. 0,100  (main)  Sprache de"), text)
-        assertTrue(text.contains("eigen 1,00, Wörterbuch en 4,80 %, neue Folge 5,85e-05, Paar 1,00"), text)
+        assertTrue(text.contains("Language: en 93 %, de 7 % | Typed word: en | Previous word: “wir”"), text)
+        assertTrue(text.contains("  1. die  Score 1000000  norm. 0.100  (main)  Language de"), text)
+        assertTrue(text.contains("own 1.00, dictionary en 4.80 %, new sequence 5.85e-05, pair 1.00"), text)
         // ν je Sprache, gelernt: je 1 neues Wort in de und en, Startwert (de 0,7 %, en 0,5 %) zählt wie 1.000 Wörter
         //     → de (1 + 7) ÷ (1 + 1.000), en (1 + 5) ÷ (1 + 1.000)
-        assertTrue(text.contains("N 2, neue Wörter de 0,799 %, en 0,599 %"), text)
-        assertTrue(text.contains("  die [Original Platz 1]  Vertippen 8,67e-06 (t statt d 0,170 %, h statt i 0,170 %)"), text)
+        assertTrue(text.contains("N 2, new words de 0.799 %, en 0.599 %"), text)
+        assertTrue(text.contains("  die [original rank 1]  typo 8.67e-06 (t for d 0.170 %, h for i 0.170 %)"), text)
     }
 
     @Test fun entryShowsFingerOffsetPerLetter() {
@@ -174,9 +174,9 @@ class DecisionLogTest {
         core.decide(input("as", touch = touch), NO_LANGUAGES) { originalView() }
         core.commit("as", "as")
         val text: String = DecisionLogText.details(core.decisionLog.decided().first()).joinToString("\n")
-        assertTrue(text.contains("Finger-Versatz (Tasten, x|y):"), text)
-        assertTrue(text.contains("  s nach a: roh 2,35|1,40 − Versatz +0,35|-0,10 → 2,00|1,50  (S3 n 12 w 0,57|0,00)"), text)
-        assertTrue(!text.contains("  a Wortanfang"), text) // ohne Versatz keine Zeile
+        assertTrue(text.contains("Finger offset (keys, x|y):"), text)
+        assertTrue(text.contains("  s after a: raw 2.35|1.40 − offset +0.35|-0.10 → 2.00|1.50  (S3 n 12 w 0.57|0.00)"), text)
+        assertTrue(!text.contains("  a word start"), text) // ohne Versatz keine Zeile
     }
 
     @Test fun entryShowsTimeBetweenTaps() {
@@ -184,7 +184,7 @@ class DecisionLogTest {
         core.decide(input("eien", touch = touch), NO_LANGUAGES) { originalView() }
         core.commit("eien", "eien")
         val text: String = DecisionLogText.details(core.decisionLog.decided().first()).joinToString("\n")
-        assertTrue(text.contains("Tipp-Abstand (ms): e-i 143, i-e 38\n"), text) // letzter Tipp ohne Zeit fehlt
+        assertTrue(text.contains("Tap gap (ms): e-i 143, i-e 38\n"), text) // letzter Tipp ohne Zeit fehlt
     }
 
     // Stelle 1 (Tastenwahl beim Tippen) je Buchstabe im Protokoll: Kern nur gezählt, geänderte Taste mit den 3 wahrscheinlichsten
@@ -198,7 +198,17 @@ class DecisionLogTest {
         core.decide(input("as", touch = touch), NO_LANGUAGES) { originalView() }
         core.commit("as", "as")
         val text: String = DecisionLogText.details(core.decisionLog.decided().first()).joinToString("\n")
-        assertTrue(text.contains("Tastenwahl (beim Tippen, Wahrscheinlichkeit je Taste): 1 im Kern"), text)
-        assertTrue(text.contains("  d → s  (Rechteck d; s 62 %, d 35 %, f 2 %)"), text)
+        assertTrue(text.contains("Key choice (while typing, probability per key): 1 in core"), text)
+        assertTrue(text.contains("  d → s  (rectangle d; s 62 %, d 35 %, f 2 %)"), text)
+    }
+
+    @Test fun densityRatioShowsAsFactor() {
+        // Gerät 2027-01-01: "u statt i 160 %" las sich wie ein Rechenfehler; ein Dichte-Verhältnis darf über 1 liegen
+        val keys: Map<Char, KeyPoint> = mapOf('h' to KeyPoint(6.0, 1.5), 'a' to KeyPoint(1.0, 1.5), 's' to KeyPoint(2.0, 1.5), 'u' to KeyPoint(7.0, 0.5))
+        val touch = TouchInput(listOf(KeyPoint(6.0, 1.5), KeyPoint(1.6, 1.5), KeyPoint(7.0, 0.5), KeyPoint(2.0, 1.5)), keys, otherKeys = emptyMap())
+        core.decide(input("hsus", original = "haus", touch = touch), NO_LANGUAGES) { originalView("haus", hasCorrection = true) }
+        core.commit("hsus", "haus")
+        val text: String = DecisionLogText.details(core.decisionLog.decided().first()).joinToString("\n")
+        assertTrue(Regex("s for a × [0-9.]+ finger 0.6 keys").containsMatchIn(text), text)
     }
 }

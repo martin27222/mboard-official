@@ -9,11 +9,11 @@
 |---|---|---|
 | **Obtainium** (empfohlen, Updates kommen automatisch) | [In Obtainium hinzufügen](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.martin27222.mboard%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmartin27222%2Fmboard-official%22%2C%22author%22%3A%22martin27222%22%2C%22name%22%3A%22MBoard%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22MBoard%5B.%5Dapk%24%5C%22%7D%22%7D) | [In Obtainium hinzufügen](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.martin27222.mboard.voice%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmartin27222%2Fmboard-official%22%2C%22author%22%3A%22martin27222%22%2C%22name%22%3A%22MBoard%20Voice%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22MBoard-Voice%5C%22%7D%22%7D) |
 | **APK direkt** (neueste Version, Updates von Hand) | [MBoard.apk](https://github.com/martin27222/mboard-official/releases/latest/download/MBoard.apk) | [MBoard-Voice.apk](https://github.com/martin27222/mboard-official/releases/latest/download/MBoard-Voice.apk) |
-| **QR-Code** (am PC lesen, mit dem Handy scannen) | <img src="art/install/qr_obtainium_mboard.svg" width="140" alt="QR-Code: MBoard in Obtainium"> | <img src="art/install/qr_obtainium_voice.svg" width="140" alt="QR-Code: MBoard Voice in Obtainium"> |
+| **QR-Code für Obtainium** (am PC öffnen, mit dem Handy scannen; öffnet Obtainium mit fertigem Eintrag) | [QR-Code zeigen](art/install/qr_obtainium_mboard.svg) | [QR-Code zeigen](art/install/qr_obtainium_voice.svg) |
 
-**Sprechen statt tippen** (optional): Enter halten und sprechen; ein Anbieter im Netz oder ein Modell auf dem Handy macht Text daraus.  Dafür gibt es die Zusatz-App „MBoard Voice“, weil die Tastatur bewusst kein Internet-Recht hat: so kann nichts Getipptes das Handy verlassen.  MBoard zeigt den Weg auch selbst: Einstellungen → „Sprechen statt tippen“.
+**Diktieren (Sprache zu Text)** (optional): Enter halten und sprechen; ein Anbieter im Netz oder ein Modell auf dem Handy macht Text daraus.  Dafür gibt es die Zusatz-App „MBoard Voice“, weil die Tastatur bewusst kein Internet-Recht hat: so kann nichts Getipptes das Handy verlassen.  MBoard zeigt den Weg auch selbst: Einstellungen → „Dictation (speech to text)“.
 
-**MBoard schon über Obtainium installiert?**  Ein Release enthält jetzt zwei APKs.  In Obtainium bei MBoard: Einstellungen der App → „APKs nach regulärem Ausdruck filtern“ → `MBoard[.]apk$` eintragen.  Oder MBoard dort löschen und über den Link oben neu hinzufügen (die App selbst bleibt installiert).
+**MBoard schon über Obtainium installiert?**  Ein Release enthält jetzt zwei APKs.  MBoard in Obtainium löschen und über den Link oben neu hinzufügen; die App selbst bleibt installiert.  (Oder von Hand: in Obtainium bei MBoard Einstellungen der App → „APKs nach regulärem Ausdruck filtern“ → `MBoard[.]apk$` eintragen.)
 
 **Echtheit prüfen** mit [AppVerifier](https://github.com/soupslurpr/AppVerifier): Text unten kopieren und an AppVerifier teilen (beide Apps haben denselben Schlüssel).
 
@@ -43,28 +43,34 @@ andere Sprachen: [HeliBoard-Wörterbücher](https://codeberg.org/Helium314/aosp-
 **Ergebnis:** Du vertippst dich seltener, und das Tippen fühlt sich viel "smoother" an.
 
 ## 2. MBoard hat eine sehr genaue Autokorrektur
-| Tippfehler | Beispiel (HeliBoard in Klammern) | HeliBoard korrigiert | MBoard korrigiert |
-|---|---|---|---|
-| Richtig getippt (bleibt stehen) | | 100 % | 100 % |
-| Nachbartaste getroffen | „nut“ → „nur“ (bleibt „nut“) | 89 % | 98 % |
-| Buchstabe fehlt | „Tich“ → „Tisch“ („Sich“) | 48 % | 78 % |
-| Buchstabe doppelt | „Kuuchen“ → „Kuchen“ („Küchen“) | 80 % | 94 % |
-| Buchstaben vertauscht | „sher“ → „sehr“ („aber“) | 82 % | 95 % |
-| Zwei Fehler in einem Wort | „Teempertur“ → „Temperatur“ (bleibt) | 14 % | 77 % |
-| Umlaut vergessen | „ware“ → „wäre“ (bleibt) | 76 % | 86 % |
-| Großschreibung vergessen | „schule“ → „Schule“ (bleibt) | 89 % | 93 % |
-| Leerzeichen vergessen | „bittevorsichtig“ → „bitte vorsichtig“ (bleibt) | 81 % | 96 % |
-| Buchstabe statt Leertaste | „dochbschon“ → „doch schon“ („dich schon“) | 74 % | 99 % |
-| Leerzeichen und Buchstabe vergessen | „warfalch“ → „war falsch“ (bleibt) | 15 % | 80 % |
-| Neues Wort, das in keinem Wörterbuch steht, bleibt stehen | „Überraschungstouren“ („Überraschungstüten“) | 59 % | 95 % |
-| Tippfehler in so einem neuen Wort | „Überraschujgstouren“ → „Überraschungstouren“ (bleibt) | 0 % | 92 % |
 
-Gemessen mit denselben Eingaben für beide: Wörter aus 230 deutschen Alltagssätzen mit künstlich eingebauten Tippfehlern (meist 250 je Zeile; Umlaut 29, Großschreibung 56), 600 Wörter aus weiteren Sätzen mit zwei Fehlern und 500 seltene lange Wörter, die für den Test aus dem Wörterbuch entfernt wurden.  Beide Tastaturen frisch installiert, ohne Gelerntes, mit demselben Wörterbuch und derselben Wortsuche (der von HeliBoard); HeliBoard mit seinen Standard-Einstellungen.  Die Zahlen zeigen den Unterschied der beiden Tastaturen, nicht die genaue Trefferquote im Alltag.
+| Tippfehler                               | Beispiel (HeliBoard in Klammern)         | HeliBoard korrigiert | MBoard korrigiert |
+| ---------------------------------------- | ---------------------------------------- | -------------------- | ----------------- |
+| Richtig getippt (bleibt stehen)          |                                          | 100 %                | 100 %             |
+| Nachbartaste getroffen                   | „nut“ → „nur“ (bleibt „nut“)             | 89 %                 | 98 %              |
+| Buchstabe fehlt                          | „Tich“ → „Tisch“ („Sich“)                | 48 %                 | 78 %              |
+| Buchstabe doppelt                        | „Kuuchen“ → „Kuchen“ („Küchen“)          | 80 %                 | 94 %              |
+| Buchstaben vertauscht                    | „sher“ → „sehr“ („aber“)                 | 82 %                 | 95 %              |
+| Zwei Fehler in einem Wort                | „Teempertur“ → „Temperatur“ (bleibt)     | 14 %                 | 77 %              |
+| 3+ Fehler in einem Wort (bei 15% Vertippern) | „Otppukn“ → „Option“ (bleibt) | 11 %                 | 69 %              |
+| Umlaut vergessen                         | „ware“ → „wäre“ (bleibt)                 | 76 %                 | 86 %              |
+| Großschreibung vergessen                 | „schule“ → „Schule“ (bleibt)             | 89 %                 | 93 %              |
+| Leerzeichen vergessen                    | „bittevorsichtig“ → „bitte vorsichtig“ (bleibt) | 81 %                 | 96 %              |
+| Buchstabe statt Leertaste                | „dochbschon“ → „doch schon“ („dich schon“) | 74 %                 | 99 %              |
+| Leerzeichen und Buchstabe vergessen      | „warfalch“ → „war falsch“ (bleibt)       | 15 %                 | 80 %              |
+| Neues Wort, das in keinem Wörterbuch steht, bleibt stehen | „Überraschungstouren“ („Überraschungstüten“) | 59 %                 | 95 %              |
+| Tippfehler in so einem neuen Wort        | „Überraschujgstouren“ → „Überraschungstouren“ (bleibt) | 0 %                  | 92 %              |
 
-Dazu lernt MBoard mit:
-- Ein Name wie „Kowalczyk“ wird nach einmal Zurücknehmen nicht mehr zu „Kowalski“ geändert.
-- Eigene, typische Tippfehler werden schneller erkannt.
-- Eigene Kürzel: „mfg“ → „Mit freundlichen Grüßen“.
+Gemessen mit denselben Eingaben für beide: Wörter aus 230 deutschen Alltagssätzen mit künstlich eingebauten Tippfehlern (meist 250 je Zeile; Umlaut 29, Großschreibung 56), 600 Wörter aus weiteren Sätzen mit zwei Fehlern und 500 seltene lange Wörter, die für den Test aus dem Wörterbuch entfernt wurden.  Beide Tastaturen frisch installiert, ohne Gelerntes, mit demselben Wörterbuch und derselben Wortsuche (der von HeliBoard; MBoard sucht bei mehreren Fehlern zusätzlich selbst in seinen 20.000 häufigsten Wörtern); HeliBoard mit seinen Standard-Einstellungen.  Die Zeile „3+ Fehler“ stammt aus einer eigenen Messung: Wörter aus echten deutschen Sätzen, jede Taste mit 15 % Fehlerquote, davon 246 Wörter mit 3 oder mehr Fehlern.  Die Zahlen zeigen den Unterschied der beiden Tastaturen, nicht die genaue Trefferquote im Alltag.
+
+
+## 3. MBoard lernt deine häufig getippten Wörter
+
+Wörter, die du öfter tippst, werden gelernt und bei der Korrektur berücksichtigt.
+- Ein Name wie „Kowalczyk“ wird nach Zurücknehmen der Korrektur nicht mehr zu „Kowalski“ geändert.
+- Eigene, typische Tippfehler werden schneller erkannt. („ubd“ → „und“)
+- Du kannst eigene, feste Kürzel konfigurieren: „mfg“ → „Mit freundlichen Grüßen“.
+
 
 ## Warum funktioniert das gut?
 
@@ -129,7 +135,17 @@ Das Getippte stehen zu lassen, liegt in allen Fällen unter 0,1 %.  Gerechnet wi
 - Die App hat **keine Internet-Berechtigung**. Alles Gelernte bleibt auf dem Gerät.
 - Nur die Zusatz-App „MBoard Voice“ hat Internet. Sie bekommt nur, was gesprochen wird, nie Getipptes. Mit einem Modell auf dem Handy geht es nach dem einmaligen Laden ganz ohne Internet; nur ein Tipp auf „Style“ schickt den Text an den dafür eingestellten Anbieter.
 - Gelerntes kann exportiert und wieder eingespielt werden, z. B. beim Handywechsel.
-- Jede Funktion lässt sich einzeln ausschalten (Einstellungen → „Persönliche Autokorrektur“).
+- Jede Funktion lässt sich einzeln ausschalten (Einstellungen → „Personal autocorrect“).
+
+**Welche App braucht welches Recht?**
+
+| App | Recht | Wofür | Abschalten |
+|---|---|---|---|
+| MBoard (Tastatur) | Mikrofon | Aufnahme beim Diktieren (Enter halten); Android fragt beim ersten Mal | Android-Einstellungen → Apps → MBoard → Berechtigungen; dann geht nur Diktieren nicht |
+| MBoard (Tastatur) | Kontakte (optional) | Namen aus den Kontakten vorschlagen; nur nach Einschalten in den Einstellungen | dort ausschalten oder Recht entziehen |
+| MBoard (Tastatur) | Internet | **keins** | – |
+| MBoard Voice | Internet | Ton an den Anbieter senden, Text formen („Style“), Modell einmalig laden | Mit Modell auf dem Handy nur zum Laden nötig.  Ein Schalter dafür hängt vom Handy ab (z. B. GrapheneOS: Recht „Netzwerk“), sonst eine Firewall-App |
+| MBoard Voice | Mikrofon | **keins**: Voice bekommt den fertigen Ton von der Tastatur | – |
 
 ## Herkunft und Lizenz
 
@@ -153,11 +169,11 @@ Das Getippte stehen zu lassen, liegt in allen Fällen unter 0,1 %.  Gerechnet wi
 |---|---|---|
 | **Obtainium** (recommended, updates arrive automatically) | [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.martin27222.mboard%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmartin27222%2Fmboard-official%22%2C%22author%22%3A%22martin27222%22%2C%22name%22%3A%22MBoard%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22MBoard%5B.%5Dapk%24%5C%22%7D%22%7D) | [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.martin27222.mboard.voice%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmartin27222%2Fmboard-official%22%2C%22author%22%3A%22martin27222%22%2C%22name%22%3A%22MBoard%20Voice%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22MBoard-Voice%5C%22%7D%22%7D) |
 | **APK directly** (latest version, manual updates) | [MBoard.apk](https://github.com/martin27222/mboard-official/releases/latest/download/MBoard.apk) | [MBoard-Voice.apk](https://github.com/martin27222/mboard-official/releases/latest/download/MBoard-Voice.apk) |
-| **QR code** (read on a PC, scan with the phone) | <img src="art/install/qr_obtainium_mboard.svg" width="140" alt="QR code: MBoard in Obtainium"> | <img src="art/install/qr_obtainium_voice.svg" width="140" alt="QR code: MBoard Voice in Obtainium"> |
+| **QR code for Obtainium** (open on a PC, scan with the phone; opens Obtainium with the entry ready) | [Show QR code](art/install/qr_obtainium_mboard.svg) | [Show QR code](art/install/qr_obtainium_voice.svg) |
 
-**Speak instead of typing** (optional): hold Enter and speak; a provider on the internet or a model on the phone turns it into text.  This needs the companion app "MBoard Voice", because the keyboard deliberately has no internet permission: that way nothing typed can leave the phone.  MBoard also shows the way itself: Settings → "Sprechen statt tippen".
+**Dictation (voice to text)** (optional): hold Enter and speak; a provider on the internet or a model on the phone turns it into text.  This needs the companion app "MBoard Voice", because the keyboard deliberately has no internet permission: that way nothing typed can leave the phone.  MBoard also shows the way itself: Settings → "Dictation (speech to text)".
 
-**MBoard already installed via Obtainium?**  A release now contains two APKs.  In Obtainium, for MBoard: app settings → "Filter APKs by regular expression" → enter `MBoard[.]apk$`.  Or remove MBoard there and add it again via the link above (the app itself stays installed).
+**MBoard already installed via Obtainium?**  A release now contains two APKs.  Remove MBoard in Obtainium and add it again via the link above; the app itself stays installed.  (Or by hand: in Obtainium, for MBoard: app settings → "Filter APKs by regular expression" → enter `MBoard[.]apk$`.)
 
 **Verify authenticity** with [AppVerifier](https://github.com/soupslurpr/AppVerifier): copy the text below and share it to AppVerifier (both apps use the same key).
 
@@ -196,6 +212,7 @@ other languages: [HeliBoard dictionaries](https://codeberg.org/Helium314/aosp-di
 | Letter doubled | “playeed” → “played” (“players”) | 59% | 84% |
 | Letters swapped | “tnoight” → “tonight” (“thought”) | 59% | 89% |
 | Two typos in one word | “diffrenet” → “different” (stays) | 3% | 70% |
+| 3+ typos in one word (at a 15% typo rate) | “otppukn” → “option” (stays) | 5% | 63% |
 | Apostrophe forgotten | “dont” → “don't” (also “don't”) | 45% | 46% |
 | Capital letter forgotten | “friday” → “Friday” (also “Friday”) | 100% | 100% |
 | Space forgotten | “rightI” → “right I” (“eighth”) | 68% | 94% |
@@ -204,12 +221,14 @@ other languages: [HeliBoard dictionaries](https://codeberg.org/Helium314/aosp-di
 | New word that is in no dictionary stays | “Phonotype” (“Phenotype”) | 74% | 72% |
 | Typo in such a new word | “Weatgerproofness” → “Weatherproofness” (stays) | 0% | 53% |
 
-Measured with the same inputs for both: words from 350 English everyday sentences with artificially added typos (mostly 250 per row; apostrophe 71, capital letter 9), 600 words from further sentences with two typos and 500 rare long words that were removed from the dictionary for the test.  Both keyboards freshly installed, without anything learned, each with its own dictionary (HeliBoard: `main_en_US` from the [HeliBoard dictionaries](https://codeberg.org/Helium314/aosp-dictionaries), the same one HeliBoard has built in; MBoard: [English](https://github.com/martin27222/mboard-official/raw/main/dicts/main_en_mboard.dict)) and the same word search (HeliBoard's); HeliBoard with its default settings.  The numbers show the difference between the two keyboards, not the exact hit rate in everyday use.
+Measured with the same inputs for both: words from 350 English everyday sentences with artificially added typos (mostly 250 per row; apostrophe 71, capital letter 9), 600 words from further sentences with two typos and 500 rare long words that were removed from the dictionary for the test.  Both keyboards freshly installed, without anything learned, each with its own dictionary (HeliBoard: `main_en_US` from the [HeliBoard dictionaries](https://codeberg.org/Helium314/aosp-dictionaries), the same one HeliBoard has built in; MBoard: [English](https://github.com/martin27222/mboard-official/raw/main/dicts/main_en_mboard.dict)) and the same word search (HeliBoard's; with several typos MBoard also searches its 20,000 most frequent words itself); HeliBoard with its default settings.  The row “3+ typos” comes from a separate measurement: words from real English sentences, every key with a 15% typo rate, 156 of them with 3 or more typos.  The numbers show the difference between the two keyboards, not the exact hit rate in everyday use.
 
-MBoard also learns as you type:
-- A name like “Kowalczyk” is no longer changed to “Kowalski” after you undo it once.
-- Your own typical typos are recognised faster.
-- Your own shortcuts: “brb” → “be right back”.
+## 3. MBoard learns the words you type often
+
+Words you type often are learned and taken into account when correcting.
+- A name like “Kowalczyk” is no longer changed to “Kowalski” after you undo the correction.
+- Your own typical typos are recognised faster (“adn” → “and”).
+- You can set up your own fixed shortcuts: “brb” → “be right back”.
 
 ## Why does this work well?
 
@@ -275,7 +294,17 @@ Leaving the typed word as it is is below 0.1% in all cases.  Calculated as in th
 - The app has **no internet permission**. Everything it learns stays on the device.
 - Only the companion app "MBoard Voice" has internet. It receives only what is spoken, never anything typed. With a model on the phone it works without any internet after the one-time download; only tapping "Style" sends the text to the provider set up for it.
 - What it has learned can be exported and imported again, e.g. when switching phones.
-- Every feature can be switched off on its own (Settings → "Persönliche Autokorrektur").
+- Every feature can be switched off on its own (Settings → "Personal autocorrect").
+
+**Which app needs which permission?**
+
+| App | Permission | What for | Switch off |
+|---|---|---|---|
+| MBoard (keyboard) | Microphone | Recording for dictation (hold Enter); Android asks the first time | Android settings → Apps → MBoard → Permissions; then only dictation stops working |
+| MBoard (keyboard) | Contacts (optional) | Suggest names from contacts; only after switching it on in the settings | switch it off there or revoke the permission |
+| MBoard (keyboard) | Internet | **none** | – |
+| MBoard Voice | Internet | Send the audio to the provider, shape the text ("Style"), download a model once | With a model on the phone only needed for the download.  A switch for it depends on the phone (e.g. GrapheneOS: permission "Network"), otherwise a firewall app |
+| MBoard Voice | Microphone | **none**: Voice gets the finished audio from the keyboard | – |
 
 ## Origin and license
 

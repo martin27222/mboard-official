@@ -11,9 +11,12 @@ class VoiceFlow(private val limits: VoiceLimits = VoiceLimits()) {
     var state: VoiceState = VoiceState.Checking
         private set
 
-    /** Stile der Leiste in Reihenfolge; leer = die Zusatz-App hat (noch) nicht geantwortet. */
+    /** Stile der Leiste in Reihenfolge; leer = keine Knöpfe „Style:“ (kein Anbieter fürs Formen) oder noch keine Antwort. */
     var prompts: List<VoicePrompt> = emptyList()
         private set
+
+    /** Die Zusatz-App hat auf dieser Verbindung „bereit“ gemeldet.  WHY eigener Wert: leere [prompts] heißen auch „bereit, nur ohne Stile“. */
+    private var isAnswered = false
 
     /** Der Zustand ändert sich auch durch Zeit: [onTick] aufrufen. */
     val needsTick: Boolean
@@ -23,8 +26,13 @@ class VoiceFlow(private val limits: VoiceLimits = VoiceLimits()) {
             else -> false
         }
 
-    /** Eine neue Aufnahme kann beginnen. */
-    val canRecord: Boolean get() = state is VoiceState.Idle || state is VoiceState.Inserted
+    /** Eine neue Aufnahme kann beginnen.  WHY auch nach einem Fehler ohne Ton und Rohtext: dort geht nichts verloren (z.B. nach „nicht eingerichtet“ das Modell geladen). */
+    val canRecord: Boolean
+        get() = when (val now = state) {
+            VoiceState.Idle, is VoiceState.Inserted -> true
+            is VoiceState.Failed -> !now.hasAudio && now.rawText == null
+            else -> false
+        }
 
     val isRecording: Boolean get() = audio == Audio.RECORDING
 
@@ -124,29 +132,40 @@ class VoiceFlow(private val limits: VoiceLimits = VoiceLimits()) {
 
     // ---------------------------------------------------------------- Aufnahme
 
-    /** Antwort auf [VoiceEffect.SaveRecording]; [ok] false auch, wenn [recording] gar nicht erst begann. */
-    fun onSaved(recording: Int, ok: Boolean): List<VoiceEffect> = step {
+    /**
+     * Antwort auf [VoiceEffect.SaveRecording]; [Saved.MICROPHONE] auch, wenn [recording] gar nicht erst begann.
+     * WHY ein früherer Fehler bleibt stehen: er ist die Ursache (z.B. nicht eingerichtet beendet die Aufnahme nach Millisekunden, die dann leer ist).
+     */
+    fun onSaved(recording: Int, saved: Saved): List<VoiceEffect> = step {
         if (recording != this.recording || audio == Audio.NONE || audio == Audio.SAVED) return@step
-        audio = if (ok) Audio.SAVED else Audio.NONE
-        if (ok) sendIfPossible() else fail(VoiceFailure.NO_RECORDING)
+        val failure: VoiceFailure? = saved.failure
+        audio = if (failure == null) Audio.SAVED else Audio.NONE
+        val now: VoiceState = state
+        when {
+            failure == null -> sendIfPossible()
+            now is VoiceState.Failed -> moveTo(now.copy(hasAudio = false))
+            else -> fail(failure)
+        }
     }
 
     /** Der Ton zum Auftrag [job] lässt sich nicht öffnen. */
     fun onAudioMissing(job: Int): List<VoiceEffect> = step {
         if ((state as? VoiceState.Converting)?.job != job) return@step
         audio = Audio.NONE
-        fail(VoiceFailure.NO_RECORDING)
+        fail(VoiceFailure.UNREADABLE)
     }
 
     // ---------------------------------------------------------------- Zusatz-App
 
-    fun onServiceAnswer(version: Int, isReady: Boolean, prompts: List<VoicePrompt>): List<VoiceEffect> = step {
+    /** [reason]: was der Zusatz-App fehlt, in Klartext (leer bei älterer Zusatz-App). */
+    fun onServiceAnswer(version: Int, isReady: Boolean, prompts: List<VoicePrompt>, reason: String): List<VoiceEffect> = step {
         if (!needsService(state)) return@step
         when {
             version != VoiceContract.VERSION -> fail(VoiceFailure.OUTDATED)
-            !isReady || prompts.isEmpty() -> fail(VoiceFailure.NOT_SET_UP)
+            !isReady -> fail(VoiceFailure.NOT_SET_UP, detail = reason)
             else -> {
                 this.prompts = prompts
+                isAnswered = true
                 sendIfPossible()
             }
         }
@@ -154,12 +173,17 @@ class VoiceFlow(private val limits: VoiceLimits = VoiceLimits()) {
 
     /** Dienst gestorben; Android verbindet von selbst neu.  WHY die Aufnahme läuft weiter: gebraucht wird er erst beim Senden. */
     fun onServiceLost(): List<VoiceEffect> = step {
-        prompts = emptyList()
+        forgetAnswer()
         if (state is VoiceState.Converting) fail(VoiceFailure.CONNECTION)
     }
 
     /** Verbinden nicht möglich (fehlt, andere Signatur, Recht verweigert). */
-    fun onServiceUnavailable(): List<VoiceEffect> = step { if (needsService(state)) fail(VoiceFailure.CONNECTION) }
+    fun onServiceUnavailable(): List<VoiceEffect> = failIfWaitingForService(VoiceFailure.CONNECTION)
+
+    /** Android verweigert das Verbinden (SecurityException).  WHY eigener Grund: Abhilfe ist die Tastatur neu installieren, nicht die Zusatz-App. */
+    fun onPermissionMissing(): List<VoiceEffect> = failIfWaitingForService(VoiceFailure.PERMISSION)
+
+    private fun failIfWaitingForService(why: VoiceFailure): List<VoiceEffect> = step { if (needsService(state)) fail(why) }
 
     fun onResult(job: Int, outcome: Outcome, text: String, reason: String): List<VoiceEffect> = step {
         val now: VoiceState.Converting? = (state as? VoiceState.Converting)?.takeIf { it.job == job }
@@ -195,7 +219,7 @@ class VoiceFlow(private val limits: VoiceLimits = VoiceLimits()) {
         val before: Boolean = needsService(state)
         state = next
         if (before == needsService(next)) return
-        prompts = emptyList()
+        forgetAnswer()
         effects += if (before) VoiceEffect.Disconnect else VoiceEffect.Connect
     }
 
@@ -240,7 +264,7 @@ class VoiceFlow(private val limits: VoiceLimits = VoiceLimits()) {
     /** Sendet, sobald Ton und Antwort der Zusatz-App da sind.  WHY ein gelöschter Prompt geht unverändert hinaus: die Zusatz-App meldet PROMPT_GONE, „Erneut“ schickt dann Rohtext. */
     private fun sendIfPossible() {
         val now: VoiceState.Converting = state as? VoiceState.Converting ?: return
-        if (now.sent || audio != Audio.SAVED || prompts.isEmpty()) return
+        if (now.sent || audio != Audio.SAVED || !isAnswered) return
         effects += VoiceEffect.Send(now.job, now.promptId)
         moveTo(now.copy(sent = true))
     }
@@ -253,6 +277,11 @@ class VoiceFlow(private val limits: VoiceLimits = VoiceLimits()) {
     private fun fail(why: VoiceFailure, detail: String = "", rawText: String? = null) {
         val promptId: String? = (state as? VoiceState.Converting)?.promptId?.takeIf { why != VoiceFailure.PROMPT_GONE }
         saveIfRecording()
-        moveTo(VoiceState.Failed(why, detail, rawText, promptId))
+        moveTo(VoiceState.Failed(why, detail, rawText, promptId, hasAudio = audio != Audio.NONE))
+    }
+
+    private fun forgetAnswer() {
+        prompts = emptyList()
+        isAnswered = false
     }
 }

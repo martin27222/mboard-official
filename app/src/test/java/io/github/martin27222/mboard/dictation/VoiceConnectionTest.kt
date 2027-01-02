@@ -68,13 +68,15 @@ class VoiceConnectionTest : VoiceConnection.Listener {
     private val events = mutableListOf<String>()
     private val connection = VoiceConnection(context, this)
 
-    override fun onServiceAnswer(version: Int, isReady: Boolean, prompts: List<VoicePrompt>) {
-        events += "$version $isReady ${prompts.joinToString { "${it.id}=${it.name}" }}"
+    override fun onServiceAnswer(version: Int, isReady: Boolean, prompts: List<VoicePrompt>, reason: String) {
+        events += "$version $isReady ${prompts.joinToString { "${it.id}=${it.name}" }} '$reason'"
     }
 
     override fun onServiceLost() = Unit.also { events += "lost" }
 
     override fun onServiceUnavailable() = Unit.also { events += "unavailable" }
+
+    override fun onPermissionMissing() = Unit.also { events += "permission" }
 
     override fun onResult(job: Int, outcome: Outcome, text: String, reason: String) = Unit.also { events += "$job $outcome '$text' '$reason'" }
 
@@ -108,7 +110,7 @@ class VoiceConnectionTest : VoiceConnection.Listener {
         CompanionShadow.answer = PackageManager.SIGNATURE_MATCH
         refuses = true
         connection.connect()
-        assertEquals(listOf("unavailable"), events)
+        assertEquals(listOf("permission"), events)
         assertNull(bound)
     }
 
@@ -119,7 +121,7 @@ class VoiceConnectionTest : VoiceConnection.Listener {
         assertEquals(VoiceContract.ASK_PROMPTS, requests.single().what)
         answer(VoiceContract.PROMPTS, bundleOf(
             VoiceContract.KEY_VERSION to 1, VoiceContract.KEY_READY to true,
-            VoiceContract.KEY_PROMPT_IDS to arrayOf("a", "b"), VoiceContract.KEY_PROMPT_NAMES to arrayOf("A", "B"),
+            VoiceContract.KEY_PROMPT_IDS to arrayOf("a", "b"), VoiceContract.KEY_PROMPT_NAMES to arrayOf("A", "B"), VoiceContract.KEY_REASON to "x",
         ))
         val file = File.createTempFile("ton", ".m4a").apply { deleteOnExit() }
         val audio: ParcelFileDescriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
@@ -131,7 +133,7 @@ class VoiceConnectionTest : VoiceConnection.Listener {
         assertEquals(7 to "b", sent.getInt(VoiceContract.KEY_JOB) to sent.getString(VoiceContract.KEY_PROMPT_ID))
         answer(VoiceContract.RESULT, bundleOf(VoiceContract.KEY_JOB to 7, VoiceContract.KEY_OUTCOME to "RAW_ONLY", VoiceContract.KEY_TEXT to "t", VoiceContract.KEY_REASON to "r"))
         answer(VoiceContract.RESULT, bundleOf(VoiceContract.KEY_JOB to 8, VoiceContract.KEY_OUTCOME to "UNBEKANNT"))
-        assertEquals(listOf("1 true a=A, b=B", "7 RAW_ONLY 't' 'r'", "8 FAILED '' ''"), events)
+        assertEquals(listOf("1 true a=A, b=B 'x'", "7 RAW_ONLY 't' 'r'", "8 FAILED '' ''"), events)
     }
 
     @Test

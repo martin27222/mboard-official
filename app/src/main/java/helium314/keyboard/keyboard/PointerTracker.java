@@ -8,6 +8,7 @@ package helium314.keyboard.keyboard;
 
 import io.github.martin27222.mboard.MBoardBridge; // MBOARD
 import io.github.martin27222.mboard.MBoardVoice; // MBOARD 24
+import io.github.martin27222.mboard.MBoardShiftHold; // MBOARD 25
 import static java.lang.Math.abs;
 
 import android.content.res.Resources;
@@ -1166,6 +1167,13 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         }
         final int code = key.getCode();
         sListener.onLongPressKey(code);
+        // MBOARD 25: Shift gehalten -> Einstellungen beim Entscheidungs-Protokoll; Loslassen wie beim Sprachwechsel oben im Original
+        if (MBoardShiftHold.takesHold(key, mKeyboard)) {
+            cancelKeyTracking();
+            sListener.onReleaseKey(code, false);
+            sListener.onCustomRequest(KeyboardActionListener.CustomAction.MBOARD_OPEN_DECISION_LOG);
+            return;
+        }
         if (key.hasNoPanelAutoPopupKey()) {
             cancelKeyTracking();
             final int popupKeyCode = key.getPopupKeys()[0].mCode;
@@ -1270,7 +1278,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         sTimerProxy.cancelLongPressAlphaSymbolKeyTimer();
         if (sInGesture) return;
         if (key == null) return;
-        if (!key.isLongPressEnabled() && !MBoardVoice.takesHold(key)) return; // MBOARD 24: Enter halten = sprechen, auch ohne Popup
+        if (!key.isLongPressEnabled() && !MBoardVoice.takesHold(key) && !MBoardShiftHold.takesHold(key, mKeyboard)) return; // MBOARD 24: Enter halten = sprechen, auch ohne Popup; MBOARD 25: Shift halten = Protokoll
         // Caveat: Please note that isLongPressEnabled() can be true even if the current key
         // doesn't have its popup keys. (e.g. spacebar, globe key) If we are in the dragging finger
         // mode, we will disable long press timer of such key.
@@ -1290,7 +1298,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
             return;
         }
 
-        int delay = getLongPressTimeout(code);
+        int delay = MBoardShiftHold.takesHold(key, mKeyboard) ? MBoardShiftHold.HOLD_MS : getLongPressTimeout(code); // MBOARD 25
         if (delay <= 0) return;
         sTimerProxy.startLongPressTimerOf(this, delay);
     }

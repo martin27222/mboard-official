@@ -361,7 +361,7 @@ class FingerOffsets(rows: List<FingerRow>, private val sink: FingerSink) {
         }
 
         /**
-         * Lernbare Tipps aus einem bestätigten Wort: [typed] und [committed] gleich lang (nur Buchstabe statt Buchstabe),
+         * Lernbare Tipps aus einem bestätigten Wort: [typed] und [committed] gleich lang, Buchstaben nur an [Typos.letterForLetter],
          * gemeinte Taste = Buchstabe in [committed], Kontext = Taste davor im Getippten (dort kam der Finger her).
          * WHY auch Fehltipps einer bestätigten Korrektur: nur Treffer zu zählen unterschätzt den Versatz (Tipps über die Grenze fehlten).
          */
@@ -383,7 +383,7 @@ class FingerOffsets(rows: List<FingerRow>, private val sink: FingerSink) {
         }
 
         private fun letterSamples(typed: String, committed: String, touch: TouchInput): List<TapSample> {
-            return committed.indices.mapNotNull { index ->
+            return Typos.letterForLetter(typed, committed).sorted().mapNotNull { index ->
                 val meant: Char = committed[index].lowercaseChar()
                 val centre: KeyPoint = touch.keys[meant] ?: return@mapNotNull null
                 val raw: KeyPoint = touch.raw(index) ?: return@mapNotNull null

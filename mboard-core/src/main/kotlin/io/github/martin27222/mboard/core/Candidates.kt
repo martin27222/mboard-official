@@ -11,20 +11,22 @@ object Candidates {
     /**
      * Prüfungen der Suchen, die nur bekannte Formen liefern: [variant] eine Tasten-Variante aus einem Wort ist bekannt (Wörterbuch, eigenes Wort,
      *     Kompositum), [inflection] eine neue Beugungsform hat eine Schätzung ([InflectionModel.near]).  Mit den Untergrenzen des Wiegens ([Weighing.keys]).
+     *     [lower]: untere Schranke des Gewichts ([Weighing.lower]), [reference]: Bezug der Untergrenzen; beide für [TypoSearch].
      */
-    class Keys(val variant: (String) -> Boolean, val inflection: (String) -> Boolean)
+    class Keys(val variant: (String) -> Boolean, val inflection: (String) -> Boolean, val lower: (String) -> Double, val reference: Double)
 
-    /** Ergebnis von [direct]: Formsperre des Getippten ([shapeBlock]) und Kandidaten ohne Suche.  WHY Sperre mit: [find] braucht sie auch. */
+    /** Ergebnis von [direct]: Formsperre des Getippten ([shapeBlock]) und Vorschläge des Originals.  WHY Sperre mit: [find] braucht sie auch. */
     class Direct(val shape: OwnCandidateBlock, val words: List<CandidateWord>)
 
     /**
-     * Kandidaten ohne Suche im Wörterbuch: alle Vorschläge des Originals (E6, bis [CoreConfig.originalSuggestionsConsidered]) und ähnliche eigene
-     *     Wörter, ohne das Getippte.  WHY eigener Schritt: aus ihnen kommt der Bezug der Untergrenzen ([ProbabilityModel.explain]), bevor gesucht wird.
+     * Kandidaten ohne Suche: alle Vorschläge des Originals (E6, bis [CoreConfig.originalSuggestionsConsidered]), ohne das Getippte.
+     *     WHY eigener Schritt: aus ihnen kommt der Bezug der Untergrenzen ([ProbabilityModel.explain]), bevor gesucht wird.
+     *     Eigene Wörter mit Tippfehlern liefert die Suche mit mehreren Tippfehlern ([multiTypo]).  Verworfen: eigene Suche mit fester Fehlerzahl
+     *     (1 je [CoreConfig.lettersPerTypo] Buchstaben, höchstens 4), weil Sonderregel statt Wahrscheinlichkeit (Vorgabe Nutzer 2027-01-01).
      * WHY Formsperre ([Scoring.shapeBlock]) für Vorschläge nur, wenn das Original nicht korrigiert: Zahlen, Adressen, Abkürzungen korrigiert
      *     das Original nach seiner Vorprüfung nie; ohne Sperre würde z.B. "x12" auf einen Vorschlag gebogen.  Zu kurze Wörter ("is") bleiben erlaubt.
-     * WHY eigene Wörter auch bei gültigem Getippten: die Häufigkeit entscheidet, nicht "steht im Wörterbuch" (README_MBOARD_MODELL.md).
      */
-    fun direct(input: DecisionInput, own: OwnWords, config: CoreConfig): Direct {
+    fun direct(input: DecisionInput, config: CoreConfig): Direct {
         val shape: OwnCandidateBlock = shapeBlock(input.typed, config)
         val originalsAllowed: Boolean = input.originalCorrection != null || shape == OwnCandidateBlock.NONE || shape == OwnCandidateBlock.TOO_SHORT
         val originals: List<CandidateWord> = if (!originalsAllowed) emptyList() else
@@ -33,14 +35,7 @@ object Candidates {
                 .distinct()
                 .take(config.originalSuggestionsConsidered)
                 .mapIndexed { rank, word -> CandidateWord(word, CandidateSource.ORIGINAL, rank) }
-        val originalWords: Set<String> = originals.map { it.word }.toSet()
-        val ownNear: List<CandidateWord> = if (shape != OwnCandidateBlock.NONE) emptyList() else
-            Scoring.nearAmong(input.typed, own.scored.asSequence(), Similarity.maxDistanceFor(input.typed.length, config.lettersPerTypo), minScore = 0.0)
-                .map { Scoring.candidateForm(it.entry.word, input.typed) }
-                .filter { it != input.typed && it !in originalWords }
-                .distinct()
-                .map { CandidateWord(it, CandidateSource.OWN, 0) }
-        return Direct(shape, originals + ownNear)
+        return Direct(shape, originals)
     }
 
     /**
@@ -77,7 +72,36 @@ object Candidates {
                 .filter { it !in foundOrCompound && it != input.typed }
                 .distinct()
                 .map { CandidateWord(it, CandidateSource.OWN, 0) }
-        return direct.words + splits + variants + compounds + inflections
+        val foundSoFar: Set<String> = foundOrCompound + inflections.map { it.word }
+        val multiTypo: List<CandidateWord> = if (shape != OwnCandidateBlock.NONE) emptyList() else
+            multiTypo(input, data, own, frequencies, errors, config, keys).filter { it !in foundSoFar && it != input.typed }.map { CandidateWord(it, CandidateSource.OWN, 0) }
+        return direct.words + splits + variants + compounds + inflections + multiTypo
+    }
+
+    /**
+     * Wörter der Listen und eigene Wörter mit beliebig vielen Tippfehlern ([TypoSearch]), in jeder Schreibweise ([Scoring.candidateForm]).
+     * WHY eigene Wörter auch bei gültigem Getippten: die Häufigkeit entscheidet, nicht "steht im Wörterbuch" (README_MBOARD_MODELL.md).
+     * Sprachen der Schranke: die des Satzes, ohne Satzsprache die der Listen ([FrequencyModel.searchBound] rechnet dann mit dem größten Anteil).
+     */
+    private fun multiTypo(
+        input: DecisionInput, data: ScoringData, own: OwnWords, frequencies: FrequencyModel, errors: ErrorModel, config: CoreConfig, keys: Keys,
+    ): List<String> {
+        val p: ProbabilityConfig = config.probability
+        if (p.typoSearchMaxSteps == 0) return emptyList()
+        // WHY Wörter vorher gelesen: der Bau läuft womöglich im Hintergrund, [OwnWords.scored] ist unveränderlich
+        val ownWords: OwnTypoWords = data.ownTypo.of(own.vocabularyVersion, data.commonWords) { own.scored.map { it.entry.word } }
+            .withPoints(own.scored, frequencies.prev?.let { own.followersOf(it) }.orEmpty())
+        val languages: Set<String> = data.language.shares.shares.keys.ifEmpty { data.commonWords.keys }
+        // WHY × Faktor der Fehlerphase: die Annahme "keine gelernte Quote über typoSearchIndelRate" gilt für die Quote ohne Phase
+        val search = TypoSearch(TypoSteps(input.typed, input.touch, errors, minOf(1.0, p.typoSearchIndelRate * errors.phaseFactor)), data.commonWords, ownWords, languages, frequencies::searchBound,
+            p.frequencyExponent, p.negligibleShare, p.typoSearchMaxSteps)
+        val found: MutableList<String> = ArrayList()
+        search.search(keys.reference) { form, source ->
+            val texts: List<String> = source.spellingsOf(form).map { Scoring.candidateForm(it, input.typed) }.distinct().filter { it != input.typed }
+            found.addAll(texts)
+            texts.maxOfOrNull { keys.lower(it) } ?: 0.0
+        }
+        return found.distinct()
     }
 
     /**
@@ -124,7 +148,7 @@ object Candidates {
         return typed.indices.map { index ->
             val hit: Char = typed[index].lowercaseChar()
             val before: Char = if (index > 0) typed[index - 1].lowercaseChar() else Typos.START
-            keys.filter { key -> key != hit && (key == FingerOffsets.SPACE || errors.replacementFactor(touch, index, hit, key, before) >= minFactor) }.toSet()
+            keys.filter { key -> key != hit && (key == FingerOffsets.SPACE || errors.stepFactor(touch, Edit.Replaced(hit, key, before), index) >= minFactor) }.toSet()
         }
     }
 

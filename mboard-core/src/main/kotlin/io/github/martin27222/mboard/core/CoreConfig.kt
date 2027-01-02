@@ -17,6 +17,15 @@ data class CoreConfig(
     val capitalizeSentenceStart: Boolean = true,
     /** Leertaste statt Buchstabe getroffen: zwei Wörter zu einem verbinden ("irge dwie" -> "irgendwie", [JoinedWords]). */
     val joinWordsEnabled: Boolean = true,
+    /** Fehlerquote an die letzten Wörter anpassen ([TypingPhase]).  WHY aus (Vorgabe Nutzer 2027-01-02): Messung ohne Gewinn (±2 Wörter). */
+    val phaseEnabled: Boolean = false,
+    /** Streuung der Fingerpunkte an die letzten Wörter anpassen ([SpreadPhase]).  WHY aus (Vorgabe Nutzer 2027-01-02): Messung ohne Gewinn (±1 Wort). */
+    val spreadPhaseEnabled: Boolean = false,
+    /**
+     * Entscheidung auch je Tastendruck (für die Vorschlagsleiste); aus = nur am Wortende ([decidesNow]).
+     * WHY aus (Vorgabe Nutzer 2027-01-01): Leiste ungenutzt; spart Akku, kein Ruckeln beim Tippen; Korrektur darf nachträglich kommen.
+     */
+    val decideWhileTyping: Boolean = false,
     /**
      * Wieder aufgenommenes Wort (Cursor zurück ins Wort, z.B. Leerzeichen gelöscht) beim nächsten Übernehmen korrigieren; aus = nie (Original).
      * Ein eben zurückgeholtes Wort bleibt immer, solange es unverändert ist ([Learner.isJustReverted]).  WHY an: Vorgabe Nutzer 2026-12-25.
@@ -98,9 +107,10 @@ data class CoreConfig(
     val maxPairs: Int = 20_000,
     /**
      * So viele Vorschläge des Originals werden mitbewertet ([Candidates.find]); 1 = nur sein Korrekturziel.
+     * WHY 18: so viele liefert das Original (Vorgabe Nutzer 2027-01-01: „18 lassen, aber einstellbar“).
      * WHY Obergrenze: je Vorschlag eine Wörterbuch-Abfrage je Sprache, bei jedem Tastendruck.
      */
-    val originalSuggestionsConsidered: Int = MAX_ORIGINAL_SUGGESTIONS,
+    val originalSuggestionsConsidered: Int = 18,
     /** Entscheidungs-Protokoll der letzten Wörter führen.  WHY aus: speichert Getipptes im Arbeitsspeicher (nur zum Debuggen). */
     val decisionLogEnabled: Boolean = false,
     /**
@@ -117,6 +127,12 @@ data class CoreConfig(
      */
     val consciousEventPoints: Double
         get() = if (probability.consciousMode == ConsciousMode.BAYES) pointsTyped else pointsReverted
+
+    /**
+     * Rechnet eine Anfrage die Entscheidung?  [atWordEnd]: gestellt beim Übernehmen des Worts, sonst je Tastendruck (Leiste).
+     * false: [Decision.KeepTyped] ohne Rechnung und ohne Protokoll; die Leiste zeigt die Vorschläge des Originals ohne Autokorrektur.
+     */
+    fun decidesNow(atWordEnd: Boolean): Boolean = atWordEnd || decideWhileTyping
 
     init {
         require(halfLifeDays > 0.0) { "halfLifeDays must be > 0, was $halfLifeDays" }
@@ -159,8 +175,21 @@ data class CoreConfig(
         /** Obergrenze für [keyChoiceCore].  WHY 0,5: dann gilt die ganze Taste (Tastenwahl praktisch aus). */
         const val MAX_KEY_CHOICE_CORE: Double = 0.5
 
-        /** Obergrenze für [originalSuggestionsConsidered].  **Annahme**: die Liste des Originals ist selten länger. */
-        const val MAX_ORIGINAL_SUGGESTIONS: Int = 20
+        /**
+         * Obergrenze für [originalSuggestionsConsidered]: so viele liefert das Original (`MAX_RESULTS` in `jni/src/defines.h`, `SuggestedWords.MAX_SUGGESTIONS`).
+         * Verworfen: C++ auf bis 50 einstellbar, weil 50 statt 18 in der realistischen Messung +2 von 5.696 brachte, Rechenzeit +15 % (2027-01-01).
+         */
+        const val MAX_ORIGINAL_SUGGESTIONS: Int = 18
+
+        /** Obergrenze für [originalSuggestionsConsidered] bis 2027-01-01. */
+        private const val FORMER_MAX_ORIGINAL_SUGGESTIONS: Int = 20
+
+        /**
+         * Gespeicherter Wert von [originalSuggestionsConsidered]: 19 und 20 (alte Obergrenze) → [MAX_ORIGINAL_SUGGESTIONS].
+         * WHY: beide hießen schon „alle“ (das Original liefert 18); ohne Umrechnung wiese die Prüfung alle Einstellungen zurück.
+         */
+        fun storedOriginalSuggestions(stored: Int): Int =
+            if (stored in MAX_ORIGINAL_SUGGESTIONS + 1..FORMER_MAX_ORIGINAL_SUGGESTIONS) MAX_ORIGINAL_SUGGESTIONS else stored
 
         /** Obergrenze für [decisionLogWords].  WHY: das Protokoll liegt im Arbeitsspeicher der Tastatur. */
         const val MAX_DECISION_LOG_WORDS: Int = 500

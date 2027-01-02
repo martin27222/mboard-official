@@ -49,20 +49,32 @@ fun VoiceStore.engines(lists: ProviderLists, step: ProviderStep, client: SpeechC
 internal fun isCloudBlocked(lists: ProviderLists, localFailed: Boolean, isLocal: Boolean): Boolean =
     localFailed && !isLocal && !lists.cloudAfterLocal
 
-/** Erster Eintrag von [step], der rechnen kann und drankäme: Anbieter mit Schlüssel oder geladenes Modell; null = nicht eingerichtet. */
-fun VoiceStore.firstUsable(step: ProviderStep, local: LocalEngines): ProviderEntry? {
+/** Warum ein Eintrag nicht drankommt. */
+enum class EntryGap { KEY, MODEL, CLOUD_OFF }
+
+/** [gap] null = der Eintrag kann rechnen und käme dran. */
+data class EntryState(val entry: ProviderEntry, val gap: EntryGap?)
+
+/** Alle Einträge von [step] nach Rang mit dem, was ihnen fehlt.  WHY eine Stelle: „bereit“ und der Grund an die Tastatur folgen derselben Regel. */
+fun VoiceStore.statesOf(step: ProviderStep, local: LocalEngines): List<EntryState> {
     val lists: ProviderLists = providers()
     var localFailed = false
-    for (entry in lists.of(step)) {
-        val ready: Boolean = when (entry) {
-            is ProviderEntry.Remote -> remoteOf(entry) != null && !isCloudBlocked(lists, localFailed, isLocal = false)
-            is ProviderEntry.Local -> local.isReady(entry, step)
+    return lists.of(step).map { entry ->
+        val gap: EntryGap? = when (entry) {
+            is ProviderEntry.Remote -> when {
+                remoteOf(entry) == null -> EntryGap.KEY
+                isCloudBlocked(lists, localFailed, isLocal = false) -> EntryGap.CLOUD_OFF
+                else -> null
+            }
+            is ProviderEntry.Local -> if (local.isReady(entry, step)) null else EntryGap.MODEL
         }
-        if (ready) return entry
-        localFailed = localFailed || entry is ProviderEntry.Local
+        localFailed = localFailed || (entry is ProviderEntry.Local && gap != null)
+        EntryState(entry, gap)
     }
-    return null
 }
+
+/** Erster Eintrag von [step], der rechnen kann und drankäme: Anbieter mit Schlüssel oder geladenes Modell; null = nicht eingerichtet. */
+fun VoiceStore.firstUsable(step: ProviderStep, local: LocalEngines): ProviderEntry? = statesOf(step, local).firstOrNull { it.gap == null }?.entry
 
 /** Prompts für die Knöpfe „Style:“ der Tastatur: leer, solange kein Eintrag unter „Text formen“ rechnen kann.  WHY: ein Knopf ohne Anbieter fürs Formen scheitert immer (Nutzer 2026-12-31). */
 fun VoiceStore.offeredPrompts(local: LocalEngines): List<Prompt> = if (firstUsable(ProviderStep.FORM, local) != null) prompts() else emptyList()

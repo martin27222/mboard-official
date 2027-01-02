@@ -38,10 +38,7 @@ class PunctuationSpacingTest {
         assertFalse(moves("sagte ", '»'))
     }
 
-    @Test fun colonMovesOnlyWithTheNextSpace() {
-        ":;".forEach { assertFalse(moves("Wort ", it), "könnte ein Smiley werden") }
-        assertTrue(PunctuationSpacing.movesDelayedMark("Wort :"))
-        assertTrue(PunctuationSpacing.movesDelayedMark("Wort ;"))
-        listOf("Hallo :)", "Hallo :D", "Wort:", "Wort", ":", " :", "").forEach { assertFalse(PunctuationSpacing.movesDelayedMark(it), "'$it'") }
+    @Test fun colonAndSemicolonStayWhereTyped() {
+        ":;".forEach { assertFalse(moves("Hallo ", it), "$it: „Hallo :“ kann gewollt sein") }
     }
 }

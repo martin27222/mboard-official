@@ -148,8 +148,12 @@ private fun reasonOf(why: VoiceFailure): Int = when (why) {
     VoiceFailure.PROMPT_GONE -> R.string.mboard_voice_failed_prompt
     VoiceFailure.NOT_SET_UP -> R.string.mboard_voice_failed_setup
     VoiceFailure.OUTDATED -> R.string.mboard_voice_failed_outdated
-    VoiceFailure.PROVIDER, VoiceFailure.CONNECTION -> R.string.mboard_voice_failed_connection
-    VoiceFailure.NO_RECORDING -> R.string.mboard_voice_failed_recording
+    VoiceFailure.PROVIDER -> R.string.mboard_voice_failed_provider // nur ohne Grund, z.B. ältere Zusatz-App
+    VoiceFailure.CONNECTION -> R.string.mboard_voice_failed_connection
+    VoiceFailure.PERMISSION -> R.string.mboard_voice_failed_permission
+    VoiceFailure.MICROPHONE -> R.string.mboard_voice_failed_microphone
+    VoiceFailure.NO_SOUND -> R.string.mboard_voice_failed_no_sound
+    VoiceFailure.UNREADABLE -> R.string.mboard_voice_failed_unreadable
 }
 
 @StringRes

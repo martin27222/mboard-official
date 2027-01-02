@@ -130,11 +130,11 @@ class MBoardCore(
     val meant: MeantCounts = MeantCounts(WordStore(state.meant, persistence.meant, meantJournal, MeantCounts::groupOf))
     private val correctionJournal: Journal = Journal(state.correctionJournal, persistence.correctionJournal)
     val corrections: CorrectionPairs = CorrectionPairs(WordStore(state.corrections, persistence.corrections, correctionJournal))
-
-    /** Buchstaben-Modell der eigenen Wörter, neu gebaut nach jeder Änderung ([LetterModelCache]). */
+    /** Nach jeder Änderung am Wortbestand neu gebaut ([BackgroundBuild]): Buchstaben-Modell, eigene Kompositum-Teile, eigene Wörter der Suche. */
     val letters: LetterModelCache = LetterModelCache(background)
     val ownParts: OwnPartsCache = OwnPartsCache(background)
-    private val learner: Learner = Learner(words, pairs, typos, conscious, meant, corrections, fingers, shortcuts, stats)
+    val ownTypo: OwnTypoCache = OwnTypoCache(background)
+    internal val learner: Learner = Learner(words, pairs, typos, conscious, meant, corrections, fingers, shortcuts, stats)
 
     /** Eingefroren für das Lernen nach Sicherheit (E10), je Entscheidung seit dem letzten übernommenen Wort ([OpenDecisions]). */
     private val certainties: OpenDecisions<TypedCertainty> = OpenDecisions(OPEN_DECISIONS)
@@ -148,10 +148,7 @@ class MBoardCore(
     private var pendingSinceMs: Long? = null
     val decisionLog: DecisionLog = DecisionLog()
 
-    /**
-     * WHY über Feldwechsel hinweg behalten: die Sprache des letzten Texts schätzt die des nächsten besser als "alle gleich";
-     * nach wenigen Wörtern hat sie sich angepasst.
-     */
+    /** WHY über Feldwechsel behalten: die Sprache des letzten Texts schätzt die des nächsten besser als "alle gleich", passt sich rasch an. */
     private val languageTracker: LanguageTracker = LanguageTracker()
 
     /**
@@ -170,10 +167,11 @@ class MBoardCore(
         val startNs: Long = System.nanoTime()
         val current: CoreConfig = config
         val language: LanguageContext = languageContext(languages, current, input.nowMs)
-        val intendedRetype: Boolean = learner.isIntendedRetype(input.typed)
-        val justReverted: Boolean = learner.isJustReverted(input.typed)
-        val data: ScoringData = scoringData(language, languages.available)
-        val single: DecisionReport = Scoring.explain(input, data, current, intendedRetype, justReverted)
+        // WHY vor der Rechnung: ein bearbeitetes zurückgeholtes Wort zählt nicht mehr als gewollt ([Learner.onComposing])
+        persistence.batch { learner.onComposing(input.typed, input.textToCursor, input.nowMs, current) }
+        if (!current.decidesNow(input.atWordEnd) && input.correctionAllowed) return Decision.KeepTyped // WHY nach onComposing: Stelle eines zurückgeholten Worts; WHY correctionAllowed: ohne Autokorrektur übernimmt das Feld ohne Rechnung am Wortende (commitTyped), lernte sonst nichts
+        val data: ScoringData = scoringData(words, letters, ownParts, ownTypo, language, languages.available, learner.phase(input.nowMs, current))
+        val single: DecisionReport = Scoring.explain(input, data, current, learner.isIntendedRetype(input.typed), learner.isJustReverted(input.typed))
         typedCertainty(input, single)?.let { synchronized(certainties) { certainties.add(input.typed, input.nowMs, it) } }
         val joined: DecisionReport? =
             if (current.joinWordsEnabled) previousWordFor(input)?.let { JoinedWords.explain(it, input, single, data, current) } else null
@@ -185,11 +183,11 @@ class MBoardCore(
         return report.decision
     }
 
-    /** WHY Tabellen nur geladener Sprachen: sonst gälte ein englisches Kompositum auch ohne englisches Wörterbuch (Plan F6, T5). */
-    private fun scoringData(language: LanguageContext, available: Set<String>): ScoringData =
+    /** Rechengrundlage mit Wortbestand [words] samt Zwischenspeichern ([WordReview]: eigene).  WHY Tabellen nur geladener Sprachen: sonst gälte ein englisches Kompositum auch ohne englisches Wörterbuch (Plan F6, T5). */
+    fun scoringData(words: WordStore, letters: LetterModelCache, ownParts: OwnPartsCache, ownTypo: OwnTypoCache, language: LanguageContext, available: Set<String>, phase: PhaseReading): ScoringData =
         ScoringData(words, pairs, typos, conscious, meant, corrections, fingers, language, letters,
             compounds.filterKeys { it in available }, commonWords.filterKeys { it in available }, endings.filterKeys { it in available },
-            wordPairs.filterKeys { it in available }, letterTables.filterKeys { it in available }, ownParts)
+            wordPairs.filterKeys { it in available }, letterTables.filterKeys { it in available }, ownParts, ownTypo, phase.factor, phase.spreadScale)
 
     /**
      * Anteil "so gemeint" des Getippten; null bei ausgeschalteter Bewertung.
@@ -247,9 +245,9 @@ class MBoardCore(
         // WHY lazy: im Kern der Taste (häufigster Fall) wird keine Häufigkeit gebraucht
         val priors: Map<Char, Double> by lazy { KeyPrior.of(input.keys.keys, input.prev, { meant.pointsOf(it, nowMs, current.halfLifeDays) }, current) }
         val letterKeys: Map<Char, KeyPoint> = input.keys.filterKeys { it !in FingerOffsets.SEPARATOR_KEYS }
+        val scale: Double = learner.phase(nowMs, current).spreadScale // WHY einmal je Tastendruck gelesen, gilt für jede Taste gleich
         val model: (Char) -> TapModel = { key ->
-            val tap: TapModel = fingers.model(posture, input.prev, key, letterKeys, current, current.probability.defaultSpread)
-            if (current.fingerOffsetEnabled) tap else TapModel(OffsetEstimate.NONE, tap.spread, tap.base)
+            fingers.model(posture, input.prev, key, letterKeys, current, current.probability.defaultSpread).forKeyChoice(current, scale)
         }
         return KeyChoice.choose(input, model, { priors.getValue(it) }, current)
     }
@@ -296,7 +294,7 @@ class MBoardCore(
     ): Unit = persistence.batch {
         val current: CoreConfig = config
         val language: LanguageContext = languageContext(languages, current, context.nowMs)
-        decisionLog.onCommitted(typed, committed, kind, context, { scoringData(it, languages.available) }, current)
+        decisionLog.onCommitted(typed, committed, kind, context, { scoringData(words, letters, ownParts, ownTypo, it, languages.available, learner.phase(context.nowMs, current)) }, current)
         // WHY vor observeLanguage und Lernen: gilt der Stand bei der Entscheidung (Projektregel "Erhebung ≠ Nutzung")
         val decided: TypedCertainty? = synchronized(certainties) { certainties.takeUntil(context.nowMs) }.lastOrNull { it.typed == typed }?.value
         pendingSinceMs = null

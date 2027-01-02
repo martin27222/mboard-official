@@ -409,6 +409,13 @@ class FrequencyModel(
     private fun isInDictionary(word: String): Boolean = scales.lookup.frequencies(word, lowerFormCounts = true).isNotEmpty()
 
     /**
+     * Schranke von H der Suche ([TypoSearch]): ≤ [points] eigene, ≤ [pair] Paar-Punkte nach dem Wort davor, f [fs] je Sprache (ohne Eintrag: zählt nicht).  WHY größeres: ohne Paar gilt H₀, mit Paar die Mischung ([mixedOf]).
+     */
+    fun searchBound(points: Double, pair: Double, fs: Map<String, Int>): Double = searchBound(points, fs).let { h -> before?.let { maxOf(h, it.mixed(pair, h, p.pairPrior)) } ?: h }
+    private fun searchBound(points: Double, fs: Map<String, Int>): Double = // WHY Profil leer: Punkte zählen in jeder Sprache ganz ([inLanguage])
+        h0(Personal(points, emptyMap()), Family.NONE, DictionaryShare(fs.mapValues { (language, f) -> scales.shareOf(language, f) }, 0.0, "", false), emptyMap())
+
+    /**
      * H₀ je Sprache, nach Satzsprache gemischt (F7 P1, Entscheidung Nutzer 2026-12-15):
      *     `H₀ = Σ_S P(S | Satz) × (c_S(w) + P_S(Form | Familie) × Familie_S + α × Anteil(w | S)) ÷ (N_S + α)`, c_S = Punkte × Profil-Anteil S
      *     + ohne Sprache gelernter Teil ([familyOf]).
@@ -651,7 +658,7 @@ object ProbabilityModel {
         val weighing = Weighing(input, frequencies, errors, config)
         val conscious: Double = Scoring.personal(input.typed, input.atSentenceStart, input.nowMs, data.conscious, config).score +
             if (isIntendedRetype) 1.0 else 0.0
-        val direct: Candidates.Direct = Candidates.direct(input, own, config)
+        val direct: Candidates.Direct = Candidates.direct(input, config)
         val cheapest: Double = direct.words.maxOfOrNull { weighing.lower(it.word) } ?: 0.0
         val typed: Frequency = frequencies.ofTyped(conscious, consciousWeight(conscious, isIntendedRetype, config), p.negligibleFrom(cheapest / p.correctionRatio, 1.0))
         val typedWeight: Double = typed.value.pow(p.frequencyExponent)
@@ -691,57 +698,10 @@ object ProbabilityModel {
     /** Glockenkurve nur mit Fingerpunkten und eingeschaltetem Baustein "Tipp-Ort" ([CoreConfig.touchEnabled]). */
     fun errorModel(input: DecisionInput, data: ScoringData, config: CoreConfig, frequencies: FrequencyModel): ErrorModel {
         val touch: TouchInput? = input.touch
-        val spreads: KeySpreads? = if (config.touchEnabled && touch != null) data.fingers.spreads(touch.posture, config.probability.defaultSpread) else null
+        val spreads: KeySpreads? = if (config.touchEnabled && touch != null) data.fingers.spreads(touch.posture, config.probability.defaultSpread).scaled(data.spreadScale) else null
         // WHY eigene Punkte als "gemeint" fürs Korrektur-Paar: zählen, wie oft das Wort geschrieben wurde, verblassen wie die Paare
-        return ErrorModel(data.typos, data.meant, data.corrections, spreads, input.nowMs, config, frequencies::languagesOf) { word ->
+        return ErrorModel(data.typos, data.meant, data.corrections, spreads, input.nowMs, data.phaseFactor, config, frequencies::languagesOf) { word ->
             Scoring.personal(word, true, input.nowMs, data.words, config).score
         }
-    }
-}
-
-/**
- * Wiegen der Kandidaten einer Entscheidung: Gewicht = Vertippen × H^λ, Vertippen je Kandidat gemerkt.
- * WHY eigene Klasse: Bezug, untere Schranke und Suche ([keys]) fragen dasselbe Vertippen je Kandidat; einmal gerechnet (≈ 4 % der Rechenzeit).
- */
-class Weighing(private val input: DecisionInput, private val frequencies: FrequencyModel, private val errors: ErrorModel, private val config: CoreConfig) {
-    private val lambda: Double = config.probability.frequencyExponent
-    private val typos: MutableMap<String, ProbabilityTypo> = HashMap()
-
-    private fun typo(text: String): ProbabilityTypo = typos.getOrPut(text) { errors.weigh(input.typed, text, input.touch, input.atSentenceStart) }
-
-    /** Untere Schranke des Gewichts von [text]: Vertippen × ([FrequencyModel.lowerOf])^λ. */
-    fun lower(text: String): Double = typo(text).weight.factor * frequencies.lowerOf(text).pow(lambda)
-
-    /**
-     * Gewicht von [word].  [reference]: Gewicht, an dem gemessen entschieden wird; H, ab der der Kandidat es erreicht, begrenzt den Rechenweg
-     *     ([FrequencyModel.ofCandidate]).
-     * WHY: eine weggelassene Schätzung ändert das Gewicht dann um höchstens ≈ λ × ε relativ oder ≈ ε × [reference]
-     *     ([ProbabilityConfig.negligibleFrom]); Grenze X ≥ 1, also ändert sie keine Entscheidung außer bei Gleichstand auf 6 Stellen.
-     */
-    fun weigh(word: Candidates.CandidateWord, reference: Double): ProbabilityCandidate {
-        val typo: ProbabilityTypo = typo(word.word)
-        val frequency: Frequency = frequencies.ofCandidate(word.word, negligibleFrom(word.word, reference))
-        val weight: Double = typo.weight.factor * frequency.value.pow(lambda)
-        return ProbabilityCandidate(word.word, word.source, word.rank, typo.weight, typo.correctionPoints, frequency, weight)
-    }
-
-    private fun negligibleFrom(text: String, reference: Double): Double = config.probability.negligibleFrom(reference, typo(text).weight.factor)
-
-    /**
-     * Suchen, die nur bekannte Formen liefern ([Candidates.Keys]), mit den Untergrenzen des Wiegens: Kompositum bzw. Beugung zählen nur in
-     *     Sprachen, deren Beitrag die Untergrenze erreichen kann.  Fällt eine Form dabei weg, gilt die genaue Prüfung, sobald sie ohne diese
-     *     Wege mehr als die Untergrenze wiegt.
-     * WHY: "ist bekannt?" kostete in der Sprache mit winzigem Satzanteil die meisten Wörterbuch-Abfragen je Tastendruck (Geschwister-Formen HU,
-     *     README_MBOARD_RECHENZEIT.md).  Was so wegfällt, wöge höchstens wenige ε × [reference]; ohne Rückfall fiele auch ein Kandidat weg, der
-     *     als neue Folge zählt, nur weil sein Kompositum winzig ist.
-     */
-    fun keys(reference: Double): Candidates.Keys = Candidates.Keys(
-        variant = { text -> keeps(text, reference, { frequencies.isKnown(text, it) }, { frequencies.isKnown(text) }) },
-        inflection = { form -> Scoring.candidateForm(form, input.typed).let { text -> keeps(text, reference, { frequencies.isEstimable(form, it) }, { frequencies.isEstimable(form) }) } },
-    )
-
-    private fun keeps(text: String, reference: Double, bounded: (Double) -> Boolean, exact: () -> Boolean): Boolean {
-        val from: Double = negligibleFrom(text, reference)
-        return bounded(from) || (frequencies.ofCandidate(text, from).value > from && exact())
     }
 }

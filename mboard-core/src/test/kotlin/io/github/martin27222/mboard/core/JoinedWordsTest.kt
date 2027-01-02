@@ -168,6 +168,6 @@ class JoinedWordsTest {
         val entry: LogEntry = core.decisionLog.decided().first()
         assertEquals("irge dwie", entry.input.typed)
         assertEquals("irgendwie", entry.committed)
-        assertTrue(DecisionLogText.details(entry).any { "verbinden zu „irgendwie“" in it })
+        assertTrue(DecisionLogText.details(entry).any { "join to “irgendwie”" in it })
     }
 }

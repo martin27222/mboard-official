@@ -1193,7 +1193,7 @@ public final class InputLogic {
             }
         }
 
-        // MBOARD: Leerzeichen steht nach dem verschobenen Satzzeichen schon da; "Wort :" + Leerzeichen -> "Wort: " (Anschlussstelle 17)
+        // MBOARD: Leerzeichen steht nach dem verschobenen Satzzeichen schon da (Anschlussstelle 17)
         if (Constants.CODE_SPACE == codePoint && !wasComposingWord && !isInlineEmojiSearchAction()) {
             if (SpaceState.SWAP_PUNCTUATION == inputTransaction.getSpaceState()
                     && Constants.CODE_SPACE == mConnection.getCodePointBeforeCursor()) {
@@ -1201,7 +1201,6 @@ public final class InputLogic {
                 inputTransaction.requireShiftUpdate(InputTransaction.SHIFT_UPDATE_NOW);
                 return;
             }
-            MBoardWordEnd.attachDelayedMark(mConnection, settingsValues);
         } // MBOARD Ende
 
         final boolean swapWeakSpace = tryStripSpaceAndReturnWhetherShouldSwapInstead(event, inputTransaction);
@@ -1782,11 +1781,11 @@ public final class InputLogic {
 
     public void performUpdateSuggestionStripSync(SettingsValues settingsValues, InputStyle inputStyle) {
         // MBOARD: beim Tippen nicht warten, das Ergebnis erscheint, sobald es fertig ist (Anschlussstelle 15)
-        mboardUpdateSuggestionStrip(settingsValues, inputStyle, 0);
+        mboardUpdateSuggestionStrip(settingsValues, inputStyle, false);
     }
 
-    // MBOARD: Wartezeit als Parameter; nur das Uebernehmen eines Worts wartet (Anschlussstelle 15)
-    private void mboardUpdateSuggestionStrip(SettingsValues settingsValues, InputStyle inputStyle, int waitMs) {
+    // MBOARD: Rechnung fuers ganze Wort beim Uebernehmen als Parameter; nur sie wartet (Anschlussstelle 15)
+    private void mboardUpdateSuggestionStrip(SettingsValues settingsValues, InputStyle inputStyle, boolean atWordEnd) {
         long startTimeMillis = 0;
         if (DebugFlags.DEBUG_ENABLED) {
             startTimeMillis = SystemClock.elapsedRealtime();
@@ -1820,7 +1819,7 @@ public final class InputLogic {
         final NgramContext mboardNgramContext = getNgramContextFromNthPreviousWordForSuggestion(
                 mboardRequestSettings.mSpacingAndPunctuations, mWordComposer.isComposingWord() ? 2 : 1);
         final SuggestedWords mboardOlderSuggestions = mSuggestedWords; // MBOARD Ende
-        mInputLogicHandler.getSuggestedWords(MBoardSuggestQueue.newestOnly(() -> mboardGetSuggestedWords( // MBOARD: ueberholte Anfrage nicht rechnen (Anschlussstelle 15)
+        mInputLogicHandler.getSuggestedWords(MBoardSuggestQueue.newestOnly(atWordEnd, () -> mboardGetSuggestedWords( // MBOARD: ueberholte Anfrage nicht rechnen (Anschlussstelle 15)
             inputStyle, textAtCursor, SuggestedWords.NOT_A_SEQUENCE_NUMBER, mboardComposer, mboardNgramContext,
             suggestedWords -> {
                 SuggestedWordInfo typedWordInfo = new SuggestedWordInfo(
@@ -1839,7 +1838,7 @@ public final class InputLogic {
             }
         ))); // MBOARD: Klammer von newestOnly
         // This line may cause the current thread to wait.
-        final SuggestedWords suggestedWords = holder.get(null, waitMs); // MBOARD: waitMs statt GET_SUGGESTED_WORDS_TIMEOUT (Anschlussstelle 15)
+        final SuggestedWords suggestedWords = holder.get(null, MBoardSuggestQueue.waitMs(atWordEnd)); // MBOARD: statt GET_SUGGESTED_WORDS_TIMEOUT (Anschlussstelle 15)
         // MBOARD: noch nicht fertig -> zeigen, sobald fertig, falls das Wort noch dasselbe ist (Anschlussstelle 15)
         MBoardLateSuggestions.onWaited(typedWordString, holder, suggestedWords, late -> {
             if (mWordComposer.getTypedWord().equals(typedWordString)) mboardShowSuggestions(settingsValues, late);
@@ -2432,7 +2431,7 @@ public final class InputLogic {
      */
     private void commitCurrentAutoCorrection(SettingsValues settingsValues, String separator, LatinIME.UIHandler handler) {
         // Complete any pending suggestions query first
-        if (handler.hasPendingUpdateSuggestions()) {
+        if (handler.hasPendingUpdateSuggestions() || !MBoardBridge.decidesWhileTyping()) { // MBOARD: nur am Wortende -> neu rechnen (Anschlussstelle 15)
             handler.cancelUpdateSuggestionStrip();
             // To know the input style here, we should retrieve the in-flight "update suggestions"
             // message and read its arg1 member here. However, the Handler class does not let
@@ -2442,7 +2441,7 @@ public final class InputLogic {
             // for application-specified completions. As for recorrections, we never auto-correct,
             // so we don't come here either. Hence, the input style is necessarily
             // INPUT_STYLE_TYPING.
-            mboardUpdateSuggestionStrip(settingsValues, InputStyle.TYPING, Constants.GET_SUGGESTED_WORDS_TIMEOUT); // MBOARD: hier warten (Anschlussstelle 15)
+            mboardUpdateSuggestionStrip(settingsValues, InputStyle.TYPING, true); // MBOARD: hier warten (Anschlussstelle 15)
         } else {
             // MBOARD: Rechnung der letzten Taste kam zu spaet, das Wort steht noch -> ihr Ergebnis jetzt nutzen (Anschlussstelle 15)
             SuggestedWords mboardLate = MBoardLateSuggestions.take(mWordComposer, Constants.GET_SUGGESTED_WORDS_TIMEOUT);

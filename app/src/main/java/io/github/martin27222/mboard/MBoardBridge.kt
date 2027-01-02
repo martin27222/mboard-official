@@ -109,11 +109,8 @@ object MBoardBridge {
      */
     @Volatile private var connectionRef: WeakReference<RichInputConnection>? = null
 
-    /** Zuletzt benutzte Wörterbücher, für die Einstellungen ([dictionaryCheck]).  WHY schwach: wie [connectionRef]. */
+    /** Zuletzt benutzte Wörterbücher, für die Einstellungen ([reviewLanguages]).  WHY schwach: wie [connectionRef]. */
     @Volatile private var facilitatorRef: WeakReference<DictionaryFacilitator>? = null
-
-    /** Tastenmitten der zuletzt benutzten Tastatur.  WHY gemerkt: je Tastendruck gebraucht, ändert sich nur beim Layout-Wechsel. */
-    @Volatile private var keyCentres: Pair<Keyboard, Map<Char, KeyPoint>>? = null
 
     /** Fingerpunkt nach Abzug (Pixel), abgezogener Versatz und Aufsetzzeit (null = unbekannt, z.B. Aufklapp-Menü) eines Zeichens. */
     private class AppliedTap(val x: Int, val y: Int, val offset: OffsetEstimate, val downMs: Long?)
@@ -228,14 +225,14 @@ object MBoardBridge {
     }
 
     /** Tastenmitten der zuletzt benutzten Tastatur (Tasten-Einheiten); leer, wenn seit dem Start nicht getippt wurde.  Für die Einstellungen. */
-    fun lastKeyCentres(): Map<Char, KeyPoint> = keyCentres?.second ?: emptyMap()
+    fun lastKeyCentres(): Map<Char, KeyPoint> = KeyLayout.lastKeyCentres()
 
     /**
-     * Prüft, ob ein Wort in einem Hauptwörterbuch steht; WHY nicht isValidSpellingWord: das kennt auch den Verlauf des Originals, also Tippfehler.
-     * null, wenn seit dem Start nicht getippt wurde oder kein Hauptwörterbuch geladen ist.
+     * Sprachen und Wörterbuch-Abfragen für die Durchsicht gelernter Wörter ([WordReview]), mit eigenem Zwischenspeicher.  WHY eigener: die
+     *     Durchsicht fragt Tausende Wörter und verdrängte sonst die des Tippens.  null, wenn seit dem Start nicht getippt wurde oder kein Hauptwörterbuch geladen ist.
      */
-    fun dictionaryCheck(): ((String) -> Boolean)? =
-        facilitatorRef?.get()?.takeIf { it.hasAtLeastOneInitializedMainDictionary() }?.let { facilitator -> { word -> facilitator.mboardMainDictionaryFrequencies(word).isNotEmpty() } }
+    fun reviewLanguages(): LanguageSource? =
+        facilitatorRef?.get()?.takeIf { it.hasAtLeastOneInitializedMainDictionary() }?.let { languageSource(newDictionaryCache(it)) }
 
     // ---------------------------------------------------------------- Anschlussstellen
 
@@ -291,7 +288,8 @@ object MBoardBridge {
         val loaded: MBoardCore = state.value ?: return originalHasAutoCorrection
         if (typedWord.isEmpty() || trailingSingleQuotesCount > 0 || wordComposer.isBatchMode) return originalHasAutoCorrection
         val sentenceStart: Boolean = atSentenceStart(wordComposer)
-        val request: RequestState = MBoardSuggestQueue.current() ?: requestState()
+        // WHY außerhalb der Warteschlange nicht am Wortende: nur InputLogic.commitCurrentAutoCorrection stellt die Rechnung fürs ganze Wort
+        val request: MBoardSuggestQueue.RequestState = MBoardSuggestQueue.current() ?: MBoardSuggestQueue.requestState(atWordEnd = false)
         val input = DecisionInput(
             typed = typedWord,
             atSentenceStart = sentenceStart,
@@ -312,12 +310,14 @@ object MBoardBridge {
             touch = touchInput(wordComposer, typedWord, keyboard),
             textToCursor = request.textToCursor,
             resumed = wordComposer.isResumed,
+            // WHY je Taste ohne Rechnung KeepTyped statt Original: die Leiste kündigt keine Korrektur an, die MBoard am Wortende anders entscheidet
+            atWordEnd = request.atWordEnd,
         )
         val loggedSuggestions: Int = loaded.config.originalSuggestionsConsidered
         val original: () -> OriginalView = {
             originalView(originalAllowsCorrection, originalHasAutoCorrection, typedWord, suggestionsContainer, loggedSuggestions)
         }
-        return when (val decision: Decision = loaded.decide(input, languageSource(facilitator), original)) {
+        return when (val decision: Decision = loaded.decide(input, languageSource(dictionaryCacheOf(facilitator)), original)) {
             Decision.KeepTyped -> false
             Decision.UseOriginal -> originalHasAutoCorrection
             is Decision.Correct -> {
@@ -332,15 +332,9 @@ object MBoardBridge {
         }
     }
 
-    /**
-     * Zeit und Text bis zum Cursor beim Stellen einer Vorschlags-Anfrage ([MBoardSuggestQueue.newestOnly], UI-Thread).
-     * WHY Zeit der Anfrage: danach ordnet der Kern Entscheidungen dem Wort zu, vor dessen Übernahme sie gestellt wurden ([OpenDecisions]).
-     */
-    class RequestState(val atMs: Long, val textToCursor: String)
-
-    fun requestState(): RequestState = RequestState(
-        System.currentTimeMillis(), connectionRef?.get()?.getTextBeforeCursor(SentenceStart.LOOK_BEHIND_CHARS, 0)?.toString() ?: "",
-    )
+    /** InputLogic.commitCurrentAutoCorrection: false = am Wortende neu rechnen ([CoreConfig.decidesNow]); Kern nicht geladen: das Original entscheidet. */
+    @JvmStatic
+    fun decidesWhileTyping(): Boolean = state.value?.config?.decidesNow(atWordEnd = false) ?: true
 
     /**
      * InputLogic.commitChosenWord: ein Wort wurde ins Feld übernommen.  Gelernt wird sofort, außer die Rechnung für das Wort läuft noch: dann
@@ -425,7 +419,7 @@ object MBoardBridge {
             atSentenceStart = commit.atSentenceStart,
             prevWord = commit.prevWord,
             isInDictionary = { commit.facilitator.isValidSpellingWord(it) },
-            languages = languageSource(commit.facilitator),
+            languages = languageSource(dictionaryCacheOf(commit.facilitator)),
             context = commit.context,
             touch = commit.touch,
         )
@@ -516,7 +510,7 @@ object MBoardBridge {
         val keyWidth: Double = keyboard.mMostCommonKeyWidth.toDouble()
         val keyHeight: Double = keyboard.mMostCommonKeyHeight.toDouble()
         if (keyWidth <= 0.0 || keyHeight <= 0.0 || x < 0 || y < 0) return null
-        val choiceKeys: ChoiceKeys = choiceKeysOf(keyboard, keyWidth, keyHeight)
+        val choiceKeys: KeyLayout.ChoiceKeys = KeyLayout.choiceKeysOf(keyboard, keyWidth, keyHeight)
         val hitLetter: Char = Character.toLowerCase(hit.code).toChar()
         if (hitLetter !in choiceKeys.centres) return null
         val manualShift: Boolean = keyboard.mId.element == KeyboardElement.ALPHABET_MANUAL_SHIFTED
@@ -634,7 +628,7 @@ object MBoardBridge {
         val keyHeight: Double = keyboard.mMostCommonKeyHeight.toDouble()
         if (keyWidth <= 0.0 || keyHeight <= 0.0) return null
         if (codePoint !in Char.MIN_VALUE.code..Char.MAX_VALUE.code) return OffsetEstimate.NONE
-        val keys: Map<Char, KeyPoint> = keyCentresOf(keyboard, keyWidth, keyHeight)
+        val keys: Map<Char, KeyPoint> = KeyLayout.keyCentresOf(keyboard, keyWidth, keyHeight)
         val key: Char = Character.toLowerCase(codePoint).toChar()
         if (key !in keys) return OffsetEstimate.NONE
         val prev: Char = FingerOffsets.prevKey(typedWord, index, shiftedTaps.get(index) == true)
@@ -749,19 +743,23 @@ object MBoardBridge {
     }
 
     /**
-     * Fingerpunkt je getipptem Zeichen und Tastenmitten, in Tasten-Einheiten; null, wenn die Punkte nicht zum Getippten passen.
-     * WHY nicht bei wieder aufgenommenem Wort / Cursor im Wort: dort stammen die Zeichen nicht der Reihe nach aus Tastendrücken.
+     * Fingerpunkt je getipptem Zeichen und Tastenmitten, in Tasten-Einheiten; null ohne Tastenmaße.
+     * WHY nur Tastenlage bei wieder aufgenommenem Wort / Cursor im Wort / Punkten, die nicht zum Getippten passen ([KeyLayout.keysOnly]): dort
+     *     stammen die Zeichen nicht der Reihe nach aus Tastendrücken; wie weit Tasten auseinanderliegen, gilt trotzdem (Gerät 2027-01-01:
+     *     "undzwar" -> "und war", weil "z statt Leerzeichen" ohne Tastenlage wie eine Nachbartaste zählte).
      * WHY Längenvergleich: das Original führt einen Punkt je Zeichen; weicht die Zahl ab (z.B. Zeichen außerhalb der BMP), ist die Zuordnung unklar.
      */
     private fun touchInput(wordComposer: WordComposer, typedWord: String, keyboard: Keyboard, separator: SeparatorTap? = null): TouchInput? {
-        if (wordComposer.isResumed || wordComposer.isCursorFrontOrMiddleOfComposingWord) return null
         val pointers = wordComposer.inputPointers
         val keyWidth: Double = keyboard.mMostCommonKeyWidth.toDouble()
         val keyHeight: Double = keyboard.mMostCommonKeyHeight.toDouble()
-        if (pointers.pointerSize != typedWord.length || keyWidth <= 0.0 || keyHeight <= 0.0) return null
+        if (keyWidth <= 0.0 || keyHeight <= 0.0) return null
+        if (wordComposer.isResumed || wordComposer.isCursorFrontOrMiddleOfComposingWord || pointers.pointerSize != typedWord.length) {
+            return KeyLayout.keysOnly(typedWord.length, keyboard, keyWidth, keyHeight, posture())
+        }
         val xs: IntArray = pointers.xCoordinates
         val ys: IntArray = pointers.yCoordinates
-        if (xs.size < typedWord.length || ys.size < typedWord.length) return null
+        if (xs.size < typedWord.length || ys.size < typedWord.length) return KeyLayout.keysOnly(typedWord.length, keyboard, keyWidth, keyHeight, posture())
         // WHY < 0: das Original trägt dort Kennwerte ein (kein Punkt, Vorschlagsleiste, externe Tastatur; Constants.*_COORDINATE)
         val points: List<KeyPoint?> = typedWord.indices.map { index ->
             if (xs[index] < 0 || ys[index] < 0) null else KeyPoint(xs[index] / keyWidth, ys[index] / keyHeight)
@@ -773,49 +771,12 @@ object MBoardBridge {
         val offsets: List<OffsetEstimate?> = applied.map { it?.offset }
         val shifted: List<Boolean> = typedWord.indices.map { index -> index < MAX_TRACKED_TAPS && shiftedTaps.get(index) == true }
         val choices: List<KeyChoiceResult?> = typedWord.indices.map { index -> if (index < MAX_TRACKED_TAPS) keyChoices.get(index) else null }
-        val choice: ChoiceKeys = choiceKeysOf(keyboard, keyWidth, keyHeight)
+        val choice: KeyLayout.ChoiceKeys = KeyLayout.choiceKeysOf(keyboard, keyWidth, keyHeight)
         val space: Map<Char, KeyPoint> = choice.centres.filterKeys { it == FingerOffsets.SPACE }
         return TouchInput(
-            points, keyCentresOf(keyboard, keyWidth, keyHeight), offsets, posture(), shifted, separator, choices,
-            otherKeys = digitCentresOf(keyboard, keyWidth, keyHeight) + space, halfSpans = choice.halfSpans, downMs = applied.map { it?.downMs },
+            points, KeyLayout.keyCentresOf(keyboard, keyWidth, keyHeight), offsets, posture(), shifted, separator, choices,
+            otherKeys = KeyLayout.digitCentresOf(keyboard, keyWidth, keyHeight) + space, halfSpans = choice.halfSpans, downMs = applied.map { it?.downMs },
         )
-    }
-
-    @Volatile private var digitCentres: Pair<Keyboard, Map<Char, KeyPoint>>? = null
-
-    /**
-     * Mitte jeder Ziffern-Taste von [keyboard] (Ziffernreihe), in Tasten-Einheiten; leer ohne Ziffernreihe.
-     * WHY: das Fehler-Modell wiegt "3 statt e" über den Fingerpunkt (README_MBOARD_MODELL_VERTIPPEN.md "Taste statt Taste mit Fingerpunkt").
-     */
-    private fun digitCentresOf(keyboard: Keyboard, keyWidth: Double, keyHeight: Double): Map<Char, KeyPoint> {
-        digitCentres?.takeIf { it.first === keyboard }?.let { return it.second }
-        val centres: Map<Char, KeyPoint> = keyboard.sortedKeys
-            .filter { it.code in '0'.code..'9'.code }
-            .associate { key -> key.code.toChar() to KeyPoint((key.x + key.width / 2.0) / keyWidth, (key.y + key.height / 2.0) / keyHeight) }
-        digitCentres = Pair(keyboard, centres)
-        return centres
-    }
-
-    /** Wählbare Tasten der Tastenwahl: Mitten (Buchstaben klein, Leertaste, Punkt) und halbe Zusatzbreite der Leertaste, in Tasten. */
-    private class ChoiceKeys(val centres: Map<Char, KeyPoint>, val halfSpans: Map<Char, Double>)
-
-    @Volatile private var choiceKeys: Pair<Keyboard, ChoiceKeys>? = null
-
-    /**
-     * [keyCentresOf] plus Leertaste und Punkt.  WHY getrennt: die Buchstaben-Liste dient auch Stufe 2 des Versatzes (Nachbarn der Taste
-     * davor); mit der Leertaste darin bekäme der Wortanfang ([FingerOffsets.WORD_START] = Leerzeichen) ungewollt eine Stufe 2.
-     */
-    private fun choiceKeysOf(keyboard: Keyboard, keyWidth: Double, keyHeight: Double): ChoiceKeys {
-        choiceKeys?.takeIf { it.first === keyboard }?.let { return it.second }
-        val extra: List<Key> = keyboard.sortedKeys.filter { it.code == FingerOffsets.SPACE.code || it.code == FingerOffsets.PERIOD.code }
-        val centres: Map<Char, KeyPoint> = keyCentresOf(keyboard, keyWidth, keyHeight) + extra.associate { key ->
-            key.code.toChar() to KeyPoint((key.x + key.width / 2.0) / keyWidth, (key.y + key.height / 2.0) / keyHeight)
-        }
-        val halfSpans: Map<Char, Double> = extra.filter { it.code.toChar() in FingerOffsets.HORIZONTAL_UNMEASURED }
-            .associate { key -> key.code.toChar() to ((key.width / keyWidth - 1.0) / 2.0).coerceAtLeast(0.0) }
-        val result = ChoiceKeys(centres, halfSpans)
-        choiceKeys = Pair(keyboard, result)
-        return result
     }
 
     /**
@@ -836,20 +797,8 @@ object MBoardBridge {
                 ?.also { recentTaps.remove(it) }
         } ?: return null
         if (tap.result?.changed == true) loaded.onKeyChoiceUsed()
-        val centre: KeyPoint = choiceKeysOf(keyboard, keyWidth, keyHeight).centres[tap.letter] ?: return null
+        val centre: KeyPoint = KeyLayout.choiceKeysOf(keyboard, keyWidth, keyHeight).centres[tap.letter] ?: return null
         return SeparatorTap(tap.letter, KeyPoint(tap.x / keyWidth, tap.y / keyHeight), centre, tap.manualShift)
-    }
-
-    /** Mitte jeder Buchstaben-Taste (klein) von [keyboard], in Tasten-Einheiten. */
-    private fun keyCentresOf(keyboard: Keyboard, keyWidth: Double, keyHeight: Double): Map<Char, KeyPoint> {
-        keyCentres?.takeIf { it.first === keyboard }?.let { return it.second }
-        val centres: Map<Char, KeyPoint> = keyboard.sortedKeys
-            .filter { it.code in Char.MIN_VALUE.code..Char.MAX_VALUE.code && Character.isLetter(it.code) }
-            .associate { key ->
-                Character.toLowerCase(key.code).toChar() to KeyPoint((key.x + key.width / 2.0) / keyWidth, (key.y + key.height / 2.0) / keyHeight)
-            }
-        keyCentres = Pair(keyboard, centres)
-        return centres
     }
 
     /**
@@ -863,16 +812,13 @@ object MBoardBridge {
      * Geladene Sprachen und Abfragen "Häufigkeitswert je Hauptwörterbuch, in dem das Wort steht" und "… nach dem Wort davor"
      * (Sprachcode ohne Land: en_US und en_GB = "en", der größere Wert zählt), über [dictionaryCacheOf] zwischengespeichert.
      */
-    private fun languageSource(facilitator: DictionaryFacilitator): LanguageSource {
-        val cache: DictionaryCache = dictionaryCacheOf(facilitator)
-        return LanguageSource(
-            available = cache.locales.map { it.language }.filter { it.isNotEmpty() }.toSet(),
-            frequenciesOf = { word -> cache.frequencies.get(word) },
-            frequencyIn = { word, language -> cache.inLanguage.get(word to language) },
-            ngramFrequenciesOf = { prev, word -> cache.ngrams.get(prev to word) },
-            dictionaryVersion = cache.version,
-        )
-    }
+    private fun languageSource(cache: DictionaryCache): LanguageSource = LanguageSource(
+        available = cache.locales.map { it.language }.filter { it.isNotEmpty() }.toSet(),
+        frequenciesOf = { word -> cache.frequencies.get(word) },
+        frequencyIn = { word, language -> cache.inLanguage.get(word to language) },
+        ngramFrequenciesOf = { prev, word -> cache.ngrams.get(prev to word) },
+        dictionaryVersion = cache.version,
+    )
 
     /** Zwischenspeicher der Wörterbuch-Abfragen für ein Wörterbuch-Objekt mit seinen Sprachen im Stand [version] ([DictionaryFacilitator.mboardDictionaryVersion]). */
     private class DictionaryCache(
@@ -893,17 +839,20 @@ object MBoardBridge {
      * WHY Stand vor den Sprachen lesen: ändert sich etwas dazwischen, gehört dieser Speicher zum alten Stand und die nächste Entscheidung legt neu an
      *     (das Original erhöht den Stand erst nach der Änderung).
      */
-    private fun dictionaryCacheOf(facilitator: DictionaryFacilitator): DictionaryCache {
+    private fun dictionaryCacheOf(facilitator: DictionaryFacilitator): DictionaryCache = newDictionaryCache(facilitator).let { fresh ->
+        dictionaryCache?.takeIf { it.facilitator.get() === facilitator && it.locales == fresh.locales && it.version == fresh.version } ?: fresh.also { dictionaryCache = it }
+    }
+
+    /** WHY billig: die Abfragen laufen erst bei Bedarf, ein verworfener Speicher kostet nur drei leere Tabellen. */
+    private fun newDictionaryCache(facilitator: DictionaryFacilitator): DictionaryCache {
         val version: Long = facilitator.mboardDictionaryVersion()
         val locales: List<Locale> = facilitator.mboardLocales()
-        dictionaryCache?.takeIf { it.facilitator.get() === facilitator && it.locales == locales && it.version == version }
-            ?.let { return it }
         return DictionaryCache(
             WeakReference(facilitator), locales, version,
             CachedLookup(DICTIONARY_CACHE_SIZE) { word -> byLanguage(facilitator.mboardMainDictionaryFrequencies(word)) },
             CachedLookup(DICTIONARY_CACHE_SIZE) { (word, language) -> facilitator.mboardMainDictionaryFrequency(word, language) },
             CachedLookup(DICTIONARY_CACHE_SIZE) { (prev, word) -> byLanguage(facilitator.mboardMainDictionaryNgramFrequencies(prev, word)) },
-        ).also { dictionaryCache = it }
+        )
     }
 
     /** Sprachcode ohne Land; mehrere Wörterbücher einer Sprache: der größere Wert. */

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     SPDX-License-Identifier: GPL-3.0-only
-    Sprechen statt tippen: Texte der Tastatur.
+    Diktieren (Sprache zu Text): Texte der Tastatur.
 -->
 <resources>
     <!-- Schalter für Geste und Einstellungs-Eintrag; true in app/src/release (auch Test-App), aus in debug (Anschlussstelle 24) -->
@@ -13,43 +13,49 @@
          WHY obtainium:// direkt statt der https-Weiterleitung der README: keine Seite eines Dritten dazwischen -->
     <string name="mboard_voice_obtainium_url" translatable="false" formatted="false">obtainium://app/%7B%22id%22%3A%22io.github.martin27222.mboard.voice%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmartin27222%2Fmboard-official%22%2C%22author%22%3A%22martin27222%22%2C%22name%22%3A%22MBoard%20Voice%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22MBoard-Voice%5C%22%7D%22%7D</string>
 
-    <string name="mboard_voice_title">Sprechen statt tippen</string>
-    <string name="mboard_voice_summary">Enter halten und sprechen; Anbieter und Prompts einstellen</string>
-    <string name="mboard_voice_summary_missing">App „MBoard Voice“ fehlt; tippen zeigt, wie man sie installiert</string>
-    <string name="mboard_voice_install_title">„MBoard Voice“ installieren</string>
-    <string name="mboard_voice_install_text">Sprechen braucht Internet.  Die Tastatur hat bewusst kein Internet-Recht, damit nichts Getipptes das Handy verlassen kann; deshalb sendet eine eigene App den Ton.\n\nObtainium: Updates kommen automatisch.\nAPK direkt: Updates von Hand.</string>
+    <string name="mboard_voice_title">Dictation (speech to text)</string>
+    <string name="mboard_voice_summary">Hold Enter and speak; set up provider and prompts</string>
+    <string name="mboard_voice_summary_missing">App “MBoard Voice” missing; tap to see how to install it</string>
+    <string name="mboard_voice_install_title">Install “MBoard Voice”</string>
+    <string name="mboard_voice_install_text">Dictation needs internet. The keyboard has no internet permission on purpose, so nothing typed can leave the phone. A separate app sends the audio.\n\nObtainium: updates arrive automatically.\nAPK direct: updates by hand.</string>
     <string name="mboard_voice_install_obtainium">Obtainium</string>
-    <string name="mboard_voice_install_apk">APK direkt</string>
-    <string name="mboard_voice_obtainium_missing">Obtainium ist nicht installiert: erst Obtainium installieren oder „APK direkt“ wählen</string>
-    <string name="mboard_voice_summary_microphone">Mikrofon-Recht fehlt; tippen erteilt es</string>
+    <string name="mboard_voice_install_apk">APK direct</string>
+    <string name="mboard_voice_obtainium_missing">Obtainium not installed: install it first or choose “APK direct”</string>
+    <string name="mboard_voice_summary_microphone">Microphone permission missing; tap to grant it</string>
 
-    <string name="mboard_voice_hint_pin">↑ fixieren</string>
-    <string name="mboard_voice_hint_discard">← verwerfen</string>
-    <string name="mboard_voice_hint_open">Erst die offene Aufnahme erledigen</string>
-    <string name="mboard_voice_hint_microphone">Mikrofon-Recht nötig</string>
+    <!-- WHY englisch (seit 2026-12-31 alle MBoard-Texte): alles während des Diktats (Anzeige über Enter, Leiste, Gründe aus „MBoard Voice“) in der Sprache der Zusatz-App; ein Wortlaut je Fehler -->
+    <string name="mboard_voice_hint_pin">↑ pin</string>
+    <string name="mboard_voice_hint_discard">← discard</string>
+    <string name="mboard_voice_hint_open">Finish the open recording first</string>
+    <string name="mboard_voice_hint_microphone">Microphone permission needed</string>
 
-    <string name="mboard_voice_waiting">Aufnahme wartet</string>
-    <string name="mboard_voice_converting">wird umgewandelt …</string>
-    <string name="mboard_voice_ready">Text bereit</string>
-    <string name="mboard_voice_inserted">Eingefügt</string>
-    <string name="mboard_voice_failed">Fehlgeschlagen: %s</string>
-    <string name="mboard_voice_failed_silence">nichts verstanden</string>
-    <string name="mboard_voice_failed_busy">ein anderer Auftrag läuft noch</string>
-    <string name="mboard_voice_failed_prompt">den Prompt gibt es nicht mehr</string>
-    <string name="mboard_voice_failed_setup">Anbieter in „MBoard Voice“ einrichten</string>
-    <string name="mboard_voice_failed_outdated">„MBoard Voice“ aktualisieren</string>
-    <string name="mboard_voice_failed_connection">„MBoard Voice“ antwortet nicht</string>
-    <string name="mboard_voice_failed_recording">keine Aufnahme möglich</string>
-    <string name="mboard_voice_undo_impossible">Text wurde geändert, Rückgängig nicht möglich</string>
+    <string name="mboard_voice_waiting">Recording waiting</string>
+    <string name="mboard_voice_converting">converting …</string>
+    <string name="mboard_voice_ready">Text ready</string>
+    <string name="mboard_voice_inserted">Inserted</string>
+    <string name="mboard_voice_failed">Failed: %s</string>
+    <string name="mboard_voice_failed_silence">nothing recognized; check mute and microphone access</string>
+    <string name="mboard_voice_failed_busy">another job is still running</string>
+    <string name="mboard_voice_failed_prompt">prompt no longer exists</string>
+    <string name="mboard_voice_failed_setup">set up a provider in “MBoard Voice”</string>
+    <string name="mboard_voice_failed_outdated">update “MBoard Voice”</string>
+    <string name="mboard_voice_failed_connection">“MBoard Voice” not responding</string>
+    <!-- WHY „over the current version“: Deinstallieren löschte Einstellungen und gelerntes; Android prüft die Rechte beim Installieren -->
+    <string name="mboard_voice_failed_permission">keyboard cannot access “MBoard Voice”; install the MBoard APK again over the current version</string>
+    <string name="mboard_voice_failed_provider">provider reports an error; check it with “Test” in “MBoard Voice”</string>
+    <string name="mboard_voice_failed_microphone">microphone did not start; close calls or other recording apps</string>
+    <string name="mboard_voice_failed_no_sound">microphone picked up no sound; check mute and microphone access</string>
+    <string name="mboard_voice_failed_unreadable">recording unreadable; record again</string>
+    <string name="mboard_voice_undo_impossible">text changed; undo not possible</string>
 
-    <string name="mboard_voice_send_raw">Rohtext senden</string>
+    <string name="mboard_voice_send_raw">Send raw text</string>
     <string name="mboard_voice_style">Style:</string>
-    <string name="mboard_voice_discard">Verwerfen</string>
-    <string name="mboard_voice_stop">Umwandlung anhalten</string>
-    <string name="mboard_voice_retry">Erneut</string>
-    <string name="mboard_voice_insert">Einfügen</string>
-    <string name="mboard_voice_insert_raw">Rohtext einfügen</string>
-    <string name="mboard_voice_undo">Rückgängig</string>
-    <string name="mboard_voice_open_app">Öffnen</string>
-    <string name="mboard_voice_get_app">Laden</string>
+    <string name="mboard_voice_discard">Discard</string>
+    <string name="mboard_voice_stop">Stop converting</string>
+    <string name="mboard_voice_retry">Retry</string>
+    <string name="mboard_voice_insert">Insert</string>
+    <string name="mboard_voice_insert_raw">Insert raw text</string>
+    <string name="mboard_voice_undo">Undo</string>
+    <string name="mboard_voice_open_app">Open</string>
+    <string name="mboard_voice_get_app">Get</string>
 </resources>

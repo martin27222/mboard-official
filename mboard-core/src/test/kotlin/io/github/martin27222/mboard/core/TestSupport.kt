@@ -43,8 +43,18 @@ val SHIPPED_ENDINGS: Map<String, EndingTable> = requireNotNull(File("../app/src/
     .mapValues { (language, file) -> file.useLines { EndingTable.parse(it) }.also { LanguageFileNames.requireSame(file.name, language, it.language) } }
 
 /** Startwerte wie auf dem Gerät: [CoreConfig] mit denen der Sprachdateien ([SHIPPED_LANGUAGES]). */
+/**
+ * Für Fälle, die nicht die Suche mit mehreren Tippfehlern prüfen, aber Kauderwelsch tippen.  WHY: ohne Tastenlage gilt jede Taste als Nachbar
+ *     (0,17 %), die Suche fände dann eigene Wörter mit 5 Fehlern ("xyzzy" → "jazz").
+ */
+val NO_TYPO_SEARCH: CoreConfig by lazy { TEST_CONFIG.copy(probability = TEST_CONFIG.probability.copy(typoSearchMaxSteps = 0)) }
+
 val TEST_CONFIG: CoreConfig = CoreConfig(
     probability = ProbabilityConfig(dictionaryScales = SHIPPED_SCALES, newWordShares = LanguageDefaults.newWordShares(SHIPPED_LANGUAGES)),
+    // WHY aus: sonst hinge jeder Test mit einer Folge von Wörtern an deren Fehlerzahl; die Fehlerphase prüft TypingPhaseTest, die Wirkung die Messung
+    phaseEnabled = false,
+    // WHY aus: wie die Fehlerphase; Streuungsphase prüft SpreadPhaseTest
+    spreadPhaseEnabled = false,
 )
 
 class MemoryWordSink : WordSink {
@@ -149,8 +159,8 @@ fun frequencies(vararg byLanguage: Pair<String, Map<String, Int>>, ngrams: Map<S
 fun DecisionLog.decided(): List<LogEntry> = snapshot().filterIsInstance<LogEntry>()
 
 /** Daten der Bewertung wie im Kern ([MBoardCore.decide]), mit eigener Sprachlage. */
-fun MBoardCore.scoringData(language: LanguageContext): ScoringData =
-    ScoringData(words, pairs, typos, conscious, meant, corrections, fingers, language, letters, compounds, commonWords, endings, wordPairs, letterTables, ownParts)
+fun MBoardCore.scoringData(language: LanguageContext, phaseFactor: Double = 1.0, spreadScale: Double = 1.0): ScoringData =
+    ScoringData(words, pairs, typos, conscious, meant, corrections, fingers, language, letters, compounds, commonWords, endings, wordPairs, letterTables, ownParts, ownTypo, phaseFactor, spreadScale)
 
 /**
  * Etwa 80 häufige deutsche Wörter als eigener Wortschatz fürs Buchstaben-Modell ([LetterModel]).

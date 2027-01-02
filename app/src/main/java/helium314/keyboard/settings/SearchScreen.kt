@@ -120,6 +120,7 @@ fun <T: Any?> SearchScreen(
     icon: @Composable (() -> Unit)? = null,
     menu: List<Pair<String, () -> Unit>>? = null,
     content: @Composable (ColumnScope.() -> Unit)? = null,
+    mboardActions: @Composable (() -> Unit)? = null, // MBOARD 26: weitere Knöpfe vor der Suche (Entscheidungs-Protokoll: Auswahl)
 ) {
     // searchText and showSearch should have the same remember or rememberSaveable
     // saveable survives orientation changes and switching between screens, but shows the
@@ -152,6 +153,7 @@ fun <T: Any?> SearchScreen(
                             }
                         },
                         actions = {
+                            mboardActions?.invoke() // MBOARD 26
                             if (icon == null)
                                 IconButton(onClick = { setShowSearch(!showSearch) }) { SearchIcon() }
                             else

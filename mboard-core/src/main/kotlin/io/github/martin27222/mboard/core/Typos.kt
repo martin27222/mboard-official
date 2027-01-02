@@ -22,13 +22,13 @@ sealed interface Edit {
     /** [typed] getippt, [meant] gemeint. */
     data class Replaced(val typed: Char, val meant: Char, override val before: Char) : Edit {
         override val key: String get() = "r:$typed$meant"
-        override val label: String get() = "$typed statt $meant"
+        override val label: String get() = "$typed for $meant"
     }
 
     /** [meant] fehlt im Getippten. */
     data class Omitted(val meant: Char, override val before: Char) : Edit {
         override val key: String get() = "o:$meant"
-        override val label: String get() = "$meant fehlt"
+        override val label: String get() = "$meant missing"
     }
 
     /** [typed] ist zu viel.  [after]: Buchstabe danach im gemeinten Wort, [Typos.END] am Wortende. */
@@ -39,13 +39,13 @@ sealed interface Edit {
          */
         override val key: String get() = if (isRepeated) "xx:$typed" else "x:$typed"
         val isRepeated: Boolean get() = typed == before || typed == after
-        override val label: String get() = "$typed zu viel"
+        override val label: String get() = "$typed extra"
     }
 
     /** Gemeint war [first][second], getippt wurde [second][first]. */
     data class Swapped(val first: Char, val second: Char, override val before: Char) : Edit {
         override val key: String get() = "s:$first$second"
-        override val label: String get() = "$first$second vertauscht"
+        override val label: String get() = "$first$second swapped"
     }
 
     /**
@@ -57,7 +57,7 @@ sealed interface Edit {
      */
     data class Transcribed(val typed: String, val meant: Char, override val before: Char) : Edit {
         override val key: String get() = "t:$typed$meant"
-        override val label: String get() = "$typed statt $meant"
+        override val label: String get() = "$typed for $meant"
     }
 
     /**
@@ -68,7 +68,7 @@ sealed interface Edit {
     data class CaseChanged(val meant: Char) : Edit {
         override val before: Char get() = Typos.START
         override val key: String get() = "c:"
-        override val label: String get() = "$meant groß/klein"
+        override val label: String get() = "$meant case"
     }
 
     /**
@@ -78,7 +78,7 @@ sealed interface Edit {
     data class InnerCaseChanged(val count: Int) : Edit {
         override val before: Char get() = Typos.START
         override val key: String get() = "ci:"
-        override val label: String get() = "$count× groß/klein im Wort"
+        override val label: String get() = "$count× case in word"
     }
 }
 
@@ -94,7 +94,8 @@ class Alignment(val placed: List<PlacedEdit>, val cost: Double) {
 }
 
 /** Schritt mit seinem Faktor; [keyDistance]: Abstand Fingerpunkt -> gemeinte Taste in Tasten, null = nicht verwendet. */
-class WeighedEdit(val edit: Edit, val factor: Double, val keyDistance: Double?)
+/** [isRatio]: [factor] ist ein Dichte-Verhältnis am Fingerpunkt ([ErrorModel.keyRatio]), keine Quote; darf über 1 liegen. */
+class WeighedEdit(val edit: Edit, val factor: Double, val keyDistance: Double?, val isRatio: Boolean = false)
 
 /** [factor]: Anteil, mit dem die Tippfehler das Gewicht eines Kandidaten mindern (1 = kein Tippfehler). */
 class TypoWeight(val factor: Double, val edits: List<WeighedEdit>)
@@ -107,6 +108,14 @@ object Typos {
     private class Step(val edit: PlacedEdit?, val fromTyped: Int, val fromMeant: Int, val cost: Double)
 
     private fun before(meant: String, index: Int): Char = if (index > 0) meant[index - 1] else START
+
+    /** Stellen, deren Fingerpunkt zum Buchstaben derselben Stelle in [committed] gehört: gleich lang, nur gleiche und ersetzte Buchstaben ([Typos.align]); ein
+     *  vertauschtes Paar fällt heraus, "zu viel"/"fehlt" das ganze Wort.  WHY: bei "odre" → "oder" träfe sonst der Punkt auf "r" das "e" (Gegenprüfung PR 273, Fund 1). */
+    fun letterForLetter(typed: String, committed: String): Set<Int> {
+        val placed: List<PlacedEdit> = if (typed.length == committed.length) align(typed, committed) { 1.0 }.placed else return emptySet()
+        if (placed.any { it.edit !is Edit.Replaced && it.edit !is Edit.Swapped }) return emptySet()
+        return typed.indices.toSet() - placed.filter { it.edit is Edit.Swapped }.flatMap { listOf(it.typedIndex, it.typedIndex + 1) }.toSet()
+    }
 
     /**
      * Zerlegt den Weg von [typed] zu [meant] in Schritte mit der kleinsten Kostensumme ([cost] je Schritt und Stelle, > 0).

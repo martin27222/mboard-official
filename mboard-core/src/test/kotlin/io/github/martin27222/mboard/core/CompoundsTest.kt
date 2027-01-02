@@ -306,7 +306,7 @@ class CompoundsTest {
             val table: CompoundTable = SHIPPED_COMPOUNDS.getValue(language)
             val endings: EndingTable = SHIPPED_ENDINGS.getValue(language)
             val words: List<String> = File("../app/src/main/assets/mboard/common_words_$language.tsv").readLines().drop(1)
-                .filter { it.length >= 4 }.map { Compounds.tableForm(it) }.take(300)
+                .map { it.substringBefore('\t') }.filter { it.length >= 4 }.map { Compounds.tableForm(it) }.take(300)
             val random = Random(11)
             val backs: List<String> = words.flatMap { w -> listOf(w, w.drop(w.length / 2), w.dropLast(1) + ('a' + random.nextInt(26))) }.filter { it.length >= table.minPart }
             val own: (CompoundTable) -> OwnParts = { t -> t.ownParts(words.take(40).associateWith { 30.0 }) }
@@ -332,7 +332,7 @@ class CompoundsTest {
     @Test fun isCompoundAgreesWithBest() {
         val table: CompoundTable = SHIPPED_COMPOUNDS.getValue("hu")
         val endings: EndingTable = SHIPPED_ENDINGS.getValue("hu")
-        val dictionary: Set<String> = File("../app/src/main/assets/mboard/common_words_hu.tsv").readLines().drop(1).filter { it.isNotEmpty() }.toSet()
+        val dictionary: Set<String> = File("../app/src/main/assets/mboard/common_words_hu.tsv").readLines().drop(1).filter { it.isNotEmpty() }.map { it.substringBefore('\t') }.toSet()
         fun inflections(): InflectionModel = InflectionModel(mapOf("hu" to endings), shareOf = { form, _ -> if (form in dictionary) 1e-6 else null }, shareAt = { _, _ -> 1e-9 })
         fun model(inflections: InflectionModel): CompoundModel = CompoundModel(TEST_CONFIG.probability, mapOf("hu" to table), mapOf("hu" to endings),
             inflections::siblings, inflections::hasSiblings, { form, _ -> form in dictionary || WordForms.upperFirst(form) in dictionary },
